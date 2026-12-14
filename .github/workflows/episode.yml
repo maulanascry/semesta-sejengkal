@@ -1,0 +1,80 @@
+name: Semesta Sejengkal (episode harian)
+
+on:
+  schedule:
+    - cron: '15 12 * * *'   # 19:15 WIB, jam pulang kerja
+  workflow_dispatch:
+    inputs:
+      no_upload:
+        description: 'Render saja tanpa upload (hasil jadi artifact)'
+        type: boolean
+        default: true
+      new_season:
+        description: 'Mulai musim baru (pulau dan orang baru)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: semesta
+  cancel-in-progress: false
+
+jobs:
+  episode:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install system packages
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji fonts-inter
+
+      - name: Install Python packages
+        run: pip install requests pillow edge-tts google-api-python-client google-auth google-auth-oauthlib
+
+      - name: Simulate, render (and upload) the episode
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YOUTUBE_TOKEN_JSON_SEMESTA: ${{ secrets.YOUTUBE_TOKEN_JSON_SEMESTA }}
+          SEMESTA_PRIVACY: ${{ vars.SEMESTA_PRIVACY }}
+          KOKBEDA_VOICE: ${{ vars.SEMESTA_VOICE }}
+        shell: bash
+        run: |
+          ARGS=""
+          if [ "${{ inputs.no_upload }}" = "true" ]; then ARGS="$ARGS --no-upload"; fi
+          if [ "${{ inputs.new_season }}" = "true" ]; then ARGS="$ARGS --new-season"; fi
+          python pulau.py $ARGS 2>&1 | tee pulau_work_run.log
+
+      - name: Save video as artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pulau-episode
+          path: |
+            pulau_work/*.mp4
+            pulau_work/*_log.json
+            pulau_work_run.log
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Commit simulation state
+        if: success() && inputs.no_upload != true
+        run: |
+          git config user.name "Semesta Sejengkal Bot"
+          git config user.email "bot@semesta.local"
+          git add pulau_state.json || true
+          if git diff --staged --quiet; then exit 0; fi
+          git commit -m "chore: semesta sejengkal state"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push && exit 0
+            sleep 5
+          done
+          exit 1
