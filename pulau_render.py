@@ -370,6 +370,30 @@ def agent_pos(agent, act, f, guard_tile=None, spot=None):
 
 
 # ----------------------------------------------------------------------------- overlays
+_WM = None
+
+
+def watermark(img):
+    """Small channel badge (logo + name) under the header, clear of the Shorts buttons."""
+    global _WM
+    if _WM is None:
+        import os
+        f = font(28, "Bold", False)
+        text = "Semesta Sejengkal"
+        tw = int(ImageDraw.Draw(Image.new("RGB", (1, 1))).textlength(text, font=f))
+        h, pad = 56, 10
+        badge = Image.new("RGBA", (h + 12 + tw + 24, h), (0, 0, 0, 0))
+        d = ImageDraw.Draw(badge)
+        d.rounded_rectangle((0, 0, badge.width - 1, h - 1), radius=h // 2, fill=(255, 255, 255, 200))
+        lp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "brand", "logo-128.png")
+        if os.path.exists(lp):
+            logo = Image.open(lp).convert("RGBA").resize((h - 8, h - 8), Image.LANCZOS)
+            badge.paste(logo, (4, 4), logo)
+        d.text((h + 6, h // 2), text, font=f, fill=(40, 40, 48, 235), anchor="lm")
+        _WM = badge
+    img.paste(_WM, (W - 48 - _WM.width, 420), _WM)
+
+
 def header(img, label, title, pill, u=1.0):
     d = ImageDraw.Draw(img, "RGBA")
     x = 64
@@ -695,6 +719,7 @@ class Episode:
         else:
             stats(img, snap)
         caption(img, words, t)
+        watermark(img)
         return img.convert("RGB")
 
 
