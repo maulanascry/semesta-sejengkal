@@ -47,7 +47,13 @@ def kind_for(cron, now=None):
     for kind, slots in SLOTS.items():
         crons = [c for c, _ in slots]
         if cron in crons:
-            day = now.astimezone(WIB).date()
+            # GitHub often starts scheduled runs late (sometimes hours); a run that lands after
+            # midnight WIB still belongs to the day its slot was on.
+            local = now.astimezone(WIB)
+            day = local.date()
+            hh, mm = map(int, dict(slots)[cron].split(":"))
+            if local < dt.datetime(day.year, day.month, day.day, hh, mm, tzinfo=WIB) - dt.timedelta(minutes=15):
+                day -= dt.timedelta(days=1)
             if day.isoformat() < START.get(kind, ""):
                 return "none"
             return kind if crons.index(cron) == pick(kind, day) else "none"

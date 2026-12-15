@@ -94,7 +94,8 @@ jobs:
           ARGS=""
           if [ "${{ inputs.no_upload }}" = "true" ]; then ARGS="$ARGS --no-upload"; fi
           if [ "${{ inputs.new_season }}" = "true" ]; then ARGS="$ARGS --new-season"; fi
-          NOUP=$([ "${{ inputs.no_upload }}" = "true" ] && echo --no-upload)
+          NOUP=""
+          if [ "${{ inputs.no_upload }}" = "true" ]; then NOUP="--no-upload"; fi
           if [ "${{ steps.plan.outputs.kind }}" = "fakta" ]; then
             python mbahwowo.py $NOUP 2>&1 | tee pulau_work_run.log
           elif [ "${{ steps.plan.outputs.kind }}" = "parodi" ]; then
