@@ -27,6 +27,10 @@ STYLE = {
     # Kata Mbah Wowo (mbahwowo.py): an old sage speaking a made-up language, and his cheerful translator
     "mbah": ("Ucapkan seperti kakek sakti yang serius, dramatis dan penuh wibawa, suara berat dan agak serak, pelan, "
              "dengan jeda dan penekanan kocak. Kata-katanya memang bahasa karangan, baca saja bunyinya dengan yakin"),
+    # Parodi Pulau (tetangga.py): the same young narrator, telling a silly story with comic timing
+    "lucu": ("Bacakan seperti pendongeng YouTube Shorts yang kocak dan santai, kayak lagi cerita gosip lucu ke teman. "
+             "Kasih jeda dramatis sebelum 'tapi tunggu dulu' dan sebelum lucunya. Tempo agak cepat, ekspresif, "
+             "jangan datar dan jangan kaku"),
     "arti": ("Bacakan seperti penerjemah muda yang santai, ceria dan agak geli, kayak lagi ngasih tahu fakta seru ke "
              "teman. Tempo agak cepat, jangan datar dan jangan kaku"),
 }
@@ -35,6 +39,7 @@ MOOD_VOICE = {
     "mbah": (os.environ.get("MBAH_WOWO_VOICE") or "Algenib", "id-ID-ArdiNeural"),
     "arti": (os.environ.get("MBAH_WOWO_ARTI_VOICE") or "Aoede", "id-ID-GadisNeural"),
 }
+MOOD_VOICE["lucu"] = MOOD_VOICE["arti"]
 
 
 def log(*a):

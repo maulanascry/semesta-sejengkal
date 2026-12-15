@@ -815,6 +815,9 @@ WIDE = {"ikan": 2, "hiu": 2.2, "lumba": 2.2, "paus": 3.5, "semut": 2, "cacing": 
 TALL = {"jerapah": 470, "bambu": 520, "bunga_bangkai": 520, "tugu": 560, "kuda_laut": 560, "astronot": 640,
         "tarsius": 640, "paus": 380}
 
+MAIN = {}                                          # people and other leads: kind -> size factor
+FX_EXTRA = {}                                      # name -> fn(scene, img, t, cam), added by other modules
+
 TIMES = {
     "pagi": [(0, (120, 180, 240)), (0.5, (250, 214, 170)), (1, (250, 230, 200))],
     "siang": [(0, (70, 150, 240)), (0.55, (170, 220, 255)), (1, (220, 240, 255))],
@@ -1308,17 +1311,19 @@ LATAR = {"laut": L_laut, "laut_dalam": L_laut_dalam, "pantai": L_pantai, "kepula
 # ----------------------------------------------------------------------------
 def parse_actor(s):
     """'ikan*6', 'emoji:🦴', 'planet:jupiter', 'siluet:🦖', 'gurita'"""
-    n, mv = 1, None
+    n, mv, pos = 1, None, None
+    if "@" in s:                                     # where it stands: kiri / kanan / tengah
+        s, pos = s.split("@", 1)
     if "~" in s:
         s, mv = s.split("~", 1)
     if "*" in s:
         s, k = s.rsplit("*", 1)
         n = int(k)
     if s.startswith("emoji:"):
-        return {"kind": "emoji", "ch": s[6:], "n": n, "mv": mv}
+        return {"kind": "emoji", "ch": s[6:], "n": n, "mv": mv, "pos": pos}
     if s.startswith("siluet:"):
-        return {"kind": "emoji", "ch": s[7:], "n": n, "siluet": True, "mv": mv}
-    return {"kind": s, "n": n, "mv": mv}
+        return {"kind": "emoji", "ch": s[7:], "n": n, "siluet": True, "mv": mv, "pos": pos}
+    return {"kind": s, "n": n, "mv": mv, "pos": pos}
 
 
 class Scene:
@@ -1329,14 +1334,17 @@ class Scene:
         self.r, self.shot, self.dur = r, shot, max(0.5, dur)
         latar, _, var = spec.get("latar", "taman").partition(".")
         self.latar, self.var = latar, var
-        far, ground, front, info = LATAR[latar](random.Random(seed // 2), var)   # same place in both shots
+        place = spec.get("tempat", seed // 2)            # same place in both shots (or a whole story)
+        far, ground, front, info = LATAR[latar](random.Random(place), var)
         self.info = info
         actors = [parse_actor(a) for a in spec.get("aktor", [])]
         if shot == "dekat":                                # macro look: background soft, subject big
             far = far.filter(ImageFilter.GaussianBlur(14))
             ground = ground.filter(ImageFilter.GaussianBlur(10))
             front = None
-            actors = actors[:1] + [dict(a, n=min(a["n"], 3), bg=not a.get("siluet")) for a in actors[1:]]
+            lead = bool(actors) and actors[0]["kind"] in MAIN
+            actors = actors[:1] + [dict(a, n=min(a["n"], 3), bg=not a.get("siluet") and not lead, prop=lead)
+                                   for a in actors[1:]]
         self.far, self.ground, self.front = far, ground, front
         self.items = self._place(actors, r)
         # camera: start/end centre and zoom. Some shots push in, some pan, some tilt.
@@ -1397,6 +1405,13 @@ class Scene:
                 x = SW / 2 + (r.uniform(-120, 120) if hero else r.uniform(-SW * 0.45, SW * 0.45))
                 if a.get("siluet") and items:
                     x = items[0]["x"] + r.choice((-1, 1)) * items[0]["size"] * 0.45
+                if a.get("pos") and self.shot == "lebar":
+                    px = {"kiri": 0.3, "kanan": 0.7}.get(a["pos"], 0.5) * SW
+                    if kind in MAIN:                   # a person: stands at their own house, full size
+                        x, size, depth = px + r.uniform(-30, 30), 430 * MAIN[kind], 1.0
+                    else:                              # their things, around them
+                        x = px + r.choice((-1, 1)) * r.uniform(110, 200)
+                        size, depth = r.uniform(170, 240), r.uniform(0.8, 0.98)
                 if mv in ("renang", "terbang"):
                     y = (SH * 0.58 if hero else r.uniform(SH * 0.3, SH * 0.74))
                     if info.get("water_y") and kind in ("ikan", "lumba", "hiu", "paus", "pari"):
@@ -1411,8 +1426,15 @@ class Scene:
                     y = floor + (0 if hero else r.uniform(-SH * 0.07, SH * 0.06))
                     if info.get("tanah"):
                         y = SH * (0.55 if hero else r.uniform(0.38, 0.9))
+                if a.get("pos") and self.shot == "lebar" and mv in ("diam", "jalan"):
+                    y = floor + (r.uniform(-8, 8) if kind in MAIN else r.uniform(-30, 70))
                 if self.shot == "dekat" and hero and kind != "kelapa":
                     y = SH * 0.53 if mv not in ("jalan", "diam", "tumbuh") or info.get("tanah") else floor + 40
+                if a.get("prop"):                        # a person's things, sharp, beside them
+                    side = 1 if len(items) % 2 else -1
+                    size, depth = r.uniform(230, 300), 1.0
+                    x = SW / 2 + side * r.uniform(270, 370)
+                    y = floor + r.uniform(40, 110)
                 items.append({"kind": kind, "ch": a.get("ch"), "siluet": a.get("siluet"), "hero": hero, "x": x, "y": y,
                               "size": size, "depth": depth, "mv": mv, "face": r.choice((-1, 1)),
                               "speed": r.uniform(0.7, 1.2), "phase": r.random(), "seed": r.randint(0, 99), "bg": a.get("bg")})
@@ -1434,6 +1456,17 @@ class Scene:
         u = u * u * (3 - 2 * u)
         x0, y0, z0, x1, y1, z1 = self.cam
         return x0 + (x1 - x0) * u, y0 + (y1 - y0) * u, z0 + (z1 - z0) * u
+
+    def screen_of(self, kind, t):
+        """Where the first actor of a kind stands on screen: (x, feet y, height in px), or None."""
+        cx, cy, z = self.camera(t)
+        vw = SW / z
+        S = W / vw
+        ox, oy = cx - vw / 2, cy - (SH / z) / 2
+        for it in self.items:
+            if it["kind"] == kind:
+                return (it["x"] - ox) * S, (it["y"] - oy) * S, it["size"] * S
+        return None
 
     def _view(self, layer, cx, cy, z, par, out):
         vw, vh = SW / z, SH / z
@@ -1624,6 +1657,10 @@ class Scene:
                 x = r.uniform(0, W)
                 y = (r.uniform(0, H) - t * 120) % H
                 d.rectangle((x, y, x + 4, y + 30), fill=(110, 230, 255, 120))
+        for name in fx:
+            if name in FX_EXTRA:
+                FX_EXTRA[name](self, img, t, cam)
+                d = ImageDraw.Draw(img)
         if "gelombang_suara" in fx:
             for k in range(4):
                 u = (t * 0.5 + k / 4) % 1.0

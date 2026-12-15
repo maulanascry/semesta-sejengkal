@@ -1,7 +1,8 @@
 name: Semesta Sejengkal (episode harian)
 
 # Every slot below wakes the workflow; jadwal.py says which one is today's slot for the episode
-# (evening, 17:21-20:33 WIB) and for the fakta unik short (07:11-16:03 WIB), so upload times change daily.
+# (evening, 17:21-20:33 WIB), the fakta unik short (07:11-16:03 WIB) and the Parodi Pulau short
+# (12:51-13:37 or 20:57-22:17 WIB), so upload times change daily.
 on:
   schedule:
     - cron: '21 10 * * *'
@@ -16,12 +17,18 @@ on:
     - cron: '23 5 * * *'
     - cron: '9 8 * * *'
     - cron: '3 9 * * *'
+    - cron: '51 5 * * *'
+    - cron: '37 6 * * *'
+    - cron: '57 13 * * *'
+    - cron: '29 14 * * *'
+    - cron: '53 14 * * *'
+    - cron: '17 15 * * *'
   workflow_dispatch:
     inputs:
       kind:
         description: 'Video apa'
         type: choice
-        options: [episode, fakta]
+        options: [episode, fakta, parodi]
         default: episode
       no_upload:
         description: 'Render saja tanpa upload (hasil jadi artifact)'
@@ -55,6 +62,7 @@ jobs:
             KIND="${{ inputs.kind }}"
           fi
           if [ "$KIND" = "fakta" ] && [ ! -f mbahwowo.py ]; then KIND=none; fi
+          if [ "$KIND" = "parodi" ] && [ ! -f tetangga.py ]; then KIND=none; fi
           echo "kind=$KIND" >> "$GITHUB_OUTPUT"
           echo "Slot ini: $KIND"
 
@@ -86,8 +94,11 @@ jobs:
           ARGS=""
           if [ "${{ inputs.no_upload }}" = "true" ]; then ARGS="$ARGS --no-upload"; fi
           if [ "${{ inputs.new_season }}" = "true" ]; then ARGS="$ARGS --new-season"; fi
+          NOUP=$([ "${{ inputs.no_upload }}" = "true" ] && echo --no-upload)
           if [ "${{ steps.plan.outputs.kind }}" = "fakta" ]; then
-            python mbahwowo.py $([ "${{ inputs.no_upload }}" = "true" ] && echo --no-upload) 2>&1 | tee pulau_work_run.log
+            python mbahwowo.py $NOUP 2>&1 | tee pulau_work_run.log
+          elif [ "${{ steps.plan.outputs.kind }}" = "parodi" ]; then
+            python tetangga.py $NOUP 2>&1 | tee pulau_work_run.log
           else
             python pulau.py $ARGS 2>&1 | tee pulau_work_run.log
           fi
@@ -100,6 +111,7 @@ jobs:
           path: |
             pulau_work/*.mp4
             mbahwowo_work/*.mp4
+            tetangga_work/*.mp4
             pulau_work/*_log.json
             pulau_work_run.log
           if-no-files-found: ignore
@@ -110,7 +122,7 @@ jobs:
         run: |
           git config user.name "Semesta Sejengkal Bot"
           git config user.email "bot@semesta.local"
-          git add pulau_state.json fakta_state.json 2>/dev/null || git add pulau_state.json || true
+          for f in pulau_state.json fakta_state.json tetangga_state.json; do [ -f "$f" ] && git add "$f"; done; true
           if git diff --staged --quiet; then exit 0; fi
           git commit -m "chore: semesta sejengkal state"
           for i in 1 2 3; do

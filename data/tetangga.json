@@ -1,0 +1,724 @@
+[
+ {
+  "id": "semangka-kemarau",
+  "judul": "Semangka dikubur pas kemarau",
+  "a": {
+   "nama": "Yanto",
+   "rupa": "warga_a"
+  },
+  "b": {
+   "nama": "Nanang",
+   "rupa": "warga_b"
+  },
+  "beats": [
+   {
+    "jenis": "buka",
+    "cuaca": "kemarau",
+    "teks": "Kemarau paling panas tahun ini datang ke pulau. Yanto dan Nanang sama-sama punya kebun semangka, tapi cara nyelametinnya beda jauh.",
+    "kiri": [
+     "🍉*2"
+    ],
+    "kanan": [
+     "🍉*2"
+    ]
+   },
+   {
+    "jenis": "a",
+    "cuaca": "kemarau",
+    "teks": "Yanto malah mengubur semua semangkanya di dalam pasir. Satu-satu, rapi, kayak lagi nyimpen harta karun.",
+    "kiri": [
+     "🍉",
+     "⛏️"
+    ],
+    "kanan": []
+   },
+   {
+    "jenis": "b",
+    "cuaca": "kemarau",
+    "teks": "Nanang lebih modern. Semangkanya dijejer di atap rumah, biar kena matahari dan cepat manis, katanya.",
+    "kiri": [],
+    "kanan": [
+     "🍉*3"
+    ]
+   },
+   {
+    "jenis": "ejek",
+    "cuaca": "kemarau",
+    "teks": "Nanang bahkan sempat-sempatnya kirim pesan ke Yanto. Semangka kok dikubur, Yan. Mau ditanam ulang?",
+    "kiri": [],
+    "kanan": [
+     "🍉"
+    ],
+    "pesan": "Semangka kok dikubur, Yan. Mau ditanam ulang? 😂"
+   },
+   {
+    "jenis": "tengah",
+    "cuaca": "kemarau",
+    "teks": "Siang itu semangka Nanang mengkilap kena matahari, orang lewat pada lirik. Kebun Yanto? Cuma pasir. Nggak ada apa-apa.",
+    "kiri": [],
+    "kanan": [
+     "🍉*3"
+    ]
+   },
+   {
+    "jenis": "twist",
+    "cuaca": "kemarau",
+    "teks": "Tapi tunggu dulu. Jam dua siang panasnya makin gila, lalu terdengar bunyi plok, plok. Semangka di atap Nanang pecah satu per satu.",
+    "kiri": [],
+    "kanan": [
+     "💥*2",
+     "🍉"
+    ]
+   },
+   {
+    "jenis": "hasil",
+    "cuaca": "kemarau",
+    "teks": "Yanto santai menggali pasirnya. Semangkanya dingin, kayak baru keluar kulkas. Sore itu yang antre beli semangka dingin siapa? Ya, Nanang.",
+    "kiri": [
+     "🍉*3"
+    ],
+    "kanan": []
+   }
+  ],
+  "mbah": {
+   "kunci": [
+    "semangka",
+    "pasir"
+   ],
+   "arti": "Artinya: yang kelihatan bodoh belum tentu bodoh, kadang dia cuma lagi nyimpen semangka. Mbah minta satu, ya."
+  }
+ },
+ {
+  "id": "layangan-angin",
+  "judul": "Atap rumah diikat ke layangan",
+  "a": {
+   "nama": "Bambang",
+   "rupa": "warga_a"
+  },
+  "b": {
+   "nama": "Joko",
+   "rupa": "warga_b"
+  },
+  "beats": [
+   {
+    "jenis": "buka",
+    "cuaca": "angin",
+    "teks": "Musim angin kencang datang ke pulau. Bambang dan Joko sama-sama takut atap rumahnya terbang, tapi solusinya beda banget.",
+    "kiri": [],
+    "kanan": []
+   },
+   {
+    "jenis": "a",
+    "cuaca": "angin",
+    "teks": "Bambang malah mengikat atap rumahnya ke dua puluh layangan. Iya, layangan. Katanya biar atapnya ditarik ke atas, bukan ke samping.",
+    "kiri": [
+     "🪁*3"
+    ],
+    "kanan": []
+   },
+   {
+    "jenis": "b",
+    "cuaca": "angin",
+    "teks": "Joko lebih masuk akal. Atapnya diikat pakai tambang tebal ke pohon kelapa paling besar di halaman.",
+    "kiri": [],
+    "kanan": [
+     "🪢",
+     "🥥"
+    ]
+   },
+   {
+    "jenis": "ejek",
+    "cuaca": "angin",
+    "teks": "Joko langsung kirim pesan sambil ketawa. Mbang, rumahmu mau ikut lomba layangan tujuh belasan?",
+    "kiri": [
+     "🪁"
+    ],
+    "kanan": [],
+    "pesan": "Mbang, rumahmu mau ikut lomba layangan? 🤣"
+   },
+   {
+    "jenis": "tengah",
+    "cuaca": "angin",
+    "teks": "Angin pertama datang. Layangan Bambang ribut semalaman, tetangga nggak bisa tidur. Rumah Joko tenang, terikat kuat ke pohon.",
+    "kiri": [
+     "🪁*3"
+    ],
+    "kanan": [
+     "🪢"
+    ]
+   },
+   {
+    "jenis": "twist",
+    "cuaca": "badai",
+    "teks": "Tapi tunggu dulu. Tengah malam anginnya berubah jadi badai. Pohon kelapa Joko goyang, goyang, lalu tumbang, dan atapnya ikut ketarik.",
+    "kiri": [],
+    "kanan": [
+     "🌴",
+     "🪢"
+    ]
+   },
+   {
+    "jenis": "hasil",
+    "cuaca": "angin",
+    "teks": "Paginya atap Joko nyangkut di pantai. Atap Bambang masih di tempat, layangannya malah nahan dari atas. Cuma, sekarang ada dua puluh layangan nyangkut di jemuran warga.",
+    "kiri": [
+     "🪁*3"
+    ],
+    "kanan": []
+   }
+  ],
+  "mbah": {
+   "kunci": [
+    "layangan",
+    "tambang"
+   ],
+   "arti": "Artinya: pegangan yang kuat belum tentu kuat, kalau yang dipegang ikut tumbang. Dan tolong, layangan Mbah dibalikin."
+  }
+ },
+ {
+  "id": "ayam-perahu",
+  "judul": "Ayam dinaikkan ke perahu",
+  "a": {
+   "nama": "Slamet",
+   "rupa": "warga_a"
+  },
+  "b": {
+   "nama": "Darto",
+   "rupa": "warga_b"
+  },
+  "beats": [
+   {
+    "jenis": "buka",
+    "cuaca": "",
+    "teks": "Kabar dari laut: air pasang besar bakal naik ke kampung. Slamet dan Darto sama-sama punya ayam. Cara nyelametinnya? Bertolak belakang.",
+    "kiri": [
+     "🐔*2"
+    ],
+    "kanan": [
+     "🐔*2"
+    ]
+   },
+   {
+    "jenis": "a",
+    "cuaca": "",
+    "teks": "Slamet menaikkan semua ayamnya ke atas perahu, lalu perahunya diikat di halaman rumah. Ayamnya bingung. Kami juga.",
+    "kiri": [
+     "🛶",
+     "🐔*2"
+    ],
+    "kanan": []
+   },
+   {
+    "jenis": "b",
+    "cuaca": "",
+    "teks": "Darto bikin pagar tinggi keliling kandang. Ditambal, diperkuat, ditambah papan. Katanya air nggak bakal bisa masuk.",
+    "kiri": [],
+    "kanan": [
+     "🧱*2",
+     "🐔"
+    ]
+   },
+   {
+    "jenis": "ejek",
+    "cuaca": "",
+    "teks": "Darto kirim pesan ke Slamet. Met, ayammu mau berlayar ke mana? Pulang bawa ikan ya.",
+    "kiri": [
+     "🛶"
+    ],
+    "kanan": [],
+    "pesan": "Met, ayammu mau berlayar ke mana? Pulang bawa ikan ya 😆"
+   },
+   {
+    "jenis": "tengah",
+    "cuaca": "",
+    "teks": "Sehari, dua hari, air belum datang. Ayam Slamet mabuk laut, padahal perahunya di darat. Ayam Darto tenang, bertelur banyak.",
+    "kiri": [
+     "🛶"
+    ],
+    "kanan": [
+     "🥚*2",
+     "🐔"
+    ]
+   },
+   {
+    "jenis": "twist",
+    "cuaca": "banjir",
+    "teks": "Tapi tunggu dulu. Malam ketiga air laut naik melewati bukit pasir. Pagar Darto bukan menahan air, malah jadi kolam.",
+    "kiri": [],
+    "kanan": [
+     "🧱*2"
+    ]
+   },
+   {
+    "jenis": "hasil",
+    "cuaca": "banjir",
+    "teks": "Ayam Darto naik ke atap, berjejer kayak lagi antre. Perahu Slamet terangkat pelan, ayamnya kering semua. Masalahnya, talinya putus.",
+    "kiri": [
+     "🛶",
+     "🐔"
+    ],
+    "kanan": [
+     "🐔*2"
+    ]
+   }
+  ],
+  "mbah": {
+   "kunci": [
+    "perahu",
+    "pagar"
+   ],
+   "arti": "Artinya: tembok bisa nahan orang, tapi nggak bisa nahan air. Slamet sekarang di mana? Mbah juga nggak tahu."
+  }
+ },
+ {
+  "id": "garam-hujan",
+  "judul": "Garam ditimbun satu kamar",
+  "a": {
+   "nama": "Sri",
+   "rupa": "warga_c"
+  },
+  "b": {
+   "nama": "Wati",
+   "rupa": "warga_d"
+  },
+  "beats": [
+   {
+    "jenis": "buka",
+    "cuaca": "",
+    "teks": "Kabar beredar di pulau, harga garam bakal naik. Dua tetangga, Sri dan Wati, langsung bergerak dengan cara masing-masing.",
+    "kiri": [],
+    "kanan": []
+   },
+   {
+    "jenis": "a",
+    "cuaca": "",
+    "teks": "Sri malah bikin garam sendiri. Air laut ditampung di wajan, dijemur di halaman. Katanya, ngapain beli kalau lautnya gratis?",
+    "kiri": [
+     "🥘*2"
+    ],
+    "kanan": []
+   },
+   {
+    "jenis": "b",
+    "cuaca": "",
+    "teks": "Wati langsung ke pasar dan memborong garam satu kamar penuh. Karungnya ditumpuk sampai ke langit-langit.",
+    "kiri": [],
+    "kanan": [
+     "🧂*3"
+    ]
+   },
+   {
+    "jenis": "ejek",
+    "cuaca": "",
+    "teks": "Wati kirim pesan ke Sri sambil foto tumpukan karungnya. Sri, garammu kapan jadinya? Tahun depan?",
+    "kiri": [
+     "🥘"
+    ],
+    "kanan": [
+     "🧂*2"
+    ],
+    "pesan": "Sri, garammu kapan jadinya? Tahun depan? 🤭"
+   },
+   {
+    "jenis": "tengah",
+    "cuaca": "",
+    "teks": "Tiga hari berlalu. Wajan Sri baru keluar garam sejumput. Wati sudah jualan garam ke tetangga, harganya dinaikin dikit.",
+    "kiri": [
+     "🥘"
+    ],
+    "kanan": [
+     "🧂*3"
+    ]
+   },
+   {
+    "jenis": "twist",
+    "cuaca": "badai",
+    "teks": "Tapi tunggu dulu. Malam itu hujan deras datang, dan atap kamar Wati ternyata bocor, tepat di atas karung garamnya.",
+    "kiri": [],
+    "kanan": [
+     "🧂*2"
+    ]
+   },
+   {
+    "jenis": "hasil",
+    "cuaca": "",
+    "teks": "Paginya kamar Wati jadi kolam air asin. Wajan Sri juga penuh air hujan, garamnya hilang. Dua-duanya rugi, lalu dua-duanya beli garam di warung.",
+    "kiri": [
+     "🥘"
+    ],
+    "kanan": [
+     "💧*2"
+    ]
+   }
+  ],
+  "mbah": {
+   "kunci": [
+    "garam",
+    "wajan"
+   ],
+   "arti": "Artinya: kalau sama-sama rugi, ya sudah, sama-sama beli. Harga garamnya? Ternyata nggak jadi naik."
+  }
+ },
+ {
+  "id": "mancing-donat",
+  "judul": "Mancing pakai umpan donat",
+  "a": {
+   "nama": "Paijo",
+   "rupa": "warga_a"
+  },
+  "b": {
+   "nama": "Tarno",
+   "rupa": "warga_b"
+  },
+  "beats": [
+   {
+    "jenis": "buka",
+    "cuaca": "",
+    "teks": "Lomba mancing antarkampung tinggal besok. Paijo dan Tarno sama-sama ngincer juara, tapi umpannya beda aliran.",
+    "kiri": [
+     "🎣"
+    ],
+    "kanan": [
+     "🎣"
+    ]
+   },
+   {
+    "jenis": "a",
+    "cuaca": "",
+    "teks": "Paijo pakai umpan donat. Donat cokelat, ditusuk ke kail. Katanya ikan zaman sekarang bosan makan cacing.",
+    "kiri": [
+     "🍩*2",
+     "🎣"
+    ],
+    "kanan": []
+   },
+   {
+    "jenis": "b",
+    "cuaca": "",
+    "teks": "Tarno pakai cacing pilihan, digali sendiri dari belakang rumah sejak subuh. Profesional.",
+    "kiri": [],
+    "kanan": [
+     "🪱*2",
+     "🎣"
+    ]
+   },
+   {
+    "jenis": "ejek",
+    "cuaca": "",
+    "teks": "Tarno kirim pesan ke Paijo. Jo, ikan mana yang mau sarapan donat? Ikan kantoran?",
+    "kiri": [
+     "🍩"
+    ],
+    "kanan": [],
+    "pesan": "Jo, ikan mana yang mau sarapan donat? 😂"
+   },
+   {
+    "jenis": "tengah",
+    "cuaca": "",
+    "teks": "Lomba dimulai. Satu jam pertama Tarno dapat lima ikan kecil. Kail Paijo diam, donatnya cuma dikerubutin semut.",
+    "kiri": [
+     "🍩"
+    ],
+    "kanan": [
+     "🐟*3"
+    ]
+   },
+   {
+    "jenis": "twist",
+    "cuaca": "",
+    "teks": "Tapi tunggu dulu. Tiba-tiba joran Paijo melengkung keras. Yang makan donatnya bukan ikan kecil, tapi kepiting raksasa.",
+    "kiri": [
+     "🦀",
+     "🎣"
+    ],
+    "kanan": []
+   },
+   {
+    "jenis": "hasil",
+    "cuaca": "",
+    "teks": "Kepiting itu narik Paijo sampai kecebur. Juri bingung. Ikan Tarno paling banyak, tangkapan Paijo paling besar. Juaranya? Kepitingnya, dia yang dapat donat.",
+    "kiri": [
+     "🦀"
+    ],
+    "kanan": [
+     "🐟*2"
+    ]
+   }
+  ],
+  "mbah": {
+   "kunci": [
+    "donat",
+    "cacing"
+   ],
+   "arti": "Artinya: jangan ngeremehin umpan orang lain. Tapi juga, jangan kasih donat ke kepiting. Mbah juga mau donat."
+  }
+ },
+ {
+  "id": "kodok-kelambu",
+  "judul": "Seratus kodok buat ngusir nyamuk",
+  "a": {
+   "nama": "Slamet",
+   "rupa": "warga_a"
+  },
+  "b": {
+   "nama": "Nanang",
+   "rupa": "warga_b"
+  },
+  "beats": [
+   {
+    "jenis": "buka",
+    "cuaca": "malam",
+    "teks": "Musim hujan, nyamuk di pulau lagi pesta. Slamet dan Nanang sama-sama nggak bisa tidur. Cara ngusirnya? Nah, ini.",
+    "kiri": [],
+    "kanan": []
+   },
+   {
+    "jenis": "a",
+    "cuaca": "malam",
+    "teks": "Slamet beli seratus kodok dari pasar dan melepas semuanya di halaman. Katanya kodok itu satpam alami.",
+    "kiri": [
+     "🐸*3"
+    ],
+    "kanan": []
+   },
+   {
+    "jenis": "b",
+    "cuaca": "malam",
+    "teks": "Nanang memasang kelambu di seluruh rumah. Kasur, kursi, sampai jendela. Rumahnya kayak bungkus lemper.",
+    "kiri": [],
+    "kanan": [
+     "🛏️"
+    ]
+   },
+   {
+    "jenis": "ejek",
+    "cuaca": "malam",
+    "teks": "Nanang kirim pesan tengah malam. Met, halamanmu lagi konser kodok ya? Kencang banget.",
+    "kiri": [
+     "🐸*2"
+    ],
+    "kanan": [],
+    "pesan": "Met, halamanmu lagi konser kodok ya? 🐸🎤"
+   },
+   {
+    "jenis": "tengah",
+    "cuaca": "malam",
+    "teks": "Malam pertama kodok Slamet berisik minta ampun. Nanang tidur pulas di dalam kelambu, nyamuk cuma bisa nonton dari luar.",
+    "kiri": [
+     "🐸*3"
+    ],
+    "kanan": [
+     "🛏️"
+    ]
+   },
+   {
+    "jenis": "twist",
+    "cuaca": "malam",
+    "teks": "Tapi tunggu dulu. Malam kedua, seekor tikus masuk rumah Nanang dan menggigit kelambunya sampai bolong besar.",
+    "kiri": [],
+    "kanan": [
+     "🐭",
+     "🛏️"
+    ]
+   },
+   {
+    "jenis": "hasil",
+    "cuaca": "malam",
+    "teks": "Semua nyamuk kampung masuk ke kelambu Nanang. Halaman Slamet bersih, kodoknya kenyang. Nanang sekarang tidur di teras Slamet, di sebelah kodok.",
+    "kiri": [
+     "🐸*3"
+    ],
+    "kanan": []
+   }
+  ],
+  "mbah": {
+   "kunci": [
+    "kodok",
+    "kelambu"
+   ],
+   "arti": "Artinya: kadang satpam yang berisik lebih berguna daripada pagar yang rapi. Kodoknya tolong jangan masuk pendopo Mbah."
+  }
+ },
+ {
+  "id": "ikan-asin",
+  "judul": "Listrik padam, ikan dijemur semua",
+  "a": {
+   "nama": "Joko",
+   "rupa": "warga_a"
+  },
+  "b": {
+   "nama": "Paijo",
+   "rupa": "warga_b"
+  },
+  "beats": [
+   {
+    "jenis": "buka",
+    "cuaca": "",
+    "teks": "Listrik di pulau padam, katanya seminggu. Joko dan Paijo baru aja panen ikan banyak banget. Harus diapain?",
+    "kiri": [
+     "🐟*2"
+    ],
+    "kanan": [
+     "🐟*2"
+    ]
+   },
+   {
+    "jenis": "a",
+    "cuaca": "",
+    "teks": "Joko nggak mau ambil risiko. Semua ikannya dibelah, digarami, dan dijemur. Halaman rumahnya jadi pabrik ikan asin.",
+    "kiri": [
+     "🐟*3",
+     "🧂"
+    ],
+    "kanan": []
+   },
+   {
+    "jenis": "b",
+    "cuaca": "",
+    "teks": "Paijo punya ide sendiri. Ikannya dimasukin kulkas yang mati, lalu kulkasnya dibungkus tiga selimut biar dinginnya awet.",
+    "kiri": [],
+    "kanan": [
+     "🧊*2"
+    ]
+   },
+   {
+    "jenis": "ejek",
+    "cuaca": "",
+    "teks": "Paijo kirim pesan sambil tutup hidung. Jok, bau ikan asinmu sampai ke pulau sebelah.",
+    "kiri": [
+     "🐟*2"
+    ],
+    "kanan": [],
+    "pesan": "Jok, bau ikan asinmu sampai pulau sebelah 🤢"
+   },
+   {
+    "jenis": "tengah",
+    "cuaca": "",
+    "teks": "Baru dua jam, listrik tiba-tiba nyala lagi. Kulkas Paijo dingin, ikannya segar. Joko melongo di depan ratusan ikan setengah kering.",
+    "kiri": [
+     "🐟*3"
+    ],
+    "kanan": [
+     "🧊"
+    ]
+   },
+   {
+    "jenis": "twist",
+    "cuaca": "",
+    "teks": "Tapi tunggu dulu. Sorenya kapal pedagang dari kota merapat, dan yang mereka cari cuma satu: ikan asin, berapa pun banyaknya.",
+    "kiri": [
+     "🛶"
+    ],
+    "kanan": []
+   },
+   {
+    "jenis": "hasil",
+    "cuaca": "",
+    "teks": "Ikan asin Joko ludes diborong. Paijo nawarin ikan segarnya, pedagangnya geleng. Pulangnya tiga hari, Pak, bisa busuk.",
+    "kiri": [
+     "🐟*2"
+    ],
+    "kanan": [
+     "🧊"
+    ]
+   }
+  ],
+  "mbah": {
+   "kunci": [
+    "asin",
+    "kulkas"
+   ],
+   "arti": "Artinya: yang awet itu bukan yang paling dingin, tapi yang paling sabar dijemur. Mbah titip ikan asin dua."
+  }
+ },
+ {
+  "id": "pisang-gentong",
+  "judul": "Nanam pisang pas kemarau",
+  "a": {
+   "nama": "Ratna",
+   "rupa": "warga_c"
+  },
+  "b": {
+   "nama": "Nining",
+   "rupa": "warga_d"
+  },
+  "beats": [
+   {
+    "jenis": "buka",
+    "cuaca": "kemarau",
+    "teks": "Kemarau bikin sumur kampung makin surut. Ratna dan Nining harus hemat air, tapi idenya beda total.",
+    "kiri": [],
+    "kanan": [
+     "🪣"
+    ]
+   },
+   {
+    "jenis": "a",
+    "cuaca": "kemarau",
+    "teks": "Ratna malah menanam pohon pisang di depan rumahnya, banyak sekali. Di tengah kemarau. Iya, kami juga bingung.",
+    "kiri": [
+     "🌱*3"
+    ],
+    "kanan": []
+   },
+   {
+    "jenis": "b",
+    "cuaca": "kemarau",
+    "teks": "Nining menimbun air di gentong besar, ditutup rapat, dijaga siang malam. Tiap tetes dihitung.",
+    "kiri": [],
+    "kanan": [
+     "🏺*2",
+     "🪣"
+    ]
+   },
+   {
+    "jenis": "ejek",
+    "cuaca": "kemarau",
+    "teks": "Nining kirim pesan. Na, airmu habis buat nyiram pisang? Sumurnya sampai nangis tuh.",
+    "kiri": [
+     "🌱*2"
+    ],
+    "kanan": [],
+    "pesan": "Na, airmu habis buat nyiram pisang? 😭"
+   },
+   {
+    "jenis": "tengah",
+    "cuaca": "kemarau",
+    "teks": "Seminggu kemudian, gentong Nining masih penuh. Pisang Ratna layu, halamannya kayak gurun mini.",
+    "kiri": [
+     "🌱*2"
+    ],
+    "kanan": [
+     "🏺*2"
+    ]
+   },
+   {
+    "jenis": "twist",
+    "cuaca": "kemarau",
+    "teks": "Tapi tunggu dulu. Gentong Nining kepanasan di bawah matahari, retak, dan airnya merembes habis dalam semalam.",
+    "kiri": [],
+    "kanan": [
+     "🏺",
+     "💧*2"
+    ]
+   },
+   {
+    "jenis": "hasil",
+    "cuaca": "kemarau",
+    "teks": "Nining datang ke rumah Ratna minta air. Ratna menebang satu batang pisang, dan airnya ngucur dari batangnya. Ternyata pisang itu nyimpen air.",
+    "kiri": [
+     "🍌",
+     "💧"
+    ],
+    "kanan": []
+   }
+  ],
+  "mbah": {
+   "kunci": [
+    "pisang",
+    "gentong"
+   ],
+   "arti": "Artinya: simpan air jangan cuma di satu tempat. Tanam yang bisa nyimpenin buatmu. Mbah haus, minta pisangnya."
+  }
+ }
+]

@@ -135,6 +135,40 @@ def boat(d, iso, i, j):
     d.polygon([P(i, j, z + 2.1), P(i, j, z + 0.6), P(i + 0.3, j, z + 0.7)], fill=(250, 248, 240))
 
 
+def mbah_spot(st):
+    """The tile of Mbah Wowo's pendopo: dry land a little way out of Kampung Sawah, toward the middle."""
+    world = st["world"]
+    hi, hj = ps.KAMPUNG["sawah"]["home"]
+    best, bd = (hi, hj), 1e9
+    for i in range(ps.N):
+        for j in range(ps.N):
+            if world["kind"][i][j] not in ("rumput", "pasir"):
+                continue
+            r = math.hypot(i - hi, j - hj)
+            if 2.6 <= r <= 4.5:
+                dd = abs(r - 3.2) + 0.15 * math.hypot(i - ps.N / 2, j - ps.N / 2)
+                if dd < bd:
+                    best, bd = (i, j), dd
+    return best
+
+
+_mbah_spr = {}
+
+
+def mbah_figure(img, x, y, s):
+    """Mbah Wowo sitting in his pendopo, s px tall."""
+    key = int(s / 4) * 4
+    if key < 12:
+        return
+    if key not in _mbah_spr:
+        import mbahwowo
+        m = mbahwowo.mbah(0.0, "open", None)
+        m = m.crop(m.getbbox())
+        _mbah_spr[key] = m.resize((max(1, int(key * m.width / m.height)), key), Image.LANCZOS)
+    m = _mbah_spr[key]
+    img.paste(m, (int(x - m.width / 2), int(y - m.height)), m)
+
+
 def build_terrain(st):
     iso = Iso(st)
     img = Image.new("RGB", iso.size(), CREAM)
@@ -211,6 +245,8 @@ def build_terrain(st):
                 objs.append((a + b, "boat", a + 0.5, b + 0.5))
     mi, mj = ps.MARKET
     objs.append((mi + mj + 1, "pasar", mi + 0.5, mj + 0.5))
+    bi, bj = mbah_spot(st)
+    objs.append((bi + bj + 1, "pendopo", bi + 0.5, bj + 0.5))
     for _, kind, i, j in sorted(objs, key=lambda o: o[2] + o[3]):
         if kind == "tree":
             tree(d, iso, i, j, rnd.uniform(0.8, 1.1), col=rnd.choice([(58, 150, 74), (72, 164, 80), (50, 136, 66)]))
@@ -224,6 +260,12 @@ def build_terrain(st):
             palm(d, iso, i, j)
         elif kind == "boat":
             boat(d, iso, i, j)
+        elif kind == "pendopo":                     # Mbah Wowo's open pavilion: four posts and a roof
+            z0 = iso.lvl(i, j)
+            box(d, iso, i, j, 0.9, 0.9, 0.08, (190, 150, 100), z0=z0)
+            for a, b in ((-0.38, -0.38), (0.38, -0.38), (-0.38, 0.38), (0.38, 0.38)):
+                box(d, iso, i + a, j + b, 0.08, 0.08, 1.1, (110, 72, 44), z0=z0)
+            box(d, iso, i, j, 1.0, 1.0, 0.05, (120, 78, 46), z0=z0 + 1.1, roof=(150, 80, 44), roof_h=0.8)
         elif kind == "pasar":
             box(d, iso, i - 0.2, j, 0.5, 0.5, 1.0, (210, 180, 130), roof=(230, 160, 40), roof_h=0.6)
             box(d, iso, i + 0.35, j + 0.2, 0.25, 0.25, 0.5, (150, 110, 70))
@@ -695,6 +737,12 @@ class Episode:
                     paste_icon(img, ic, x + sz * 0.48 * side, y - sz * 1.0, max(16, sz * 0.4))
                 else:
                     paste_icon(img, ic, x, y - sz * 1.3, max(16, sz * 0.4))
+        bi, bj = mbah_spot(self.st)                 # Mbah Wowo, the island's elder, always at his pendopo
+        mx, my = cam.s(*self.iso.p(bi + 0.5, bj + 0.5))
+        if -100 < mx < W + 100 and 0 < my < H + 100 and size > 26:
+            mbah_figure(img, mx, my, size * 1.25)
+            if sc.get("mbah") or (cam.zoom > 0.95 and not focus):
+                name_tag(img, mx, my - size * 1.35, "Mbah Wowo", (240, 128, 40))
         tags = sorted([(x, y, a) for _, a, x, y, *_ in figs if a["id"] in focus], key=lambda q: q[0])
         if u > 0.42:
             for n, (x, y, a) in enumerate(tags):

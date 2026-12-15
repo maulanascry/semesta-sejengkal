@@ -3,7 +3,7 @@
 The workflow wakes at every slot below. This script answers which kind of video (if any) belongs to the slot
 that woke it: each kind gets one slot per day, chosen from the date, and never the same slot two days running.
 
-    python jadwal.py "<cron string of the trigger>"   -> prints episode / fakta / none
+    python jadwal.py "<cron string of the trigger>"   -> prints episode / fakta / parodi / none
     python jadwal.py --show [days]                    -> prints the plan for the coming days (WIB)
 """
 import datetime as dt
@@ -18,9 +18,13 @@ SLOTS = {
                 ("15 12 * * *", "19:15"), ("43 12 * * *", "19:43"), ("33 13 * * *", "20:33")],
     "fakta": [("11 0 * * *", "07:11"), ("27 2 * * *", "09:27"), ("41 4 * * *", "11:41"),
               ("23 5 * * *", "12:23"), ("9 8 * * *", "15:09"), ("3 9 * * *", "16:03")],
+    "parodi": [("51 5 * * *", "12:51"), ("37 6 * * *", "13:37"), ("57 13 * * *", "20:57"),
+               ("29 14 * * *", "21:29"), ("53 14 * * *", "21:53"), ("17 15 * * *", "22:17")],
 }
 # days whose slot was promised in advance
 FIXED = {("episode", "2026-12-15"): "15 12 * * *"}
+# a kind posts nothing before its first day
+START = {"fakta": "2026-12-16", "parodi": "2026-12-16"}
 
 
 def _raw(kind, day):
@@ -44,6 +48,8 @@ def kind_for(cron, now=None):
         crons = [c for c, _ in slots]
         if cron in crons:
             day = now.astimezone(WIB).date()
+            if day.isoformat() < START.get(kind, ""):
+                return "none"
             return kind if crons.index(cron) == pick(kind, day) else "none"
     return "none"
 

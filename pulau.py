@@ -421,10 +421,23 @@ def build_sequel(st, record, vote_keys, event=None, voted=False):
         scenes.append({"type": "reveal", "cam": "mid", "days": (d1, d1), "label": label, "title": f"Hari ke-{d1}",
                        "pill": "Akhir musim", "narration": end})
     else:
+        end += mbah_line(ep)
         end += " Menurut kalian, habis ini kejadian apa? Pilih di komentar, nanti beneran kami jalankan di simulasinya."
         scenes.append({"type": "reveal", "cam": "mid", "days": (d1, d1), "label": label, "title": f"Hari ke-{d1}",
-                       "pill": "Kalian yang tentukan", "narration": end, "vote": [VOTE[k] for k in vote_keys]})
+                       "pill": "Kalian yang tentukan", "narration": end, "vote": [VOTE[k] for k in vote_keys],
+                       "mbah": bool(mbah_line(ep))})
     return scenes
+
+
+MBAH = ["Dari pendoponya, Mbah Wowo, sesepuh pulau, cuma geleng-geleng. Wowo, klowor.",
+        "Mbah Wowo, sesepuh pulau, nonton semua ini dari pendopo sambil ngelus jenggot. Wowo, jebrot.",
+        "Sementara itu Mbah Wowo, sesepuh pulau, cuma komentar satu kata dari pendoponya: pletok."]
+
+
+def mbah_line(ep):
+    """Mbah Wowo, the elder from the Kata Mbah Wowo shorts, comments on every other episode."""
+    return f" {MBAH[(ep // 2) % len(MBAH)]}" if ep % 2 == 0 else ""
+
 
 
 def build_story(st, record, vote_keys, event=None, voted=False):
@@ -542,9 +555,11 @@ def build_story(st, record, vote_keys, event=None, voted=False):
         end = f"{gone} Salurannya udah {_porsi(snap['canal'])}, dan Pantai jelas nggak bakal diam."
     else:
         end = f"{gone} {H} masih bertahan. Tapi sampai kapan?"
+    end += mbah_line(ep)
     end += " Menurut kalian, habis ini kejadian apa? Pilih di komentar, nanti beneran kami jalankan di simulasinya."
     scenes.append({"type": "reveal", "cam": "mid", "days": (d1, d1), "label": label, "title": f"Hari ke-{d1}",
-                   "pill": "Kalian yang tentukan", "narration": end, "vote": [VOTE[k] for k in vote_keys]})
+                   "pill": "Kalian yang tentukan", "narration": end, "vote": [VOTE[k] for k in vote_keys],
+                   "mbah": bool(mbah_line(ep))})
     return scenes
 
 
