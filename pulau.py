@@ -14,6 +14,7 @@ import sys
 
 import pulau_sim as ps
 import jadwal
+import promosi
 import pulau_render as pr
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -632,8 +633,27 @@ def make_title(scenes, record):
         return "Kami taruh 40 orang di 1 pulau, cuma ada 1 mata air | Semesta Sejengkal Ep 1"
     if ep >= SEASON_LEN:
         return f"Akhir musim: siapa yang menang? | Semesta Sejengkal Ep {ep}"
-    best = next((sc for sc in scenes if sc.get("type") == "compare"), None) or (scenes[-2] if len(scenes) > 2 else scenes[0])
-    return f"{best.get('pill') or best['title']} | Semesta Sejengkal Ep {ep}"
+    best = best_scene(scenes)
+    return promosi.judul_episode(best.get("pill") or best["title"], best["title"], ep, ep * 13)
+
+
+def best_scene(scenes):
+    return next((sc for sc in scenes if sc.get("type") == "compare"), None) or \
+        (scenes[-2] if len(scenes) > 2 else scenes[0])
+
+
+def thumb_hook(scenes, record):
+    if record["episode"] == 1 or not scenes:
+        return f"{scenes[0]['title']} 😱" if scenes else "Siapa yang bertahan? 😱"
+    pill = (best_scene(scenes).get("pill") or best_scene(scenes)["title"]).rstrip(" !.?")
+    return f"{pill}?! 😱"
+
+
+def vote_text(vote_keys):
+    if not vote_keys:
+        return ""
+    return ("Kejadian berikutnya apa? " + " / ".join(f"{VOTE[k][0]} {VOTE[k][1]}" for k in vote_keys) +
+            ". Tulis pilihanmu di komentar!")
 
 
 def describe(scenes, record, event, tally):
@@ -665,15 +685,6 @@ def upload(yt, video, scenes, record, event, tally, vote_keys):
         _, resp = req.next_chunk()
     vid = resp.get("id")
     log(f"Upload sukses: https://youtu.be/{vid} | {title}")
-    q = "Kejadian berikutnya apa? " + " / ".join(f"{VOTE[k][0]} {VOTE[k][1]}" for k in vote_keys) + \
-        ". Tulis pilihanmu di komentar!"
-    if not vote_keys:
-        return vid
-    try:   # the API cannot pin; it can be pinned by hand
-        yt.commentThreads().insert(part="snippet", body={"snippet": {
-            "videoId": vid, "topLevelComment": {"snippet": {"textOriginal": q}}}}).execute()
-    except Exception as e:
-        log(f"  (info) komentar tidak terkirim: {str(e)[:120]}")
     return vid
 
 
@@ -756,6 +767,8 @@ def main():
         ps.save(st, os.path.join(WORK, "pulau_state_sample.json"))
         return 0
     vid = upload(yt, out, scenes, record, event, tally, [] if st.get("season_over") else vote_keys)
+    promosi.episode(yt, vid, out, thumb_hook(scenes, record),
+                    vote_text([] if st.get("season_over") else vote_keys), WORK)
     st["last_video"] = {"id": vid, "vote": [] if st.get("season_over") else vote_keys, "episode": record["episode"]}
     st.setdefault("history", []).append({"episode": record["episode"], "video_id": vid, "event": event,
                                          "tally": tally})

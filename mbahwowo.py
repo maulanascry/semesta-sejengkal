@@ -19,6 +19,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 import adegan
 import jadwal
+import promosi
 import pulau_render as pr
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -613,7 +614,7 @@ def pick_set(state, sets, rnd):
 
 def upload(yt, video, fset):
     from googleapiclient.http import MediaFileUpload
-    title = f"{fset['judul']} | Kata Mbah Wowo #Shorts"[:100]
+    title = promosi.judul_fakta(fset, len(fset["id"]) + int(os.environ.get("GITHUB_RUN_NUMBER", "0")))
     desc = ("Mbah Wowo kasih fakta pakai bahasa kuno karangannya sendiri, untung ada yang terjemahin.\n\n" +
             "\n".join(f"{i + 1}. {f['arti']}" for i, f in enumerate(fset["fakta"])) +
             "\n\nFakta mana yang paling bikin kaget? Tulis di komentar.\n\n#faktaunik #fakta #shorts #semestasejengkal")
@@ -679,6 +680,7 @@ def main():
     from yt_auth import youtube_client
     yt = youtube_client(token, log=log)
     vid_id = upload(yt, out, fset)
+    promosi.fakta(yt, vid_id, fset, WORK)
     state.setdefault("used", []).append(fset["id"])
     state["n"] = state.get("n", 0) + 1
     state.setdefault("history", []).append({"set": fset["id"], "video_id": vid_id})

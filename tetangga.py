@@ -25,6 +25,7 @@ import adegan
 import kampung  # noqa: F401  (adds the kampung, the villagers and the weather to adegan)
 import mbahwowo as mw
 import jadwal
+import promosi
 import pulau_render as pr
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -468,7 +469,7 @@ class Video:
 def upload(yt, video, story):
     from googleapiclient.http import MediaFileUpload
     a, b = story["a"]["nama"], story["b"]["nama"]
-    title = f"{story['judul']} 😂 | Parodi Pulau #Shorts"[:100]
+    title = promosi.judul_parodi(story, len(story["id"]) + int(os.environ.get("GITHUB_RUN_NUMBER", "0")))
     desc = (f"{a} dan {b} tetanggaan di Pulau Semesta Sejengkal. Masalahnya sama, keputusannya berlawanan. "
             f"Lalu... tapi tunggu dulu.\n\nKamu tim {a} atau tim {b}? Tulis di komentar.\n\n"
             "Cerita ini parodi rekaan, tokoh dan kejadiannya fiksi.\n\n"
@@ -539,6 +540,7 @@ def main():
     from yt_auth import youtube_client
     yt = youtube_client(token, log=log)
     vid_id = upload(yt, out, story)
+    promosi.parodi(yt, vid_id, vid, story, n, WORK)
     if story.get("sumber") != "gemini":
         state.setdefault("used", []).append(story["id"])
     state["n"] = n + 1

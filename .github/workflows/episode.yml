@@ -74,7 +74,6 @@ jobs:
           echo "Slot ini: $KIND"
 
       - uses: actions/setup-python@v5
-        if: steps.plan.outputs.kind != 'none'
         with:
           python-version: '3.11'
 
@@ -112,6 +111,16 @@ jobs:
             python pulau.py $ARGS 2>&1 | tee pulau_work_run.log
           fi
 
+      - name: Post comments whose video is now public
+        if: always() && inputs.no_upload != true
+        env:
+          YOUTUBE_TOKEN_JSON_SEMESTA: ${{ secrets.YOUTUBE_TOKEN_JSON_SEMESTA }}
+        run: |
+          if [ -f komentar_antre.json ] && [ "$(python promosi.py --ada)" != "0" ]; then
+            pip install -q google-api-python-client google-auth requests
+            python promosi.py --antre || true
+          fi
+
       - name: Save video as artifact
         if: always() && steps.plan.outputs.kind != 'none'
         uses: actions/upload-artifact@v4
@@ -121,17 +130,22 @@ jobs:
             pulau_work/*.mp4
             mbahwowo_work/*.mp4
             tetangga_work/*.mp4
+            pulau_work/sampul.jpg
+            mbahwowo_work/sampul.jpg
+            tetangga_work/sampul.jpg
             pulau_work/*_log.json
             pulau_work_run.log
           if-no-files-found: ignore
           retention-days: 7
 
       - name: Commit simulation state
-        if: success() && inputs.no_upload != true && steps.plan.outputs.kind != 'none'
+        if: always() && inputs.no_upload != true
         run: |
           git config user.name "Semesta Sejengkal Bot"
           git config user.email "bot@semesta.local"
-          for f in pulau_state.json fakta_state.json tetangga_state.json; do [ -f "$f" ] && git add "$f"; done; true
+          for f in pulau_state.json fakta_state.json tetangga_state.json komentar_antre.json; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
           if git diff --staged --quiet; then exit 0; fi
           git commit -m "chore: semesta sejengkal state"
           for i in 1 2 3; do
