@@ -1,11 +1,12 @@
-"""Kata Mbah Dudu: fakta unik Shorts for Semesta Sejengkal.
+"""Kata Mbah Wowo: fakta unik Shorts for Semesta Sejengkal.
 
-Mbah Dudu, a solemn old sage in a blangkon, says each fact in a made-up "ancient language" (in the spirit of
-the viral syududu clips, but our own character), then a cheerful translator says what it means.
+Mbah Wowo, a solemn old sage in a blangkon, says each fact in his own made-up "ancient language" (a silly-talk
+format that is trending, but with our own character and our own words), then a cheerful translator says what
+it means.
 Three facts per video from data/fakta.json, a hand-checked bank; nothing is made up by an AI at run time.
 
-    python sududu.py --no-upload --silent        # sample without voice
-    python sududu.py                             # render + upload (needs YOUTUBE_TOKEN_JSON_SEMESTA)
+    python mbahwowo.py --no-upload --silent        # sample without voice
+    python mbahwowo.py                             # render + upload (needs YOUTUBE_TOKEN_JSON_SEMESTA)
 """
 import argparse
 import json
@@ -19,7 +20,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 import pulau_render as pr
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-WORK = os.path.join(HERE, "sududu_work")
+WORK = os.path.join(HERE, "mbahwowo_work")
 STATE = os.path.join(HERE, "fakta_state.json")
 FACTS = os.path.join(HERE, "data", "fakta.json")
 PRIVACY = os.environ.get("SEMESTA_PRIVACY") or "public"
@@ -45,10 +46,10 @@ def fred(size):
 # ----------------------------------------------------------------------------
 # Script
 # ----------------------------------------------------------------------------
-SYL = ["su", "du", "dun", "ka", "lo", "mbe", "ra", "ki", "ta", "wa", "ja", "ba", "la", "ngo", "ri", "pe", "ko",
-       "nda", "gu", "mbo", "sya", "li"]
-OPEN = ["Sududu!", "Hmm... sududu.", "Ehem. Sududu!", "Sududu, sududu!"]
-CLOSE = ["syalala!", "dudu, dudu!", "lalaba!", "kolo-kolo!", "mbesudu!"]
+SYL = ["wo", "wa", "klo", "bre", "jeb", "ngo", "pi", "ta", "gom", "bli", "ra", "ki", "mbe", "plo", "ce", "gu",
+       "ndo", "ji", "tre", "kum", "po", "le"]
+OPEN = ["Wowo!", "Ehem... wowo.", "Wowo, wowo!", "Hmm, wowowo!"]
+CLOSE = ["jebrot!", "klowor!", "gendhang-gendhang!", "pletok!", "wowowo!"]
 ARTI = ["Artinya:", "Maksud Mbah:", "Terjemahannya:"]
 
 
@@ -75,14 +76,14 @@ def gibberish(r, keys):
 def build_script(fset, seed):
     r = random.Random(seed)
     sc = [{"type": "hook", "who": "arti", "mood": "arti",
-           "narration": f"Mbah Dudu mau kasih tiga fakta soal {fset['topik']}. Tenang, aku yang terjemahin.",
+           "narration": f"Mbah Wowo mau kasih tiga fakta soal {fset['topik']}. Tenang, aku yang terjemahin.",
            "emo": "📜", "card": fset["judul"]}]
     for i, f in enumerate(fset["fakta"]):
         sc.append({"type": "station", "who": "mbah", "mood": "mbah", "narration": gibberish(r, f["kunci"]),
                    "keys": f["kunci"], "n": i + 1})
         sc.append({"type": "reveal", "who": "arti", "mood": "arti", "narration": f"{ARTI[i % 3]} {f['arti']}",
                    "keys": f["kunci"], "emo": f["emo"], "n": i + 1})
-    sc.append({"type": "station", "who": "mbah", "mood": "mbah", "narration": "Sududu... subsakrep, lalaba!",
+    sc.append({"type": "station", "who": "mbah", "mood": "mbah", "narration": "Wowo... subsakrep, jebrot!",
                "keys": ["subsakrep"], "n": 4})
     sc.append({"type": "outro", "who": "arti", "mood": "arti", "emo": "🔔", "n": 4,
                "narration": "Artinya: fakta mana yang bikin kamu kaget? Tulis di komentar, dan ikuti biar besok "
@@ -91,7 +92,7 @@ def build_script(fset, seed):
 
 
 # ----------------------------------------------------------------------------
-# Mbah Dudu
+# Mbah Wowo
 # ----------------------------------------------------------------------------
 SS = 2
 CW, CH = 720, 1000
@@ -107,7 +108,7 @@ def _sh(c, f):
 
 
 def draw_mbah(mouth=0.0, eyes="open", arm=None):
-    """Mbah Dudu sitting cross-legged. arm: None (hand on knee) or the wag angle in radians."""
+    """Mbah Wowo sitting cross-legged. arm: None (hand on knee) or the wag angle in radians."""
     im = Image.new("RGBA", (CW * SS, CH * SS), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     S = lambda *v: [x * SS for x in v]
@@ -331,7 +332,7 @@ def header(img, topik, n, t_in):
     d.rounded_rectangle((60, 70, 60 + w, 122), radius=26, fill=(255, 255, 255, 235))
     d.ellipse((80, 87, 98, 105), fill=ORANGE)
     d.text((110, 78), label, font=f1, fill=INK)
-    d.text((60, 140), "Kata Mbah Dudu", font=fred(92), fill=(255, 246, 226))
+    d.text((60, 140), "Kata Mbah Wowo", font=fred(92), fill=(255, 246, 226))
     d.text((64, 248), f"soal {topik}", font=pr.font(44, "Bold"), fill=(255, 214, 150))
     for k in range(3):                                           # progress: three facts
         x = W - 210 + k * 52
@@ -514,14 +515,14 @@ def pick_set(state, sets, rnd):
 
 def upload(yt, video, fset):
     from googleapiclient.http import MediaFileUpload
-    title = f"{fset['judul']} | Kata Mbah Dudu #Shorts"[:100]
-    desc = ("Mbah Dudu kasih fakta pakai bahasa kuno karangannya sendiri, untung ada yang terjemahin.\n\n" +
+    title = f"{fset['judul']} | Kata Mbah Wowo #Shorts"[:100]
+    desc = ("Mbah Wowo kasih fakta pakai bahasa kuno karangannya sendiri, untung ada yang terjemahin.\n\n" +
             "\n".join(f"{i + 1}. {f['arti']}" for i, f in enumerate(fset["fakta"])) +
             "\n\nFakta mana yang paling bikin kaget? Tulis di komentar.\n\n#faktaunik #fakta #shorts #semestasejengkal")
     req = yt.videos().insert(
         part="snippet,status",
         body={"snippet": {"title": title, "description": desc[:4900],
-                          "tags": ["fakta unik", "fakta menarik", "kata mbah dudu", "semesta sejengkal", fset["topik"]],
+                          "tags": ["fakta unik", "fakta menarik", "kata mbah wowo", "semesta sejengkal", fset["topik"]],
                           "categoryId": "27", "defaultLanguage": "id", "defaultAudioLanguage": "id"},
               "status": {"privacyStatus": PRIVACY, "selfDeclaredMadeForKids": False}},
         media_body=MediaFileUpload(video, chunksize=-1, resumable=True, mimetype="video/mp4"))
@@ -561,7 +562,7 @@ def main():
     os.makedirs(WORK, exist_ok=True)
     kokbeda.MOODS.update({"mbah": ("-12%", "-14Hz"), "arti": ("+8%", "+2Hz")})
     semesta_voice.install(kokbeda)
-    data = {"object": "sududu", "scenes": scenes}
+    data = {"object": "mbahwowo", "scenes": scenes}
     timeline, voice, mix, total = semesta_voice.build_audio(kokbeda, data, WORK, silent=args.silent)
     words = [w for tl in timeline for w in tl["words"]]
     n = int((total + 0.3) * args.fps) + 1
@@ -570,7 +571,7 @@ def main():
     else:
         env = wav_envelope(voice, args.fps, n)
     # the mouth moves only on Mbah's lines; the translator is off screen
-    out = args.out or os.path.join(WORK, f"sududu_{fset['id']}.mp4")
+    out = args.out or os.path.join(WORK, f"mbahwowo_{fset['id']}.mp4")
     vid = Video(fset, scenes, timeline, env, args.fps)
     pr.render_video(vid, words, total + 0.3, out, fps=args.fps, audio=mix, log=log)
     log("video:", out)

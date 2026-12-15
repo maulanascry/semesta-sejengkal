@@ -54,7 +54,7 @@ jobs:
           else
             KIND="${{ inputs.kind }}"
           fi
-          if [ "$KIND" = "fakta" ] && [ ! -f sududu.py ]; then KIND=none; fi
+          if [ "$KIND" = "fakta" ] && [ ! -f mbahwowo.py ]; then KIND=none; fi
           echo "kind=$KIND" >> "$GITHUB_OUTPUT"
           echo "Slot ini: $KIND"
 
@@ -87,7 +87,7 @@ jobs:
           if [ "${{ inputs.no_upload }}" = "true" ]; then ARGS="$ARGS --no-upload"; fi
           if [ "${{ inputs.new_season }}" = "true" ]; then ARGS="$ARGS --new-season"; fi
           if [ "${{ steps.plan.outputs.kind }}" = "fakta" ]; then
-            python sududu.py $([ "${{ inputs.no_upload }}" = "true" ] && echo --no-upload) 2>&1 | tee pulau_work_run.log
+            python mbahwowo.py $([ "${{ inputs.no_upload }}" = "true" ] && echo --no-upload) 2>&1 | tee pulau_work_run.log
           else
             python pulau.py $ARGS 2>&1 | tee pulau_work_run.log
           fi
@@ -99,7 +99,7 @@ jobs:
           name: pulau-episode
           path: |
             pulau_work/*.mp4
-            sududu_work/*.mp4
+            mbahwowo_work/*.mp4
             pulau_work/*_log.json
             pulau_work_run.log
           if-no-files-found: ignore

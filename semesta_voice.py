@@ -24,7 +24,7 @@ STYLE = {
               "teman. Tempo agak cepat, intonasi naik turun, jangan datar dan jangan kaku"),
     "mikir": ("Bacakan seperti pendongeng YouTube Shorts yang santai dan hangat, nadanya bikin penasaran lalu akrab "
               "waktu mengajak penonton memilih. Jangan datar dan jangan kaku"),
-    # Kata Mbah Dudu (sududu.py): an old sage speaking a made-up language, and his cheerful translator
+    # Kata Mbah Wowo (mbahwowo.py): an old sage speaking a made-up language, and his cheerful translator
     "mbah": ("Ucapkan seperti kakek sakti yang serius, dramatis dan penuh wibawa, suara berat dan agak serak, pelan, "
              "dengan jeda dan penekanan kocak. Kata-katanya memang bahasa karangan, baca saja bunyinya dengan yakin"),
     "arti": ("Bacakan seperti penerjemah muda yang santai, ceria dan agak geli, kayak lagi ngasih tahu fakta seru ke "
@@ -32,8 +32,8 @@ STYLE = {
 }
 # a different voice for some moods (Gemini voice, edge-tts voice); other moods use the default voices
 MOOD_VOICE = {
-    "mbah": (os.environ.get("SUDUDU_MBAH_VOICE") or "Algenib", "id-ID-ArdiNeural"),
-    "arti": (os.environ.get("SUDUDU_ARTI_VOICE") or "Aoede", "id-ID-GadisNeural"),
+    "mbah": (os.environ.get("MBAH_WOWO_VOICE") or "Algenib", "id-ID-ArdiNeural"),
+    "arti": (os.environ.get("MBAH_WOWO_ARTI_VOICE") or "Aoede", "id-ID-GadisNeural"),
 }
 
 
