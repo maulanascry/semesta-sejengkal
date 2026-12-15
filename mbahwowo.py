@@ -17,6 +17,7 @@ import sys
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
+import adegan
 import pulau_render as pr
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -80,9 +81,9 @@ def build_script(fset, seed):
            "emo": "📜", "card": fset["judul"]}]
     for i, f in enumerate(fset["fakta"]):
         sc.append({"type": "station", "who": "mbah", "mood": "mbah", "narration": gibberish(r, f["kunci"]),
-                   "keys": f["kunci"], "n": i + 1})
+                   "keys": f["kunci"], "n": i + 1, "fakta": i})
         sc.append({"type": "reveal", "who": "arti", "mood": "arti", "narration": f"{ARTI[i % 3]} {f['arti']}",
-                   "keys": f["kunci"], "emo": f["emo"], "n": i + 1})
+                   "keys": f["kunci"], "emo": f["emo"], "n": i + 1, "fakta": i})
     sc.append({"type": "station", "who": "mbah", "mood": "mbah", "narration": "Wowo... subsakrep, jebrot!",
                "keys": ["subsakrep"], "n": 4})
     sc.append({"type": "outro", "who": "arti", "mood": "arti", "emo": "🔔", "n": 4,
@@ -340,7 +341,7 @@ def header(img, topik, n, t_in):
         d.ellipse((x, 88, x + 34, 122), fill=ORANGE if on else (255, 255, 255, 90))
 
 
-def bubble(img, text, keys, shown, pop, mouth_xy):
+def bubble(img, text, keys, shown, pop, mouth_xy, tail_len=10000):
     """Speech bubble with the made-up words appearing as they are spoken."""
     d = ImageDraw.Draw(img)
     fnt = fred(64)
@@ -354,7 +355,9 @@ def bubble(img, text, keys, shown, pop, mouth_xy):
     s = pop
     box = (cxm - (cxm - x0) * s, cym - (cym - y0) * s, cxm + (x1 - cxm) * s, cym + (y1 - cym) * s)
     tx, ty = mouth_xy                                             # tail points at the side of Mbah's head
-    d.polygon((W / 2 + 110, box[3] - 4, W / 2 + 200, box[3] - 4, tx, ty), fill=(255, 252, 244))
+    bx = W / 2 + 110 if tail_len > 1000 else min(max(tx - 20, box[0] + 70), box[2] - 160)
+    ty = min(ty, box[3] + tail_len)
+    d.polygon((bx, box[3] - 4, bx + 90, box[3] - 4, tx, ty), fill=(255, 252, 244))
     d.rounded_rectangle(box, radius=46, fill=(255, 252, 244), outline=(60, 40, 30), width=5)
     keyset = {k.lower() for k in keys}
     k = 0
@@ -447,22 +450,118 @@ def brand(img):
     d.text((x + 52, 1850), txt, font=f, fill=(255, 255, 255, 230))
 
 
+def shade_band(img, top=True):
+    """Dark gradient behind the header (top) or the cards (bottom) so text stays readable on any scene."""
+    g = Image.new("L", (1, 256))
+    for y in range(256):
+        g.putpixel((0, y), int(150 * (1 - y / 255) ** 1.6))
+    g = g.resize((W, 520))
+    if not top:
+        g = g.transpose(Image.FLIP_TOP_BOTTOM)
+    lay = Image.new("RGBA", (W, 520), (8, 6, 14, 255))
+    lay.putalpha(g)
+    img.alpha_composite(lay, (0, 0 if top else H - 520))
+
+
+_ring = {}
+
+
+def mbah_inset(img, mouth, eyes, arm, cx, cy, size, bob):
+    """Mbah Wowo in a round frame in the corner, so the scene keeps the screen."""
+    m = mbah(mouth, eyes, arm).crop((90, 140, 690, 740)).resize((size, size), Image.LANCZOS)
+    key = size
+    if key not in _ring:
+        mask = Image.new("L", (size * 2, size * 2), 0)
+        ImageDraw.Draw(mask).ellipse((0, 0, size * 2 - 1, size * 2 - 1), fill=255)
+        _ring[key] = mask.resize((size, size), Image.LANCZOS)
+    mask = _ring[key]
+    disc = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    bg = Image.new("RGBA", (size, size), (120, 74, 44, 255))
+    ImageDraw.Draw(bg).ellipse((-size * 0.2, size * 0.1, size * 1.2, size * 1.6), fill=(255, 200, 120, 255))
+    disc.paste(bg, (0, 0), mask)
+    m2 = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    m2.paste(m, (0, 0), Image.fromarray(__import__("numpy").minimum(
+        __import__("numpy").array(m.getchannel("A")), __import__("numpy").array(mask))))
+    disc.alpha_composite(m2)
+    x0, y0 = int(cx - size / 2), int(cy - size / 2 + bob)
+    sh = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    ImageDraw.Draw(sh).ellipse((x0 + 8, y0 + 14, x0 + size + 8, y0 + size + 14), fill=(0, 0, 0, 110))
+    img.alpha_composite(sh.filter(ImageFilter.GaussianBlur(10)))
+    d = ImageDraw.Draw(img)
+    d.ellipse((x0 - 10, y0 - 10, x0 + size + 10, y0 + size + 10), fill=(255, 252, 244))
+    d.ellipse((x0 - 4, y0 - 4, x0 + size + 4, y0 + size + 4), fill=ORANGE)
+    img.alpha_composite(disc, (x0, y0))
+    f = pr.font(28, "Bold", False)
+    tw = d.textlength("Mbah Wowo", font=f)
+    d.rounded_rectangle((cx - tw / 2 - 18, y0 + size - 16, cx + tw / 2 + 18, y0 + size + 30), radius=23, fill=INK)
+    d.text((cx - tw / 2, y0 + size - 10), "Mbah Wowo", font=f, fill=(255, 246, 226))
+
+
 class Video:
-    def __init__(self, fset, scenes, timeline, envelope, fps):
+    def __init__(self, fset, scenes, timeline, envelope, fps, seed=0):
         self.fset, self.sc, self.tl, self.env, self.fps = fset, scenes, timeline, envelope, fps
         self.bg = background()
+        self.seed = seed
+        self.shots = {}
+        self.last, self.last_idx, self.prev = None, -1, None
+
+    def shot(self, idx):
+        """The 2.5D scene for a fact line: wide while Mbah speaks, close-up while it is translated."""
+        if idx not in self.shots:
+            sc, tl = self.sc[idx], self.tl[idx]
+            fact = self.fset["fakta"][sc["fakta"]]
+            base = (self.seed * 1009 + sc["fakta"] * 97 + len(self.fset["id"])) * 2
+            kind = "lebar" if sc["type"] == "station" else "dekat"
+            self.shots[idx] = adegan.Scene(adegan.spec_for(fact), base + (kind == "dekat"), kind, tl["dur"])
+            for k in list(self.shots):
+                if k < idx - 1:
+                    del self.shots[k]
+        return self.shots[idx]
 
     def frame(self, t, words):
         idx = 0
         for i, tl in enumerate(self.tl):
             if t >= tl["start"]:
                 idx = i
+        if idx != self.last_idx:
+            self.prev, self.last_idx = self.last, idx
         sc, tl = self.sc[idx], self.tl[idx]
         lt = t - tl["start"]
-        img = self.bg.copy()
         f = int(t * self.fps)
         amp = self.env[f] if f < len(self.env) else 0.0
         talking = sc["who"] == "mbah"
+        if "fakta" in sc:
+            img = self.fact_frame(idx, sc, tl, t, lt, amp, talking)
+        else:
+            img = self.pendopo_frame(sc, tl, t, lt, amp, talking)
+        brand(img)
+        out = img.convert("RGB")
+        if self.prev is not None and lt < 0.28:            # quick cross-fade between shots
+            out = Image.blend(self.prev, out, lt / 0.28)
+        self.last = out
+        return out
+
+    def fact_frame(self, idx, sc, tl, t, lt, amp, talking):
+        img = self.shot(idx).frame(lt)
+        shade_band(img, top=True)
+        header(img, self.fset["topik"], sc["n"] - 1 if talking else sc["n"], lt)
+        tw = tl["words"]
+        if talking:
+            shade_band(img, top=False)
+            eyes = "wide" if lt < 0.5 or "!" in sc["narration"][-3:] and lt > tl["dur"] - 0.6 else "open"
+            arm = 0.32 * math.sin(t * 9) - 0.1
+            size, cx, cy = 340, 250, 1590
+            shown = sum(1 for _, s, _ in tw if s <= t) + 1
+            bubble(img, sc["narration"], sc.get("keys", []), shown, ease_pop(lt / 0.35), (cx, cy - size / 2), 110)
+            mbah_inset(img, amp, eyes, arm, cx, cy, size, 6 * math.sin(t * 7))
+        else:
+            shade_band(img, top=False)
+            arti_card(img, sc["narration"], sc.get("keys", []), tw, t, min(1.0, lt / 0.3), "ARTINYA")
+            mbah_inset(img, 0.0, "closed", None, W - 175, 420, 220, 6 * math.sin(t * 3))
+        return img
+
+    def pendopo_frame(self, sc, tl, t, lt, amp, talking):
+        img = self.bg.copy()
         sparkles(img, t, 1.0 if talking else 0.25)
         mouth = amp if talking else 0.0
         if talking:
@@ -484,22 +583,20 @@ class Video:
             shown = sum(1 for _, s, _ in tw if s <= t) + 1
             bubble(img, sc["narration"], sc.get("keys", []), shown, ease_pop(lt / 0.35),
                    (W / 2 + 215, my + 300))
+        elif sc["type"] == "hook":
+            d = ImageDraw.Draw(img)
+            fnt = fred(78)
+            lines = wrap(d, sc["card"].split(), fnt, 900)
+            for i, ln in enumerate(lines):
+                s = " ".join(ln)
+                w2 = d.textlength(s, font=fnt)
+                d.text((W / 2 - w2 / 2 + 4, 380 + i * 92 + 4), s, font=fnt, fill=(0, 0, 0, 120))
+                d.text((W / 2 - w2 / 2, 380 + i * 92), s, font=fnt, fill=(255, 246, 226))
+            arti_card(img, sc["narration"], [], tw, t, min(1.0, lt / 0.3), "TERJEMAHAN")
         else:
-            if sc["type"] == "hook":
-                d = ImageDraw.Draw(img)
-                fnt = fred(78)
-                lines = wrap(d, sc["card"].split(), fnt, 900)
-                for i, ln in enumerate(lines):
-                    s = " ".join(ln)
-                    w2 = d.textlength(s, font=fnt)
-                    d.text((W / 2 - w2 / 2 + 4, 380 + i * 92 + 4), s, font=fnt, fill=(0, 0, 0, 120))
-                    d.text((W / 2 - w2 / 2, 380 + i * 92), s, font=fnt, fill=(255, 246, 226))
-                arti_card(img, sc["narration"], [], tw, t, min(1.0, lt / 0.3), "TERJEMAHAN")
-            else:
-                big_emoji(img, sc.get("emo", "✨"), lt)
-                arti_card(img, sc["narration"], sc.get("keys", []), tw, t, min(1.0, lt / 0.3), "ARTINYA")
-        brand(img)
-        return img.convert("RGB")
+            big_emoji(img, sc.get("emo", "✨"), lt)
+            arti_card(img, sc["narration"], sc.get("keys", []), tw, t, min(1.0, lt / 0.3), "ARTINYA")
+        return img
 
 
 # ----------------------------------------------------------------------------
@@ -541,6 +638,7 @@ def main():
     ap.add_argument("--set", default=None, help="fact set id")
     ap.add_argument("--fps", type=int, default=int(os.environ.get("SEMESTA_FPS", "30")))
     ap.add_argument("--out", default=None)
+    ap.add_argument("--seed", type=int, default=0, help="change the look of the scenes (tests)")
     args = ap.parse_args()
 
     token = os.environ.get("YOUTUBE_TOKEN_JSON_SEMESTA", "").strip()
@@ -572,7 +670,7 @@ def main():
         env = wav_envelope(voice, args.fps, n)
     # the mouth moves only on Mbah's lines; the translator is off screen
     out = args.out or os.path.join(WORK, f"mbahwowo_{fset['id']}.mp4")
-    vid = Video(fset, scenes, timeline, env, args.fps)
+    vid = Video(fset, scenes, timeline, env, args.fps, seed=state.get("n", 0) * 7 + args.seed)
     pr.render_video(vid, words, total + 0.3, out, fps=args.fps, audio=mix, log=log)
     log("video:", out)
     if args.no_upload:

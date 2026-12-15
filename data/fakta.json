@@ -1,74 +1,864 @@
 [
- {"id": "laut1", "topik": "hewan laut", "judul": "Gurita punya 3 jantung?!", "fakta": [
-  {"arti": "Gurita punya tiga jantung, dan darahnya berwarna biru.", "kunci": ["tiga", "biru"], "emo": "🐙"},
-  {"arti": "Pada kuda laut, yang hamil dan melahirkan justru si jantan.", "kunci": ["jantan"], "emo": "🐠"},
-  {"arti": "Bintang laut nggak punya otak, dan nggak punya darah juga.", "kunci": ["otak"], "emo": "⭐"}]},
- {"id": "darat1", "topik": "hewan darat", "judul": "Kupu-kupu mencicipi pakai kaki?!", "fakta": [
-  {"arti": "Kupu-kupu merasakan rasa makanan pakai kakinya.", "kunci": ["kaki"], "emo": "🦋"},
-  {"arti": "Semut nggak punya paru-paru. Mereka bernapas lewat lubang-lubang kecil di badannya.", "kunci": ["paru"], "emo": "🐜"},
-  {"arti": "Gajah dewasa nggak bisa melompat sama sekali.", "kunci": ["lompat"], "emo": "🐘"}]},
- {"id": "indo1", "topik": "alam Indonesia", "judul": "Bunga selebar 1 meter ada di Indonesia", "fakta": [
-  {"arti": "Indonesia punya lebih dari tujuh belas ribu pulau.", "kunci": ["pulau"], "emo": "🏝️"},
-  {"arti": "Rafflesia arnoldii, bunga tunggal terbesar di dunia, bisa selebar satu meter dan baunya kayak bangkai.", "kunci": ["meter"], "emo": "🌺"},
-  {"arti": "Komodo cuma hidup liar di Indonesia, dan betinanya bisa punya anak tanpa kawin dengan jantan.", "kunci": ["komodo"], "emo": "🦎"}]},
- {"id": "angkasa1", "topik": "luar angkasa", "judul": "Planet yang harinya lebih lama dari tahunnya", "fakta": [
-  {"arti": "Di planet Venus, satu hari lebih lama daripada satu tahunnya.", "kunci": ["Venus"], "emo": "🪐"},
-  {"arti": "Cahaya matahari butuh sekitar delapan menit untuk sampai ke Bumi.", "kunci": ["delapan"], "emo": "☀️"},
-  {"arti": "Bulan menjauh dari Bumi hampir empat sentimeter setiap tahun.", "kunci": ["bulan"], "emo": "🌙"}]},
- {"id": "tubuh1", "topik": "tubuh manusia", "judul": "Bayi punya tulang lebih banyak dari kamu", "fakta": [
-  {"arti": "Bayi lahir dengan sekitar tiga ratus tulang, tapi orang dewasa cuma punya dua ratus enam.", "kunci": ["tulang"], "emo": "🦴"},
-  {"arti": "Otak cuma sekitar dua persen berat badan, tapi memakai sekitar dua puluh persen energi tubuh.", "kunci": ["otak"], "emo": "🧠"},
-  {"arti": "Kuku tangan tumbuh lebih cepat daripada kuku kaki.", "kunci": ["kuku"], "emo": "💅"}]},
- {"id": "gunung1", "topik": "gunung api Indonesia", "judul": "Gunung di Indonesia yang bikin Eropa tanpa musim panas", "fakta": [
-  {"arti": "Letusan Gunung Tambora tahun 1815 bikin Eropa mengalami tahun tanpa musim panas.", "kunci": ["Tambora"], "emo": "🌋"},
-  {"arti": "Suara letusan Krakatau tahun 1883 terdengar sampai hampir lima ribu kilometer jauhnya.", "kunci": ["Krakatau"], "emo": "💥"},
-  {"arti": "Danau Toba terbentuk dari letusan gunung super sekitar tujuh puluh empat ribu tahun lalu.", "kunci": ["Toba"], "emo": "🏞️"}]},
- {"id": "tumbuh1", "topik": "tumbuhan dan makanan", "judul": "Pisang itu buah beri, stroberi bukan", "fakta": [
-  {"arti": "Menurut ilmu tumbuhan, pisang termasuk buah beri, tapi stroberi justru bukan.", "kunci": ["pisang"], "emo": "🍌"},
-  {"arti": "Beberapa jenis bambu bisa tumbuh hampir satu meter dalam sehari.", "kunci": ["bambu"], "emo": "🎋"},
-  {"arti": "Madu bisa awet bertahun-tahun karena kadar airnya rendah dan sifatnya asam.", "kunci": ["madu"], "emo": "🍯"}]},
- {"id": "indo2", "topik": "hewan Indonesia", "judul": "Matanya sebesar otaknya sendiri", "fakta": [
-  {"arti": "Satu bola mata tarsius kira-kira sebesar otaknya sendiri.", "kunci": ["tarsius"], "emo": "👀"},
-  {"arti": "Ketam kenari adalah kepiting darat terbesar, capitnya kuat sampai bisa membuka kelapa.", "kunci": ["kelapa"], "emo": "🦀"},
-  {"arti": "Burung cendrawasih jantan menari dan pamer bulu untuk memikat betina.", "kunci": ["cendrawasih"], "emo": "🦜"}]},
- {"id": "dalam1", "topik": "laut dalam", "judul": "Hiu lebih tua daripada pohon", "fakta": [
-  {"arti": "Palung Mariana dalamnya sekitar sebelas kilometer. Gunung Everest dimasukkan pun masih tenggelam.", "kunci": ["sebelas"], "emo": "🌊"},
-  {"arti": "Sebagian besar lautan di Bumi belum pernah dijelajahi manusia secara langsung.", "kunci": ["laut"], "emo": "🤿"},
-  {"arti": "Hiu sudah ada di Bumi lebih dulu daripada pohon.", "kunci": ["hiu"], "emo": "🦈"}]},
- {"id": "cuaca1", "topik": "alam dan cuaca", "judul": "Petir lebih panas dari matahari?!", "fakta": [
-  {"arti": "Petir bisa lebih panas daripada permukaan matahari.", "kunci": ["petir"], "emo": "⚡"},
-  {"arti": "Pelangi sebenarnya berbentuk lingkaran penuh. Dari darat kita cuma lihat sebagian.", "kunci": ["pelangi"], "emo": "🌈"},
-  {"arti": "Air laut asin karena mineral dari batuan dibawa sungai ke laut selama jutaan tahun.", "kunci": ["asin"], "emo": "🧂"}]},
- {"id": "darat2", "topik": "hewan unik", "judul": "Lumba-lumba tidur pakai setengah otak", "fakta": [
-  {"arti": "Lumba-lumba tidur dengan setengah otaknya, setengahnya lagi tetap berjaga.", "kunci": ["lumba"], "emo": "🐬"},
-  {"arti": "Kelelawar adalah satu-satunya mamalia yang benar-benar bisa terbang.", "kunci": ["kelelawar"], "emo": "🦇"},
-  {"arti": "Lidah jerapah panjangnya sekitar setengah meter, warnanya biru kehitaman.", "kunci": ["lidah"], "emo": "🦒"}]},
- {"id": "serangga1", "topik": "serangga dan kawan-kawan", "judul": "Kecoak bisa hidup tanpa kepala?!", "fakta": [
-  {"arti": "Seekor lebah madu cuma menghasilkan sekitar seperdua belas sendok teh madu seumur hidupnya.", "kunci": ["lebah"], "emo": "🐝"},
-  {"arti": "Kecoak bisa bertahan hidup sekitar seminggu tanpa kepala.", "kunci": ["kecoak"], "emo": "🪳"},
-  {"arti": "Cicak bisa melepas ekornya untuk kabur, lalu ekornya tumbuh lagi.", "kunci": ["cicak"], "emo": "🦎"}]},
- {"id": "bumi1", "topik": "Bumi kita", "judul": "Pohon di Bumi lebih banyak dari bintang", "fakta": [
-  {"arti": "Ada lebih banyak pohon di Bumi daripada bintang di galaksi Bima Sakti.", "kunci": ["pohon"], "emo": "🌳"},
-  {"arti": "Pontianak dilewati garis khatulistiwa. Dua kali setahun, bayangan benda tegak di sana hilang tepat tengah hari.", "kunci": ["Pontianak"], "emo": "📍"},
-  {"arti": "Indonesia punya lebih dari tujuh ratus bahasa daerah.", "kunci": ["bahasa"], "emo": "🗣️"}]},
- {"id": "purba1", "topik": "hewan raksasa dan purba", "judul": "Ayam itu keturunan dinosaurus", "fakta": [
-  {"arti": "Burung, termasuk ayam, adalah keturunan dinosaurus.", "kunci": ["ayam"], "emo": "🐔"},
-  {"arti": "Paus biru adalah hewan terbesar yang pernah hidup, lebih besar dari dinosaurus mana pun.", "kunci": ["paus"], "emo": "🐋"},
-  {"arti": "Sidik jari koala mirip sekali dengan sidik jari manusia.", "kunci": ["koala"], "emo": "🐨"}]},
- {"id": "laut2", "topik": "laut Indonesia", "judul": "Tiga perempat jenis karang dunia ada di sini", "fakta": [
-  {"arti": "Raja Ampat di Papua jadi rumah bagi sekitar tiga perempat jenis karang di dunia.", "kunci": ["karang"], "emo": "🪸"},
-  {"arti": "Pari manta punya otak paling besar dibanding ikan lain.", "kunci": ["manta"], "emo": "🐟"},
-  {"arti": "Buah kelapa bisa mengapung menyeberangi laut, lalu tumbuh di pulau lain.", "kunci": ["kelapa"], "emo": "🥥"}]},
- {"id": "aneh1", "topik": "hewan aneh", "judul": "Jantung udang ada di kepalanya", "fakta": [
-  {"arti": "Jantung udang letaknya di bagian kepalanya.", "kunci": ["udang"], "emo": "🦐"},
-  {"arti": "Orangutan berbagi sekitar sembilan puluh tujuh persen DNA dengan manusia.", "kunci": ["orangutan"], "emo": "🦧"},
-  {"arti": "Cacing tanah punya lima pasang pembuluh yang memompa darah, sering disebut lima jantung.", "kunci": ["cacing"], "emo": "🪱"}]},
- {"id": "nusantara1", "topik": "Nusantara", "judul": "Kopi termahal dari kotoran hewan", "fakta": [
-  {"arti": "Tempe asli dari Jawa, dan sudah disebut dalam Serat Centhini dari awal abad ke-19.", "kunci": ["tempe"], "emo": "🍲"},
-  {"arti": "Kopi luwak dibuat dari biji kopi yang keluar bersama kotoran luwak.", "kunci": ["luwak"], "emo": "☕"},
-  {"arti": "Bunga bangkai dari Sumatra bisa tumbuh lebih tinggi dari orang dewasa, sampai sekitar tiga meter.", "kunci": ["bangkai"], "emo": "🌸"}]},
- {"id": "angkasa2", "topik": "luar angkasa", "judul": "Astronot bertambah tinggi di luar angkasa", "fakta": [
-  {"arti": "Di luar angkasa, astronot bisa bertambah tinggi beberapa sentimeter karena tulang belakangnya merenggang.", "kunci": ["astronot"], "emo": "👨‍🚀"},
-  {"arti": "Satu sendok teh isi bintang neutron beratnya bisa miliaran ton.", "kunci": ["neutron"], "emo": "✨"},
-  {"arti": "Jupiter sangat besar, lebih dari seribu Bumi bisa muat di dalamnya.", "kunci": ["Jupiter"], "emo": "🪐"}]}
+ {
+  "id": "laut1",
+  "topik": "hewan laut",
+  "judul": "Gurita punya 3 jantung?!",
+  "fakta": [
+   {
+    "arti": "Gurita punya tiga jantung, dan darahnya berwarna biru.",
+    "kunci": [
+     "tiga",
+     "biru"
+    ],
+    "emo": "🐙",
+    "adegan": {
+     "latar": "laut",
+     "aktor": [
+      "gurita",
+      "ikan*4"
+     ]
+    }
+   },
+   {
+    "arti": "Pada kuda laut, yang hamil dan melahirkan justru si jantan.",
+    "kunci": [
+     "jantan"
+    ],
+    "emo": "🐠",
+    "adegan": {
+     "latar": "laut",
+     "aktor": [
+      "kuda_laut",
+      "kuda_laut*2",
+      "ikan*3"
+     ]
+    }
+   },
+   {
+    "arti": "Bintang laut nggak punya otak, dan nggak punya darah juga.",
+    "kunci": [
+     "otak"
+    ],
+    "emo": "⭐",
+    "adegan": {
+     "latar": "laut",
+     "aktor": [
+      "bintang_laut",
+      "bintang_laut*2",
+      "ikan*3"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "darat1",
+  "topik": "hewan darat",
+  "judul": "Kupu-kupu mencicipi pakai kaki?!",
+  "fakta": [
+   {
+    "arti": "Kupu-kupu merasakan rasa makanan pakai kakinya.",
+    "kunci": [
+     "kaki"
+    ],
+    "emo": "🦋",
+    "adegan": {
+     "latar": "taman",
+     "aktor": [
+      "kupu",
+      "kupu*3"
+     ]
+    }
+   },
+   {
+    "arti": "Semut nggak punya paru-paru. Mereka bernapas lewat lubang-lubang kecil di badannya.",
+    "kunci": [
+     "paru"
+    ],
+    "emo": "🐜",
+    "adegan": {
+     "latar": "tanah",
+     "aktor": [
+      "semut",
+      "semut*5"
+     ]
+    }
+   },
+   {
+    "arti": "Gajah dewasa nggak bisa melompat sama sekali.",
+    "kunci": [
+     "lompat"
+    ],
+    "emo": "🐘",
+    "adegan": {
+     "latar": "padang",
+     "aktor": [
+      "gajah",
+      "burung*2"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "indo1",
+  "topik": "alam Indonesia",
+  "judul": "Bunga selebar 1 meter ada di Indonesia",
+  "fakta": [
+   {
+    "arti": "Indonesia punya lebih dari tujuh belas ribu pulau.",
+    "kunci": [
+     "pulau"
+    ],
+    "emo": "🏝️",
+    "adegan": {
+     "latar": "kepulauan",
+     "aktor": [
+      "burung~terbang*3"
+     ]
+    }
+   },
+   {
+    "arti": "Rafflesia arnoldii, bunga tunggal terbesar di dunia, bisa selebar satu meter dan baunya kayak bangkai.",
+    "kunci": [
+     "meter"
+    ],
+    "emo": "🌺",
+    "adegan": {
+     "latar": "hutan",
+     "aktor": [
+      "rafflesia",
+      "kupu*2"
+     ]
+    }
+   },
+   {
+    "arti": "Komodo cuma hidup liar di Indonesia, dan betinanya bisa punya anak tanpa kawin dengan jantan.",
+    "kunci": [
+     "komodo"
+    ],
+    "emo": "🦎",
+    "adegan": {
+     "latar": "padang",
+     "aktor": [
+      "emoji:🦎",
+      "burung*2"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "angkasa1",
+  "topik": "luar angkasa",
+  "judul": "Planet yang harinya lebih lama dari tahunnya",
+  "fakta": [
+   {
+    "arti": "Di planet Venus, satu hari lebih lama daripada satu tahunnya.",
+    "kunci": [
+     "Venus"
+    ],
+    "emo": "🪐",
+    "adegan": {
+     "latar": "angkasa",
+     "aktor": [
+      "venus",
+      "matahari"
+     ]
+    }
+   },
+   {
+    "arti": "Cahaya matahari butuh sekitar delapan menit untuk sampai ke Bumi.",
+    "kunci": [
+     "delapan"
+    ],
+    "emo": "☀️",
+    "adegan": {
+     "latar": "angkasa",
+     "aktor": [
+      "matahari",
+      "bumi"
+     ]
+    }
+   },
+   {
+    "arti": "Bulan menjauh dari Bumi hampir empat sentimeter setiap tahun.",
+    "kunci": [
+     "bulan"
+    ],
+    "emo": "🌙",
+    "adegan": {
+     "latar": "angkasa",
+     "aktor": [
+      "bulan",
+      "bumi"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "tubuh1",
+  "topik": "tubuh manusia",
+  "judul": "Bayi punya tulang lebih banyak dari kamu",
+  "fakta": [
+   {
+    "arti": "Bayi lahir dengan sekitar tiga ratus tulang, tapi orang dewasa cuma punya dua ratus enam.",
+    "kunci": [
+     "tulang"
+    ],
+    "emo": "🦴",
+    "adegan": {
+     "latar": "tubuh",
+     "aktor": [
+      "emoji:🦴"
+     ]
+    }
+   },
+   {
+    "arti": "Otak cuma sekitar dua persen berat badan, tapi memakai sekitar dua puluh persen energi tubuh.",
+    "kunci": [
+     "otak"
+    ],
+    "emo": "🧠",
+    "adegan": {
+     "latar": "tubuh",
+     "aktor": [
+      "emoji:🧠"
+     ]
+    }
+   },
+   {
+    "arti": "Kuku tangan tumbuh lebih cepat daripada kuku kaki.",
+    "kunci": [
+     "kuku"
+    ],
+    "emo": "💅",
+    "adegan": {
+     "latar": "tubuh",
+     "aktor": [
+      "emoji:💅"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "gunung1",
+  "topik": "gunung api Indonesia",
+  "judul": "Gunung di Indonesia yang bikin Eropa tanpa musim panas",
+  "fakta": [
+   {
+    "arti": "Letusan Gunung Tambora tahun 1815 bikin Eropa mengalami tahun tanpa musim panas.",
+    "kunci": [
+     "Tambora"
+    ],
+    "emo": "🌋",
+    "adegan": {
+     "latar": "gunung.letus",
+     "aktor": []
+    }
+   },
+   {
+    "arti": "Suara letusan Krakatau tahun 1883 terdengar sampai hampir lima ribu kilometer jauhnya.",
+    "kunci": [
+     "Krakatau"
+    ],
+    "emo": "💥",
+    "adegan": {
+     "latar": "gunung.krakatau",
+     "aktor": []
+    }
+   },
+   {
+    "arti": "Danau Toba terbentuk dari letusan gunung super sekitar tujuh puluh empat ribu tahun lalu.",
+    "kunci": [
+     "Toba"
+    ],
+    "emo": "🏞️",
+    "adegan": {
+     "latar": "danau",
+     "aktor": [
+      "burung*3"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "tumbuh1",
+  "topik": "tumbuhan dan makanan",
+  "judul": "Pisang itu buah beri, stroberi bukan",
+  "fakta": [
+   {
+    "arti": "Menurut ilmu tumbuhan, pisang termasuk buah beri, tapi stroberi justru bukan.",
+    "kunci": [
+     "pisang"
+    ],
+    "emo": "🍌",
+    "adegan": {
+     "latar": "dapur",
+     "aktor": [
+      "emoji:🍌",
+      "emoji:🍓"
+     ]
+    }
+   },
+   {
+    "arti": "Beberapa jenis bambu bisa tumbuh hampir satu meter dalam sehari.",
+    "kunci": [
+     "bambu"
+    ],
+    "emo": "🎋",
+    "adegan": {
+     "latar": "hutan",
+     "aktor": [
+      "bambu",
+      "kupu*2"
+     ]
+    }
+   },
+   {
+    "arti": "Madu bisa awet bertahun-tahun karena kadar airnya rendah dan sifatnya asam.",
+    "kunci": [
+     "madu"
+    ],
+    "emo": "🍯",
+    "adegan": {
+     "latar": "dapur",
+     "aktor": [
+      "emoji:🍯",
+      "lebah*2"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "indo2",
+  "topik": "hewan Indonesia",
+  "judul": "Matanya sebesar otaknya sendiri",
+  "fakta": [
+   {
+    "arti": "Satu bola mata tarsius kira-kira sebesar otaknya sendiri.",
+    "kunci": [
+     "tarsius"
+    ],
+    "emo": "👀",
+    "adegan": {
+     "latar": "hutan.malam",
+     "aktor": [
+      "tarsius"
+     ]
+    }
+   },
+   {
+    "arti": "Ketam kenari adalah kepiting darat terbesar, capitnya kuat sampai bisa membuka kelapa.",
+    "kunci": [
+     "kelapa"
+    ],
+    "emo": "🦀",
+    "adegan": {
+     "latar": "pantai",
+     "aktor": [
+      "kepiting",
+      "kelapa"
+     ]
+    }
+   },
+   {
+    "arti": "Burung cendrawasih jantan menari dan pamer bulu untuk memikat betina.",
+    "kunci": [
+     "cendrawasih"
+    ],
+    "emo": "🦜",
+    "adegan": {
+     "latar": "hutan",
+     "aktor": [
+      "cendrawasih",
+      "kupu*2"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "dalam1",
+  "topik": "laut dalam",
+  "judul": "Hiu lebih tua daripada pohon",
+  "fakta": [
+   {
+    "arti": "Palung Mariana dalamnya sekitar sebelas kilometer. Gunung Everest dimasukkan pun masih tenggelam.",
+    "kunci": [
+     "sebelas"
+    ],
+    "emo": "🌊",
+    "adegan": {
+     "latar": "laut_dalam.palung",
+     "aktor": [
+      "penyelam",
+      "ikan*3"
+     ]
+    }
+   },
+   {
+    "arti": "Sebagian besar lautan di Bumi belum pernah dijelajahi manusia secara langsung.",
+    "kunci": [
+     "laut"
+    ],
+    "emo": "🤿",
+    "adegan": {
+     "latar": "laut_dalam",
+     "aktor": [
+      "penyelam",
+      "ikan*4"
+     ]
+    }
+   },
+   {
+    "arti": "Hiu sudah ada di Bumi lebih dulu daripada pohon.",
+    "kunci": [
+     "hiu"
+    ],
+    "emo": "🦈",
+    "adegan": {
+     "latar": "laut",
+     "aktor": [
+      "hiu",
+      "ikan*5"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "cuaca1",
+  "topik": "alam dan cuaca",
+  "judul": "Petir lebih panas dari matahari?!",
+  "fakta": [
+   {
+    "arti": "Petir bisa lebih panas daripada permukaan matahari.",
+    "kunci": [
+     "petir"
+    ],
+    "emo": "⚡",
+    "adegan": {
+     "latar": "langit.badai",
+     "aktor": []
+    }
+   },
+   {
+    "arti": "Pelangi sebenarnya berbentuk lingkaran penuh. Dari darat kita cuma lihat sebagian.",
+    "kunci": [
+     "pelangi"
+    ],
+    "emo": "🌈",
+    "adegan": {
+     "latar": "langit.pelangi",
+     "aktor": [
+      "burung*3"
+     ]
+    }
+   },
+   {
+    "arti": "Air laut asin karena mineral dari batuan dibawa sungai ke laut selama jutaan tahun.",
+    "kunci": [
+     "asin"
+    ],
+    "emo": "🧂",
+    "adegan": {
+     "latar": "pantai",
+     "aktor": [
+      "emoji:🧂",
+      "kepiting"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "darat2",
+  "topik": "hewan unik",
+  "judul": "Lumba-lumba tidur pakai setengah otak",
+  "fakta": [
+   {
+    "arti": "Lumba-lumba tidur dengan setengah otaknya, setengahnya lagi tetap berjaga.",
+    "kunci": [
+     "lumba"
+    ],
+    "emo": "🐬",
+    "adegan": {
+     "latar": "laut.polos",
+     "aktor": [
+      "lumba",
+      "lumba*2"
+     ]
+    }
+   },
+   {
+    "arti": "Kelelawar adalah satu-satunya mamalia yang benar-benar bisa terbang.",
+    "kunci": [
+     "kelelawar"
+    ],
+    "emo": "🦇",
+    "adegan": {
+     "latar": "langit.malam",
+     "aktor": [
+      "emoji:🦇~apung",
+      "emoji:🦇~apung*4"
+     ]
+    }
+   },
+   {
+    "arti": "Lidah jerapah panjangnya sekitar setengah meter, warnanya biru kehitaman.",
+    "kunci": [
+     "lidah"
+    ],
+    "emo": "🦒",
+    "adegan": {
+     "latar": "padang",
+     "aktor": [
+      "jerapah",
+      "burung*2"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "serangga1",
+  "topik": "serangga dan kawan-kawan",
+  "judul": "Kecoak bisa hidup tanpa kepala?!",
+  "fakta": [
+   {
+    "arti": "Seekor lebah madu cuma menghasilkan sekitar seperdua belas sendok teh madu seumur hidupnya.",
+    "kunci": [
+     "lebah"
+    ],
+    "emo": "🐝",
+    "adegan": {
+     "latar": "taman",
+     "aktor": [
+      "lebah",
+      "lebah*3"
+     ]
+    }
+   },
+   {
+    "arti": "Kecoak bisa bertahan hidup sekitar seminggu tanpa kepala.",
+    "kunci": [
+     "kecoak"
+    ],
+    "emo": "🪳",
+    "adegan": {
+     "latar": "dapur",
+     "aktor": [
+      "emoji:🪳"
+     ]
+    }
+   },
+   {
+    "arti": "Cicak bisa melepas ekornya untuk kabur, lalu ekornya tumbuh lagi.",
+    "kunci": [
+     "cicak"
+    ],
+    "emo": "🦎",
+    "adegan": {
+     "latar": "desa",
+     "aktor": [
+      "emoji:🦎",
+      "kupu*2"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "bumi1",
+  "topik": "Bumi kita",
+  "judul": "Pohon di Bumi lebih banyak dari bintang",
+  "fakta": [
+   {
+    "arti": "Ada lebih banyak pohon di Bumi daripada bintang di galaksi Bima Sakti.",
+    "kunci": [
+     "pohon"
+    ],
+    "emo": "🌳",
+    "adegan": {
+     "latar": "hutan",
+     "aktor": [
+      "burung*4"
+     ]
+    }
+   },
+   {
+    "arti": "Pontianak dilewati garis khatulistiwa. Dua kali setahun, bayangan benda tegak di sana hilang tepat tengah hari.",
+    "kunci": [
+     "Pontianak"
+    ],
+    "emo": "📍",
+    "adegan": {
+     "latar": "desa.khatulistiwa",
+     "aktor": [
+      "tugu"
+     ]
+    }
+   },
+   {
+    "arti": "Indonesia punya lebih dari tujuh ratus bahasa daerah.",
+    "kunci": [
+     "bahasa"
+    ],
+    "emo": "🗣️",
+    "adegan": {
+     "latar": "desa",
+     "aktor": [
+      "emoji:🗣️",
+      "emoji:💬~apung*4"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "purba1",
+  "topik": "hewan raksasa dan purba",
+  "judul": "Ayam itu keturunan dinosaurus",
+  "fakta": [
+   {
+    "arti": "Burung, termasuk ayam, adalah keturunan dinosaurus.",
+    "kunci": [
+     "ayam"
+    ],
+    "emo": "🐔",
+    "adegan": {
+     "latar": "padang",
+     "aktor": [
+      "emoji:🐔",
+      "siluet:🦖"
+     ]
+    }
+   },
+   {
+    "arti": "Paus biru adalah hewan terbesar yang pernah hidup, lebih besar dari dinosaurus mana pun.",
+    "kunci": [
+     "paus"
+    ],
+    "emo": "🐋",
+    "adegan": {
+     "latar": "laut.polos",
+     "aktor": [
+      "paus",
+      "ikan*6"
+     ]
+    }
+   },
+   {
+    "arti": "Sidik jari koala mirip sekali dengan sidik jari manusia.",
+    "kunci": [
+     "koala"
+    ],
+    "emo": "🐨",
+    "adegan": {
+     "latar": "hutan",
+     "aktor": [
+      "emoji:🐨",
+      "kupu*2"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "laut2",
+  "topik": "laut Indonesia",
+  "judul": "Tiga perempat jenis karang dunia ada di sini",
+  "fakta": [
+   {
+    "arti": "Raja Ampat di Papua jadi rumah bagi sekitar tiga perempat jenis karang di dunia.",
+    "kunci": [
+     "karang"
+    ],
+    "emo": "🪸",
+    "adegan": {
+     "latar": "laut",
+     "aktor": [
+      "ikan*9"
+     ]
+    }
+   },
+   {
+    "arti": "Pari manta punya otak paling besar dibanding ikan lain.",
+    "kunci": [
+     "manta"
+    ],
+    "emo": "🐟",
+    "adegan": {
+     "latar": "laut.polos",
+     "aktor": [
+      "pari",
+      "ikan*4"
+     ]
+    }
+   },
+   {
+    "arti": "Buah kelapa bisa mengapung menyeberangi laut, lalu tumbuh di pulau lain.",
+    "kunci": [
+     "kelapa"
+    ],
+    "emo": "🥥",
+    "adegan": {
+     "latar": "pantai",
+     "aktor": [
+      "kelapa",
+      "kelapa*2"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "aneh1",
+  "topik": "hewan aneh",
+  "judul": "Jantung udang ada di kepalanya",
+  "fakta": [
+   {
+    "arti": "Jantung udang letaknya di bagian kepalanya.",
+    "kunci": [
+     "udang"
+    ],
+    "emo": "🦐",
+    "adegan": {
+     "latar": "laut",
+     "aktor": [
+      "udang",
+      "ikan*3"
+     ]
+    }
+   },
+   {
+    "arti": "Orangutan berbagi sekitar sembilan puluh tujuh persen DNA dengan manusia.",
+    "kunci": [
+     "orangutan"
+    ],
+    "emo": "🦧",
+    "adegan": {
+     "latar": "hutan",
+     "aktor": [
+      "emoji:🦧",
+      "kupu*2"
+     ]
+    }
+   },
+   {
+    "arti": "Cacing tanah punya lima pasang pembuluh yang memompa darah, sering disebut lima jantung.",
+    "kunci": [
+     "cacing"
+    ],
+    "emo": "🪱",
+    "adegan": {
+     "latar": "tanah",
+     "aktor": [
+      "cacing",
+      "semut*2"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "nusantara1",
+  "topik": "Nusantara",
+  "judul": "Kopi termahal dari kotoran hewan",
+  "fakta": [
+   {
+    "arti": "Tempe asli dari Jawa, dan sudah disebut dalam Serat Centhini dari awal abad ke-19.",
+    "kunci": [
+     "tempe"
+    ],
+    "emo": "🍲",
+    "adegan": {
+     "latar": "dapur",
+     "aktor": [
+      "emoji:🍲"
+     ]
+    }
+   },
+   {
+    "arti": "Kopi luwak dibuat dari biji kopi yang keluar bersama kotoran luwak.",
+    "kunci": [
+     "luwak"
+    ],
+    "emo": "☕",
+    "adegan": {
+     "latar": "desa",
+     "aktor": [
+      "emoji:☕"
+     ]
+    }
+   },
+   {
+    "arti": "Bunga bangkai dari Sumatra bisa tumbuh lebih tinggi dari orang dewasa, sampai sekitar tiga meter.",
+    "kunci": [
+     "bangkai"
+    ],
+    "emo": "🌸",
+    "adegan": {
+     "latar": "hutan",
+     "aktor": [
+      "bunga_bangkai",
+      "kupu*2"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "angkasa2",
+  "topik": "luar angkasa",
+  "judul": "Astronot bertambah tinggi di luar angkasa",
+  "fakta": [
+   {
+    "arti": "Di luar angkasa, astronot bisa bertambah tinggi beberapa sentimeter karena tulang belakangnya merenggang.",
+    "kunci": [
+     "astronot"
+    ],
+    "emo": "👨‍🚀",
+    "adegan": {
+     "latar": "angkasa",
+     "aktor": [
+      "astronot",
+      "bumi"
+     ]
+    }
+   },
+   {
+    "arti": "Satu sendok teh isi bintang neutron beratnya bisa miliaran ton.",
+    "kunci": [
+     "neutron"
+    ],
+    "emo": "✨",
+    "adegan": {
+     "latar": "angkasa",
+     "aktor": [
+      "neutron"
+     ]
+    }
+   },
+   {
+    "arti": "Jupiter sangat besar, lebih dari seribu Bumi bisa muat di dalamnya.",
+    "kunci": [
+     "Jupiter"
+    ],
+    "emo": "🪐",
+    "adegan": {
+     "latar": "angkasa",
+     "aktor": [
+      "jupiter",
+      "bumi"
+     ]
+    }
+   }
+  ]
+ }
 ]
