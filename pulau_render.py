@@ -342,7 +342,7 @@ def paste_icon(img, ch, x, y, size):
 
 CARRY = {"air": "💧", "beras": "🌾", "ikan": "🐟"}
 ACT_ICON = {"mencuri": "🤫", "marah": "💢", "diusir": "💢", "dagang": "🤝", "menggali": "⛏️", "menutup": "🪨",
-            "berbagi": "🤝"}
+            "berbagi": "🤝", "masak": "🍳", "mencuci": "🧺", "menjahit": "🧵", "menjemur": "🐟"}
 
 
 def agent_pos(agent, act, f, guard_tile=None, spot=None):
@@ -632,8 +632,8 @@ class Episode:
         # villagers, painter-sorted
         figs = []
         for a in self.st["agents"]:
-            if not snap["alive"][a["id"]] if a["id"] < len(snap["alive"]) else True:
-                continue
+            if a["id"] >= len(snap["alive"]) or not snap["alive"][a["id"]]:
+                continue      # not born yet, or gone
             act = rec["acts"].get(str(a["id"]))
             g = None
             if self.guard and a["id"] == self.guard[0] and day >= self.guard[1]:
@@ -676,7 +676,7 @@ class Episode:
                 mood, hold = "sad", "kosong"
             elif what in ("ambil_air", "jalan_jauh") and not carry:
                 hold = "kosong" if infocus else None
-            sz = size * (1.35 if infocus else 1.0)
+            sz = size * (1.35 if infocus else 1.0) * (0.55 if a.get("bayi") else 1.0)
             frame = int(t * 8 + a["id"]) % 4
             spr = pa.sprite(self.looks[a["id"]], sz, frame, pose, mood, hold, lead, right, big=infocus)
             img.paste(spr, (int(x - spr.width / 2), int(y - spr.height + sz * 0.04)), spr)

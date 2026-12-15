@@ -331,7 +331,8 @@ def build_sequel(st, record, vote_keys, event=None, voted=False):
                               "dengan ember kosong. Diam-diam dia kasih air dari embernya sendiri.", "🤝", zoom=1.25,
                               at=ps.SPRING))
         elif t == "friends" and len(w) == 2 and used_n("friends") < 1:
-            cands.append(beat(e, None, "Beda kampung, berteman", f"Yang nggak disangka: {who(w[0])} dan {who(w[1])} "
+            cands.append(beat(e, None, "Beda kampung, berteman", f"Yang nggak disangka: {N(st, w[0])} dari {ps.KAMPUNG[st['agents'][w[0]]['k']]['label']} "
+                              f"dan {N(st, w[1])} dari {ps.KAMPUNG[st['agents'][w[1]]['k']]['label']} "
                               "sekarang sahabatan. Padahal kampung mereka lagi musuhan.", "🫂", zoom=1.2,
                               at=ps.MARKET))
         elif t == "theft_caught" and len(w) == 2 and "theft" not in used:
@@ -363,6 +364,18 @@ def build_sequel(st, record, vote_keys, event=None, voted=False):
             k = ps.KAMPUNG[e["k"]]["label"]
             cands.append(beat(e, None, "Mulai sakit", f"Di {k}, {N(st, w[0])} mulai jatuh sakit. Kurang air, kurang "
                               "makan.", "🤒", zoom=1.1))
+        elif t == "birth" and len(w) == 3 and used_n("birth") < 1:
+            m, f, b = (st["agents"][x] for x in w)
+            kind = "perempuan" if b.get("g") == "p" else "laki-laki"
+            more = sum(1 for x in log if x["type"] == "birth") - 1
+            txt = (f"Kabar bahagia dari {ps.KAMPUNG[m['k']]['label']}! {m['name']} dan {f['name']} punya bayi {kind}, "
+                   f"namanya {b['name']}.")
+            txt += (f" Bulan ini {_kata(more)} bayi lain juga lahir. Pulau ini makin ramai." if more >= 1 else
+                    " Warga pulau sekarang bertambah satu.")
+            cands.append(beat(e, None, "Bayi lahir!", txt, "👶", zoom=1.25, who=[m["id"], f["id"]]))
+        elif t == "pregnant" and len(w) == 2 and e.get("score", 0) >= 7 and used_n("pregnant") < 1:
+            cands.append(beat(e, None, "Kabar baik", f"Di tengah semua ini, ada kabar baik. {N(st, w[0])}, istrinya "
+                              f"{N(st, w[1])}, lagi hamil.", "🤰", zoom=1.25))
         elif t in ("first_trade", "price_up") and "trade" not in used:
             used.add("trade")
             txt = ("Untuk pertama kalinya, Sawah dan Pantai tukar barang di pasar. Beras ditukar air."
@@ -381,7 +394,7 @@ def build_sequel(st, record, vote_keys, event=None, voted=False):
         sc["days"] = (min(last, sc["_day"]), sc["_day"])
         gap = sc["_day"] - last
         first = sc["narration"].split()[0]
-        if gap > 1 and first not in ("Akhirnya", "Untuk", "Tapi", "Sekarang", "Yang"):
+        if gap > 1 and first not in ("Akhirnya", "Untuk", "Tapi", "Sekarang", "Yang", "Kabar"):
             low = first in ("Orang", "Di", "Harga", "Air")
             sc["narration"] = _when(gap) + " " + (sc["narration"][0].lower() + sc["narration"][1:] if low
                                                   else sc["narration"])
@@ -711,7 +724,11 @@ def main():
     import kokbeda
     os.makedirs(WORK, exist_ok=True)
     data = {"object": "pulau", "scenes": [dict(sc, mood="mikir" if sc["type"] == "reveal" else "happy") for sc in scenes]}
-    timeline, voice, mix, total = kokbeda.build_audio(data, WORK, silent=args.silent)
+    import semesta_voice
+    kokbeda.MOODS.update({"happy": ("+6%", "+0Hz"), "mikir": ("+2%", "-2Hz")})   # edge-tts fallback, less sing-song
+    if not args.silent:
+        semesta_voice.install(kokbeda)
+    timeline, voice, mix, total = semesta_voice.build_audio(kokbeda, data, WORK, silent=args.silent)
     words = [w for tl in timeline for w in tl["words"]]
     ep = pr.Episode(st, record, scenes, timeline)
     out = args.out or os.path.join(WORK, f"pulau_ep{record['episode']}.mp4")

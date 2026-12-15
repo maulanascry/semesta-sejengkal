@@ -46,6 +46,7 @@ jobs:
           YOUTUBE_TOKEN_JSON_SEMESTA: ${{ secrets.YOUTUBE_TOKEN_JSON_SEMESTA }}
           SEMESTA_PRIVACY: ${{ vars.SEMESTA_PRIVACY }}
           KOKBEDA_VOICE: ${{ vars.SEMESTA_VOICE }}
+          SEMESTA_TTS_VOICE: ${{ vars.SEMESTA_TTS_VOICE }}
         shell: bash
         run: |
           ARGS=""

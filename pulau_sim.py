@@ -18,11 +18,17 @@ import random
 N = 40                      # island grid N x N tiles
 SEA, SAND, LAND, HILL = 0, 1, 2, 3
 
-NAMES = ["Raka", "Dimas", "Sari", "Bayu", "Wulan", "Joko", "Rina", "Agus", "Lestari", "Tono",
-         "Putri", "Eko", "Nining", "Udin", "Ratna", "Bagas", "Indah", "Slamet", "Ayu", "Fajar",
-         "Mega", "Rudi", "Tika", "Hendra", "Yuni", "Andi", "Dewi", "Bima", "Siti", "Gilang",
-         "Lina", "Arif", "Nisa", "Wawan", "Citra", "Dodi", "Laras", "Imam", "Fitri", "Yoga",
-         "Bambang", "Maya", "Teguh", "Sinta", "Reza", "Ani", "Kurnia", "Galih"]
+NAMES = ["Raka", "Dimas", "Yanto", "Bayu", "Nanang", "Joko", "Darto", "Agus", "Sugeng", "Tono",
+         "Parjo", "Eko", "Wahyu", "Udin", "Sarno", "Bagas", "Kusno", "Slamet", "Heru", "Fajar",
+         "Mamat", "Rudi", "Totok", "Hendra", "Paijo", "Andi", "Dedi", "Bima", "Supri", "Gilang",
+         "Ujang", "Arif", "Asep", "Wawan", "Cahyo", "Dodi", "Lukman", "Imam", "Ferry", "Yoga",
+         "Bambang", "Marno", "Teguh", "Sutris", "Reza", "Anto", "Kardi", "Galih"]
+FEMALE_NAMES = ["Sari", "Wulan", "Rina", "Lestari", "Putri", "Nining", "Ratna", "Indah", "Ayu", "Mega", "Tika",
+                "Yuni", "Dewi", "Siti", "Lina", "Nisa", "Citra", "Laras", "Fitri", "Maya", "Sinta", "Ani", "Kurnia",
+                "Endah", "Wati", "Sumi", "Tuti", "Ningsih"]
+BABY_NAMES = {"l": ["Bagus", "Adit", "Rizky", "Fajri", "Danu", "Bintang", "Satria", "Gema", "Arya", "Langit"],
+              "p": ["Melati", "Kirana", "Nayla", "Senja", "Bunga", "Intan", "Mentari", "Salsa", "Dinda", "Puspa"]}
+PREGNANCY_DAYS = 40
 
 KAMPUNG = {
     "sawah": {"label": "Kampung Sawah", "home": (11, 27), "color": (230, 86, 72)},
@@ -33,7 +39,7 @@ CANAL_LEN = 140
 MARKET = (21, 21)
 
 # viewer-chosen events, applied at the start of the next episode
-NEWCOMERS = ["Bang Ucok", "Mbak Tini", "Pak Daeng", "Kak Yohan", "Om Ferdi"]
+NEWCOMERS = [("Bang Ucok", "l"), ("Mbak Tini", "p"), ("Pak Daeng", "l"), ("Kak Yohan", "l"), ("Bu Darmi", "p")]
 
 EVENTS = {
     "banjir": "Banjir besar merendam sawah",
@@ -156,17 +162,19 @@ def coast_tiles(world, near, r=6):
 def new_season(seed, per_kampung=20):
     rnd = random.Random(seed * 7 + 1)
     world = make_world(seed)
-    names = NAMES[:]
-    rnd.shuffle(names)
+    names = {"l": NAMES[:], "p": FEMALE_NAMES[:]}
+    rnd.shuffle(names["l"])
+    rnd.shuffle(names["p"])
     agents = []
     for k in ("sawah", "pantai"):
         hi, hj = KAMPUNG[k]["home"]
         for n in range(per_kampung):
+            g = "l" if n % 2 == 0 else "p"
             a = rnd.uniform(0, math.tau)
             r = rnd.uniform(0.4, 2.4)
             home = (hi + r * math.cos(a), hj + r * math.sin(a))
             agents.append({
-                "id": len(agents), "name": names.pop(), "k": k, "home": home, "pos": home,
+                "id": len(agents), "name": names[g].pop(), "g": g, "k": k, "home": home, "pos": home,
                 "alive": True, "health": 10.0, "hunger": 0.0, "thirst": 0.0,
                 "food": rnd.randint(2, 4) if k == "sawah" else rnd.randint(1, 2),
                 "water": rnd.randint(0, 1) if k == "sawah" else rnd.randint(2, 4),
@@ -174,6 +182,11 @@ def new_season(seed, per_kampung=20):
                 "berani": rnd.random(), "karisma": rnd.random() ** 1.6,
                 "rep": 0.0, "shares": 0, "thefts": 0, "fetches": 0, "chased": 0, "fought": False,
             })
+    # husband and wife share a house: each woman is married to the man created just before her
+    for i in range(1, len(agents), 2):
+        h, w = agents[i - 1], agents[i]
+        h["spouse"], w["spouse"] = w["id"], h["id"]
+        w["home"] = w["pos"] = (h["home"][0] + 0.35, h["home"][1] + 0.2)
     rel = {}
     return {
         "seed": seed, "day": 0, "episode": 0, "world": world, "agents": agents, "rel": rel,
@@ -183,6 +196,14 @@ def new_season(seed, per_kampung=20):
         "fetch_trips": 0, "guard": False, "fish_mult": 1.0, "rice_mult": 1.0, "firsts": {}, "rnd": seed * 31 + 7,
         "pending_event": None, "price": 2,
     }
+
+
+def is_man(a):
+    return a.get("g", "l") == "l" and not a.get("bayi")
+
+
+def is_woman(a):
+    return a.get("g") == "p" and not a.get("bayi")
 
 
 def _rel(st, a, b):
@@ -203,7 +224,8 @@ def apply_event(st, key, log):
     elif key == "pendatang":
         rnd = random.Random(st["rnd"] + 99)
         for n in range(5):
-            st["agents"].append({**st["agents"][0], "id": len(st["agents"]), "name": NEWCOMERS[n % len(NEWCOMERS)],
+            st["agents"].append({**st["agents"][0], "id": len(st["agents"]), "name": NEWCOMERS[n % len(NEWCOMERS)][0],
+                                 "g": NEWCOMERS[n % len(NEWCOMERS)][1], "spouse": None, "bayi": False,
                                  "k": "pantai", "home": (22.5 + rnd.random(), 12 + rnd.random()),
                                  "pos": (24, 12), "alive": True, "health": 7.0, "hunger": 2.0, "thirst": 2.0,
                                  "food": 0, "water": 0, "rep": 0.0, "shares": 0, "thefts": 0, "fetches": 0, "chased": 0, "fought": False,
@@ -257,6 +279,9 @@ def step_day(st):
     for a in alive:
         k = a["k"]
         act, target, carry = "istirahat", a["home"], None
+        if a.get("bayi"):
+            acts[a["id"]] = ("istirahat", a["home"], None)
+            continue
         need_water = a["water"] < 1
         need_food = a["food"] < 1
         # 1) water
@@ -299,7 +324,7 @@ def step_day(st):
                             ev.append({"type": "trade_count", "score": 4, "who": [a["id"], b["id"]], "k": None,
                                        "at": MARKET, "n": st["trades"]})
                         need_water = False
-                if need_water and a["serakah"] > (0.45 if st["guard"] else 0.65) and a["thirst"] >= 2 and a["berani"] > 0.4:
+                if need_water and is_man(a) and a["serakah"] > (0.45 if st["guard"] else 0.65) and a["thirst"] >= 2 and a["berani"] > 0.4:
                     victims = [b for b in alive if b["k"] == "pantai" and b["water"] >= 1]
                     if victims:
                         b = rnd.choice(victims)
@@ -329,7 +354,7 @@ def step_day(st):
                         g = st.get("guard_id")
                         ev.append({"type": "chased", "score": 9 if _first(st, "chased") else 2, "who": [a["id"], g],
                                    "k": "sawah", "at": SPRING, "n": a["chased"]})
-                        if (g is not None and a["chased"] >= 2 and a["berani"] > 0.55
+                        if (g is not None and is_man(a) and a["chased"] >= 2 and a["berani"] > 0.55
                                 and a.get("last_fight", -99) <= day - 14 and rnd.random() < 0.5):
                             a["fought"] = True
                             a["last_fight"] = day
@@ -368,9 +393,26 @@ def step_day(st):
                         ev.append({"type": "first_fetch", "score": 5, "who": [a["id"]], "k": "sawah", "at": SPRING})
                     need_water = False
         # 2) work
-        if act == "istirahat":
+        if act == "istirahat" and is_woman(a):
+            r = rnd.random()
+            mult = st["rice_mult"] if k == "sawah" else st["fish_mult"]
+            if r < 0.45:
+                act, target, carry = "masak", a["home"], None
+                a["food"] += 1.7 * mult * (0.8 + a["rajin"] * 0.4)   # cooking, kitchen garden, preserving
+            elif r < 0.7 and a["water"] >= 2:
+                act, target, carry = "mencuci", a["home"], None
+                a["water"] -= 0.5
+            elif r < 0.85:
+                act, target, carry = "ke_pasar", MARKET, "beras" if k == "sawah" else "ikan"
+                a["food"] += 1.2
+            elif k == "pantai":
+                act, target, carry = "menjemur", coast[a["id"] % len(coast)], "ikan"
+                a["food"] += 1.6 * mult
+            else:
+                act, target, carry = "menjahit", a["home"], None
+        elif act == "istirahat":
             if k == "sawah":
-                if st["canal_started"] and not st["canal_done"] and a["food"] >= 1 and rnd.random() < 0.45 + a["rajin"] * 0.4:
+                if st["canal_started"] and not st["canal_done"] and a["food"] >= 1 and rnd.random() < 0.6 + a["rajin"] * 0.4:
                     act = "menggali"
                     t = st["canal_path"][min(len(st["canal_path"]) - 1, int(st["canal"] / CANAL_LEN * len(st["canal_path"])))]
                     target = t
@@ -387,7 +429,7 @@ def step_day(st):
                     a["food"] += (2.4 if wet else 1.25) * st["rice_mult"] * (0.8 + a["rajin"] * 0.4)
             else:
                 rice = [b for b in alive if b["k"] == "sawah" and b["food"] >= 3]
-                if (a["hunger"] >= 2 and a["food"] < 1 and a["serakah"] > 0.5 and rice and st["fish_mult"] < 0.8
+                if (is_man(a) and a["hunger"] >= 2 and a["food"] < 1 and a["serakah"] > 0.5 and rice and st["fish_mult"] < 0.8
                         and rnd.random() < 0.3):
                     b = rnd.choice(rice)
                     give(b, a, "food", 2)
@@ -414,6 +456,15 @@ def step_day(st):
 
     # 3) eat, drink, fish spoils, sharing inside the kampung, leader pools the surplus
     for a in alive:
+        if a.get("bayi"):
+            # the mother (or the father) feeds the baby from their own share
+            m = st["agents"][a["mother"]] if a.get("mother") is not None else None
+            if m is None or not m["alive"]:
+                m = st["agents"][a["father"]] if a.get("father") is not None else None
+            if m is not None and m["alive"]:
+                m["food"] -= 0.4
+                m["water"] -= 0.4
+            continue
         if a["water"] >= 1:
             a["water"] -= 1
             a["thirst"] = max(0.0, a["thirst"] - 1.5)
@@ -428,7 +479,7 @@ def step_day(st):
             a["food"] = min(a["food"], 3)   # fish does not keep
         a["water"] = min(a["water"], 6)
     for k in ("sawah", "pantai"):
-        group = [a for a in alive if a["k"] == k]
+        group = [a for a in alive if a["k"] == k and not a.get("bayi")]
         lead = st["leader"][k]
         needy = sorted([a for a in group if a["hunger"] >= 1 or a["thirst"] >= 1],
                        key=lambda a: -(a["hunger"] + a["thirst"]))
@@ -446,7 +497,8 @@ def step_day(st):
                         _add_rel(st, a["id"], b["id"], 5)
         # leader emerges
         if lead is None and day >= 4:
-            cand = max(group, key=lambda a: a["karisma"] * 4 + a["rep"] + a["berani"]) if group else None
+            men = [a for a in group if is_man(a)]
+            cand = max(men, key=lambda a: a["karisma"] * 4 + a["rep"] + a["berani"]) if men else None
             if cand and day >= 6 and cand["karisma"] * 4 + cand["rep"] + cand["berani"] > 6.0:
                 st["leader"][k] = cand["id"]
                 ev.append({"type": "leader", "score": 9, "who": [cand["id"]], "k": k, "at": cand["home"]})
@@ -456,7 +508,7 @@ def step_day(st):
 
     # 4) Pantai starts guarding the spring; Sawah answers with a canal
     if not st["guard"] and st["tension"] > 16:
-        guards = [a for a in alive if a["k"] == "pantai"]
+        guards = [a for a in alive if a["k"] == "pantai" and is_man(a)]
         g = st["leader"]["pantai"]
         g = g if g is not None else (max(guards, key=lambda a: a["berani"] - a["ramah"])["id"] if guards else None)
         if g is not None:
@@ -476,8 +528,8 @@ def step_day(st):
 
     # 4b) after the canal: Pantai may block it, Sawah comes to open it again
     if st["canal_done"]:
-        pantai = [a for a in alive if a["k"] == "pantai"]
-        sawah = [a for a in alive if a["k"] == "sawah"]
+        pantai = [a for a in alive if a["k"] == "pantai" and is_man(a)]
+        sawah = [a for a in alive if a["k"] == "sawah" and is_man(a)]
         if (not st.get("canal_blocked") and pantai and st.get("pantai_grudge", 0) > 14
                 and st.get("block_day", -99) <= day - 8 and rnd.random() < 0.2):
             g = st.get("guard_id")
@@ -508,6 +560,8 @@ def step_day(st):
 
     # 5) health and death
     for a in alive:
+        if a.get("bayi"):
+            continue
         bad = (a["thirst"] >= 3) + (a["hunger"] >= 4)
         if bad:
             a["health"] -= 0.55 * bad
@@ -525,6 +579,32 @@ def step_day(st):
             a["alive"] = False
             ev.append({"type": "death", "score": 10 if _first(st, "death") else 7, "who": [a["id"]], "k": a["k"],
                        "at": a["home"]})
+    # 6) families: a well-fed married couple may have a baby
+    for w in alive:
+        if not w["alive"] or not is_woman(w) or w.get("spouse") is None:
+            continue
+        h = st["agents"][w["spouse"]]
+        due = w.get("due")
+        if due is None:
+            if (h["alive"] and w["hunger"] < 1 and w["thirst"] < 1 and w["health"] >= 7 and day >= 3
+                    and w.get("last_birth", -999) <= day - 90 and rnd.random() < 0.004):
+                w["due"] = day + PREGNANCY_DAYS
+                ev.append({"type": "pregnant", "score": 7 if _first(st, "pregnant") else 3, "who": [w["id"], h["id"]],
+                           "k": w["k"], "at": w["home"]})
+        elif day >= due:
+            w["due"] = None
+            w["last_birth"] = day
+            g = rnd.choice("lp")
+            used = {a["name"] for a in st["agents"]}
+            pool = [n for n in BABY_NAMES[g] if n not in used] or [f"{BABY_NAMES[g][0]} {len(st['agents'])}"]
+            baby = {"id": len(st["agents"]), "name": rnd.choice(pool), "g": g, "k": w["k"], "bayi": True,
+                    "home": (w["home"][0] - 0.25, w["home"][1] + 0.3), "pos": w["home"], "alive": True, "health": 10.0,
+                    "hunger": 0.0, "thirst": 0.0, "food": 1, "water": 1, "rajin": 0.5, "ramah": 0.5, "serakah": 0.2,
+                    "berani": 0.5, "karisma": 0.3, "rep": 0.0, "shares": 0, "thefts": 0, "fetches": 0, "chased": 0,
+                    "fought": False, "mother": w["id"], "father": w["spouse"], "born": day, "spouse": None}
+            st["agents"].append(baby)
+            ev.append({"type": "birth", "score": 9 if _first(st, "birth") else 6,
+                       "who": [w["id"], w["spouse"], baby["id"]], "k": w["k"], "at": w["home"]})
     if st["tension"] > 12 and _first(st, "tension"):
         ev.append({"type": "tension", "score": 7, "who": [], "k": None, "at": MARKET})
     st["tension"] = max(0.0, st["tension"] * 0.97)

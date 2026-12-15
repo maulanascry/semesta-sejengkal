@@ -427,7 +427,19 @@ def look(agent):
         hat = "kupluk"
     elif r.random() < 0.15:
         hat = "peci"
-    return {"skin": r.choice(SKIN), "hair": r.choice(HAIR), "style": r.choice(["short", "long", "bun", "spiky"]),
+    if agent.get("g") == "p":
+        style = r.choice(["kerudung", "kerudung", "long", "long", "ponytail", "bun"])
+        if hat in ("peci", "kupluk") or style == "kerudung" or agent.get("bayi"):
+            hat = None
+        if agent.get("bayi"):
+            style = r.choice(["ponytail", "bun"])
+        skirt = r.choice([(150, 74, 60), (96, 70, 120), (60, 104, 96), (176, 120, 60), (70, 80, 128)])
+        veil = r.choice([(236, 196, 210), (240, 226, 196), (170, 206, 226), (196, 226, 196), (232, 232, 236)])
+        return {"skin": r.choice(SKIN), "hair": r.choice(HAIR), "style": style, "shirt": r.choice(SHIRTS[k]),
+                "pants": skirt, "hat": hat, "f": 1, "veil": veil}
+    if agent.get("bayi"):
+        hat = None
+    return {"skin": r.choice(SKIN), "hair": r.choice(HAIR), "style": r.choice(["short", "short", "spiky"]),
             "shirt": r.choice(SHIRTS[k]), "pants": r.choice([(60, 66, 90), (80, 70, 60), (50, 50, 60)]), "hat": hat}
 
 
@@ -452,8 +464,17 @@ def sprite(lk, size, frame=0, pose="idle", mood="", carry=None, leader=False, fl
     ph = frame % 4
     swing = (0, 1, 0, -1)[ph] if walk else 0
     bob = (0, 1.5, 0, 1.5)[ph] * u if walk else 0
-    # legs
-    for side in (-1, 1):
+    # legs (women: a long skirt with the feet peeking out)
+    if lk.get("f"):
+        for side in (-1, 1):
+            lx = cx + side * 6 * u + (swing * side * 3 * u)
+            d.ellipse((lx - 6 * u, base - 5 * u, lx + 6 * u, base + 1 * u), fill=(60, 44, 36))
+        sk = lk["pants"]
+        d.polygon([(cx - 14 * u, base - 26 * u - bob), (cx + 14 * u, base - 26 * u - bob), (cx + 18 * u + swing * 2 * u, base - 3 * u),
+                   (cx - 18 * u + swing * 2 * u, base - 3 * u)], fill=sk)
+        d.polygon([(cx + 2 * u, base - 26 * u - bob), (cx + 14 * u, base - 26 * u - bob), (cx + 18 * u + swing * 2 * u, base - 3 * u),
+                   (cx + 4 * u + swing * 2 * u, base - 3 * u)], fill=shade(sk, 0.84))
+    for side in ((-1, 1) if not lk.get("f") else ()):
         lx = cx + side * 7 * u + (swing * side * 4 * u)
         d.rounded_rectangle((lx - 5 * u, base - 24 * u - bob * 0.3, lx + 5 * u, base - 1 * u), radius=4 * u, fill=lk["pants"])
         d.ellipse((lx - 6 * u, base - 5 * u, lx + 6 * u, base + 1 * u), fill=(60, 44, 36))
@@ -498,10 +519,24 @@ def sprite(lk, size, frame=0, pose="idle", mood="", carry=None, leader=False, fl
     if mood == "angry":
         skin = mixc(skin, (236, 110, 90), 0.35)
     hair = lk["hair"]
-    if lk["style"] == "long":
-        d.rounded_rectangle((cx - hr * 1.02, hcy - hr * 0.6, cx + hr * 1.02, hcy + hr * 1.05), radius=hr * 0.6, fill=hair)
-    d.ellipse((cx - hr, hcy - hr, cx + hr, hcy + hr), fill=skin)
-    d.chord((cx - hr * 1.04, hcy - hr * 1.06, cx + hr * 1.04, hcy + hr * 0.7), 180, 360, fill=hair)
+    if lk["style"] == "kerudung":
+        veil = lk["veil"]
+        d.rounded_rectangle((cx - hr * 1.12, hcy - hr * 1.1, cx + hr * 1.12, hcy + hr * 1.45), radius=hr * 0.9, fill=veil)
+        d.rounded_rectangle((cx + hr * 0.2, hcy - hr * 0.9, cx + hr * 1.12, hcy + hr * 1.45), radius=hr * 0.8, fill=shade(veil, 0.88))
+        d.ellipse((cx - hr * 0.78, hcy - hr * 0.72, cx + hr * 0.7, hcy + hr * 0.92), fill=skin)
+    else:
+        if lk["style"] == "long":
+            d.rounded_rectangle((cx - hr * 1.06, hcy - hr * 0.6, cx + hr * 1.06, hcy + hr * 1.3), radius=hr * 0.6, fill=hair)
+        if lk["style"] == "ponytail":
+            d.ellipse((cx + hr * 0.7, hcy - hr * 0.5, cx + hr * 1.35, hcy + hr * 0.9), fill=hair)
+        d.ellipse((cx - hr, hcy - hr, cx + hr, hcy + hr), fill=skin)
+        d.chord((cx - hr * 1.04, hcy - hr * 1.06, cx + hr * 1.04, hcy + hr * 0.7), 180, 360, fill=hair)
+        if lk.get("f"):
+            # side-swept fringe and longer sides frame a girl's face
+            d.chord((cx - hr * 1.04, hcy - hr * 1.06, cx + hr * 0.3, hcy + hr * 0.2), 160, 360, fill=hair)
+            for side in (-1, 1):
+                d.rounded_rectangle((cx + side * hr * 0.98 - 4 * u, hcy - hr * 0.3, cx + side * hr * 0.98 + 4 * u, hcy + hr * 0.75),
+                                    radius=4 * u, fill=hair)
     if lk["style"] == "bun" and not lk["hat"]:
         d.ellipse((cx - 8 * u, hcy - hr - 12 * u, cx + 8 * u, hcy - hr + 3 * u), fill=hair)
     if lk["style"] == "spiky" and not lk["hat"]:
@@ -514,6 +549,9 @@ def sprite(lk, size, frame=0, pose="idle", mood="", carry=None, leader=False, fl
     for ex in (-8 * u, 6 * u):
         d.ellipse((fx + ex - 3.6 * u, ey - 5 * u, fx + ex + 3.6 * u, ey + 5 * u), fill=(34, 30, 34))
         d.ellipse((fx + ex - 1.9 * u, ey - 3.8 * u, fx + ex + 0.5 * u, ey - 1.3 * u), fill=(255, 255, 255))
+    if lk.get("f"):
+        for ex, dx in ((-8 * u, -1), (6 * u, 1)):
+            d.line((fx + ex + dx * 2.5 * u, ey - 4 * u, fx + ex + dx * 6 * u, ey - 7 * u), fill=(34, 30, 34), width=int(1.6 * u))
     if mood == "angry":
         d.line((fx - 13 * u, ey - 10 * u, fx - 4 * u, ey - 6 * u), fill=(40, 30, 30), width=int(2.6 * u))
         d.line((fx + 11 * u, ey - 10 * u, fx + 2 * u, ey - 6 * u), fill=(40, 30, 30), width=int(2.6 * u))
@@ -523,7 +561,8 @@ def sprite(lk, size, frame=0, pose="idle", mood="", carry=None, leader=False, fl
         d.line((fx + 10 * u, ey - 7 * u, fx + 2 * u, ey - 10 * u), fill=(40, 30, 30), width=int(2.2 * u))
         d.arc((fx - 5 * u, ey + 9 * u, fx + 4 * u, ey + 16 * u), 200, 340, fill=(90, 40, 40), width=int(2 * u))
     else:
-        d.arc((fx - 5 * u, ey + 5 * u, fx + 4 * u, ey + 12 * u), 20, 160, fill=(90, 40, 40), width=int(2 * u))
+        d.arc((fx - 5 * u, ey + 5 * u, fx + 4 * u, ey + 12 * u), 20, 160,
+              fill=(200, 70, 90) if lk.get("f") else (90, 40, 40), width=int(2.2 * u if lk.get("f") else 2 * u))
     d.ellipse((fx - 15 * u, ey + 4 * u, fx - 9 * u, ey + 8 * u), fill=(244, 150, 140, 160))
     d.ellipse((fx + 9 * u, ey + 4 * u, fx + 15 * u, ey + 8 * u), fill=(244, 150, 140, 160))
     # hats
