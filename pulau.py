@@ -13,6 +13,7 @@ import random
 import sys
 
 import pulau_sim as ps
+import jadwal
 import pulau_render as pr
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -657,7 +658,7 @@ def upload(yt, video, scenes, record, event, tally, vote_keys):
                           "tags": ["semesta sejengkal", "simulasi", "simulasi kehidupan", "cerita bersambung",
                                    "indonesia"],
                           "categoryId": "24", "defaultLanguage": "id", "defaultAudioLanguage": "id"},
-              "status": {"privacyStatus": PRIVACY, "selfDeclaredMadeForKids": False}},
+              "status": jadwal.status(PRIVACY)},
         media_body=MediaFileUpload(video, chunksize=-1, resumable=True, mimetype="video/mp4"))
     resp = None
     while resp is None:

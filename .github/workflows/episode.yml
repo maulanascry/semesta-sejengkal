@@ -1,28 +1,29 @@
 name: Semesta Sejengkal (episode harian)
 
-# Every slot below wakes the workflow; jadwal.py says which one is today's slot for the episode
-# (evening, 17:21-20:33 WIB), the fakta unik short (07:11-16:03 WIB) and the Parodi Pulau short
-# (12:51-13:37 or 20:57-22:17 WIB), so upload times change daily.
+# Every slot below wakes the workflow 3 hours before an air time; jadwal.py says which slot is today's for
+# the island episode (17:21-20:33 WIB), the fakta unik short (07:11-16:03 WIB) and the Parodi Pulau short
+# (12:51-13:37 or 20:57-22:17 WIB). The video is uploaded private with publishAt, so it airs on time
+# even when GitHub starts the run late.
 on:
   schedule:
-    - cron: '21 10 * * *'
-    - cron: '7 11 * * *'
-    - cron: '49 11 * * *'
-    - cron: '15 12 * * *'
-    - cron: '43 12 * * *'
-    - cron: '33 13 * * *'
-    - cron: '11 0 * * *'
-    - cron: '27 2 * * *'
-    - cron: '41 4 * * *'
-    - cron: '23 5 * * *'
-    - cron: '9 8 * * *'
-    - cron: '3 9 * * *'
-    - cron: '51 5 * * *'
-    - cron: '37 6 * * *'
-    - cron: '57 13 * * *'
-    - cron: '29 14 * * *'
-    - cron: '53 14 * * *'
-    - cron: '17 15 * * *'
+    - cron: '21 7 * * *'   # episode 17:21 WIB
+    - cron: '7 8 * * *'   # episode 18:07 WIB
+    - cron: '49 8 * * *'   # episode 18:49 WIB
+    - cron: '15 9 * * *'   # episode 19:15 WIB
+    - cron: '43 9 * * *'   # episode 19:43 WIB
+    - cron: '33 10 * * *'   # episode 20:33 WIB
+    - cron: '11 21 * * *'   # fakta 07:11 WIB
+    - cron: '27 23 * * *'   # fakta 09:27 WIB
+    - cron: '41 1 * * *'   # fakta 11:41 WIB
+    - cron: '23 2 * * *'   # fakta 12:23 WIB
+    - cron: '9 5 * * *'   # fakta 15:09 WIB
+    - cron: '3 6 * * *'   # fakta 16:03 WIB
+    - cron: '51 2 * * *'   # parodi 12:51 WIB
+    - cron: '37 3 * * *'   # parodi 13:37 WIB
+    - cron: '57 10 * * *'   # parodi 20:57 WIB
+    - cron: '29 11 * * *'   # parodi 21:29 WIB
+    - cron: '53 11 * * *'   # parodi 21:53 WIB
+    - cron: '17 12 * * *'   # parodi 22:17 WIB
   workflow_dispatch:
     inputs:
       kind:
@@ -63,7 +64,13 @@ jobs:
           fi
           if [ "$KIND" = "fakta" ] && [ ! -f mbahwowo.py ]; then KIND=none; fi
           if [ "$KIND" = "parodi" ] && [ ! -f tetangga.py ]; then KIND=none; fi
+          PUBLISH_AT=""
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            PUBLISH_AT=$(python3 jadwal.py --publish "${{ github.event.schedule }}")
+          fi
           echo "kind=$KIND" >> "$GITHUB_OUTPUT"
+          echo "publish_at=$PUBLISH_AT" >> "$GITHUB_OUTPUT"
+          echo "Tayang: ${PUBLISH_AT:-langsung}"
           echo "Slot ini: $KIND"
 
       - uses: actions/setup-python@v5
@@ -89,6 +96,7 @@ jobs:
           SEMESTA_PRIVACY: ${{ vars.SEMESTA_PRIVACY }}
           KOKBEDA_VOICE: ${{ vars.SEMESTA_VOICE }}
           SEMESTA_TTS_VOICE: ${{ vars.SEMESTA_TTS_VOICE }}
+          PUBLISH_AT: ${{ steps.plan.outputs.publish_at }}
         shell: bash
         run: |
           ARGS=""

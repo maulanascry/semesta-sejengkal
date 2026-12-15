@@ -24,6 +24,7 @@ from PIL import Image, ImageDraw, ImageFilter
 import adegan
 import kampung  # noqa: F401  (adds the kampung, the villagers and the weather to adegan)
 import mbahwowo as mw
+import jadwal
 import pulau_render as pr
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -477,7 +478,7 @@ def upload(yt, video, story):
         body={"snippet": {"title": title, "description": desc[:4900],
                           "tags": ["parodi", "cerita lucu", "tetangga", "mbah wowo", "semesta sejengkal", "animasi"],
                           "categoryId": "23", "defaultLanguage": "id", "defaultAudioLanguage": "id"},
-              "status": {"privacyStatus": PRIVACY, "selfDeclaredMadeForKids": False}},
+              "status": jadwal.status(PRIVACY)},
         media_body=MediaFileUpload(video, chunksize=-1, resumable=True, mimetype="video/mp4"))
     resp = None
     while resp is None:
