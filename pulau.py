@@ -14,6 +14,7 @@ import sys
 
 import pulau_sim as ps
 import jadwal
+import pembuka
 import promosi
 import pulau_render as pr
 
@@ -759,7 +760,11 @@ def main():
     words = [w for tl in timeline for w in tl["words"]]
     ep = pr.Episode(st, record, scenes, timeline)
     out = args.out or os.path.join(WORK, f"pulau_ep{record['episode']}.mp4")
-    pr.render_video(ep, words, total + 0.3, out, fps=args.fps, audio=mix, log=log)
+    peek_i = scenes.index(best_scene(scenes)) if scenes else 0
+    show = pembuka.Teaser(ep, pr.Episode(st, record, scenes, timeline), timeline[peek_i]["start"] + 0.6,
+                          thumb_hook(scenes, record))
+    mix = pembuka.audio(mix, WORK)
+    pr.render_video(show, words, total + pembuka.T0 + 0.3, out, fps=args.fps, audio=mix, log=log)
     log("video:", out)
     with open(os.path.join(WORK, f"pulau_ep{record['episode']}_log.json"), "w", encoding="utf-8") as f:
         json.dump({"scenes": scenes, "log": record["log"], "vote": vote_keys}, f, ensure_ascii=False, indent=1)

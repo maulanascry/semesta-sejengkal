@@ -19,6 +19,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 import adegan
 import jadwal
+import pembuka
 import promosi
 import pulau_render as pr
 
@@ -672,8 +673,14 @@ def main():
         env = wav_envelope(voice, args.fps, n)
     # the mouth moves only on Mbah's lines; the translator is off screen
     out = args.out or os.path.join(WORK, f"mbahwowo_{fset['id']}.mp4")
-    vid = Video(fset, scenes, timeline, env, args.fps, seed=state.get("n", 0) * 7 + args.seed)
-    pr.render_video(vid, words, total + 0.3, out, fps=args.fps, audio=mix, log=log)
+    seed = state.get("n", 0) * 7 + args.seed
+    vid = Video(fset, scenes, timeline, env, args.fps, seed=seed)
+    peek_i = max(i for i, sc in enumerate(scenes) if sc["type"] == "reveal")      # the last fact, translated
+    j = fset["judul"].strip()
+    show = pembuka.Teaser(vid, Video(fset, scenes, timeline, env, args.fps, seed=seed), timeline[peek_i]["start"] + 1.2,
+                          j + ("" if j.endswith(("?", "!")) else "?!") + " 😱")
+    mix = pembuka.audio(mix, WORK)
+    pr.render_video(show, words, total + pembuka.T0 + 0.3, out, fps=args.fps, audio=mix, log=log)
     log("video:", out)
     if args.no_upload:
         return 0

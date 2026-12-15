@@ -25,6 +25,7 @@ import adegan
 import kampung  # noqa: F401  (adds the kampung, the villagers and the weather to adegan)
 import mbahwowo as mw
 import jadwal
+import pembuka
 import promosi
 import pulau_render as pr
 
@@ -533,7 +534,12 @@ def main():
     env = words_envelope(words, args.fps, nf) if args.silent else wav_envelope(voice, args.fps, nf)
     out = args.out or os.path.join(WORK, f"tetangga_{story['id']}.mp4")
     vid = Video(story, scenes, timeline, env, args.fps, seed=n * 7 + args.seed)
-    pr.render_video(vid, words, total + 0.3, out, fps=args.fps, audio=mix, log=log)
+    peek = Video(story, scenes, timeline, env, args.fps, seed=n * 7 + args.seed)
+    twist = next(i for i, sc in enumerate(scenes) if sc["beat"] == JENIS.index("twist"))
+    hook = "Siapa yang ketawa terakhir? 😱"
+    show = pembuka.Teaser(vid, peek, timeline[twist]["start"] + 0.2, hook)
+    mix = pembuka.audio(mix, WORK)
+    pr.render_video(show, words, total + pembuka.T0 + 0.3, out, fps=args.fps, audio=mix, log=log)
     log("video:", out)
     if args.no_upload:
         return 0
