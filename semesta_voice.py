@@ -24,6 +24,16 @@ STYLE = {
               "teman. Tempo agak cepat, intonasi naik turun, jangan datar dan jangan kaku"),
     "mikir": ("Bacakan seperti pendongeng YouTube Shorts yang santai dan hangat, nadanya bikin penasaran lalu akrab "
               "waktu mengajak penonton memilih. Jangan datar dan jangan kaku"),
+    # Kata Mbah Dudu (sududu.py): an old sage speaking a made-up language, and his cheerful translator
+    "mbah": ("Ucapkan seperti kakek sakti yang serius, dramatis dan penuh wibawa, suara berat dan agak serak, pelan, "
+             "dengan jeda dan penekanan kocak. Kata-katanya memang bahasa karangan, baca saja bunyinya dengan yakin"),
+    "arti": ("Bacakan seperti penerjemah muda yang santai, ceria dan agak geli, kayak lagi ngasih tahu fakta seru ke "
+             "teman. Tempo agak cepat, jangan datar dan jangan kaku"),
+}
+# a different voice for some moods (Gemini voice, edge-tts voice); other moods use the default voices
+MOOD_VOICE = {
+    "mbah": (os.environ.get("SUDUDU_MBAH_VOICE") or "Algenib", "id-ID-ArdiNeural"),
+    "arti": (os.environ.get("SUDUDU_ARTI_VOICE") or "Aoede", "id-ID-GadisNeural"),
 }
 
 
@@ -54,7 +64,7 @@ def _models(key):
 
 
 def _gemini_line(text, mood, out_mp3, key, models):
-    voice = os.environ.get("SEMESTA_TTS_VOICE") or "Achird"
+    voice = MOOD_VOICE.get(mood, (os.environ.get("SEMESTA_TTS_VOICE") or "Achird",))[0]
     prompt = f"{STYLE.get(mood, STYLE['happy'])}:\n{text}"
     body = {"contents": [{"parts": [{"text": prompt}]}],
             "generationConfig": {"responseModalities": ["AUDIO"],
@@ -111,10 +121,20 @@ def install(kokbeda):
     """Swap kokbeda.synthesize for Gemini TTS on this run, when a key is set."""
     key = os.environ.get("GEMINI_API_KEY")
     engine = (os.environ.get("SEMESTA_TTS") or ("gemini" if key else "edge")).lower()
+    plain = kokbeda.synthesize
+    default_voice = kokbeda.VOICE
+
+    def edge(text, out_mp3, mood):
+        kokbeda.VOICE = MOOD_VOICE[mood][1] if mood in MOOD_VOICE else default_voice
+        try:
+            return plain(text, out_mp3, mood)
+        finally:
+            kokbeda.VOICE = default_voice
+
     if engine != "gemini" or not key:
+        kokbeda.synthesize = edge
         log("suara: edge-tts", kokbeda.VOICE)
         return
-    edge = kokbeda.synthesize
     models = _models(key)
     state = {"ok": True}
 
