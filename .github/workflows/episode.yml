@@ -1,10 +1,28 @@
 name: Semesta Sejengkal (episode harian)
 
+# Every slot below wakes the workflow; jadwal.py says which one is today's slot for the episode
+# (evening, 17:21-20:33 WIB) and for the fakta unik short (07:11-16:03 WIB), so upload times change daily.
 on:
   schedule:
-    - cron: '15 12 * * *'   # 19:15 WIB, jam pulang kerja
+    - cron: '21 10 * * *'
+    - cron: '7 11 * * *'
+    - cron: '49 11 * * *'
+    - cron: '15 12 * * *'
+    - cron: '43 12 * * *'
+    - cron: '33 13 * * *'
+    - cron: '11 0 * * *'
+    - cron: '27 2 * * *'
+    - cron: '41 4 * * *'
+    - cron: '23 5 * * *'
+    - cron: '9 8 * * *'
+    - cron: '3 9 * * *'
   workflow_dispatch:
     inputs:
+      kind:
+        description: 'Video apa'
+        type: choice
+        options: [episode, fakta]
+        default: episode
       no_upload:
         description: 'Render saja tanpa upload (hasil jadi artifact)'
         type: boolean
@@ -28,19 +46,35 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Today's slot?
+        id: plan
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            KIND=$(python3 jadwal.py "${{ github.event.schedule }}")
+          else
+            KIND="${{ inputs.kind }}"
+          fi
+          if [ "$KIND" = "fakta" ] && [ ! -f fakta.py ]; then KIND=none; fi
+          echo "kind=$KIND" >> "$GITHUB_OUTPUT"
+          echo "Slot ini: $KIND"
+
       - uses: actions/setup-python@v5
+        if: steps.plan.outputs.kind != 'none'
         with:
           python-version: '3.11'
 
       - name: Install system packages
+        if: steps.plan.outputs.kind != 'none'
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji fonts-inter
 
       - name: Install Python packages
+        if: steps.plan.outputs.kind != 'none'
         run: pip install requests pillow edge-tts google-api-python-client google-auth google-auth-oauthlib
 
-      - name: Simulate, render (and upload) the episode
+      - name: Simulate, render (and upload) the video
+        if: steps.plan.outputs.kind != 'none'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           YOUTUBE_TOKEN_JSON_SEMESTA: ${{ secrets.YOUTUBE_TOKEN_JSON_SEMESTA }}
@@ -52,10 +86,14 @@ jobs:
           ARGS=""
           if [ "${{ inputs.no_upload }}" = "true" ]; then ARGS="$ARGS --no-upload"; fi
           if [ "${{ inputs.new_season }}" = "true" ]; then ARGS="$ARGS --new-season"; fi
-          python pulau.py $ARGS 2>&1 | tee pulau_work_run.log
+          if [ "${{ steps.plan.outputs.kind }}" = "fakta" ]; then
+            python fakta.py $([ "${{ inputs.no_upload }}" = "true" ] && echo --no-upload) 2>&1 | tee pulau_work_run.log
+          else
+            python pulau.py $ARGS 2>&1 | tee pulau_work_run.log
+          fi
 
       - name: Save video as artifact
-        if: always()
+        if: always() && steps.plan.outputs.kind != 'none'
         uses: actions/upload-artifact@v4
         with:
           name: pulau-episode
@@ -67,11 +105,11 @@ jobs:
           retention-days: 7
 
       - name: Commit simulation state
-        if: success() && inputs.no_upload != true
+        if: success() && inputs.no_upload != true && steps.plan.outputs.kind != 'none'
         run: |
           git config user.name "Semesta Sejengkal Bot"
           git config user.email "bot@semesta.local"
-          git add pulau_state.json || true
+          git add pulau_state.json fakta_state.json 2>/dev/null || git add pulau_state.json || true
           if git diff --staged --quiet; then exit 0; fi
           git commit -m "chore: semesta sejengkal state"
           for i in 1 2 3; do
