@@ -1512,7 +1512,7 @@ class Scene:
             spr = spr.transpose(Image.FLIP_LEFT_RIGHT)
         sx, sy = (x - ox) * S, (y - oy) * S
         grounded = mv in ("jalan", "diam", "tumbuh") and not self.info.get("tanah") and kind != "emoji" or \
-            (kind == "emoji" and not self.info.get("angkasa") and not self.info.get("air"))
+            (kind == "emoji" and mv == "diam" and not self.info.get("angkasa") and not self.info.get("air"))
         if grounded:
             px, py = int(sx - spr.width / 2), int(sy - spr.height)
             if not self.info.get("tanpa_bayang"):
