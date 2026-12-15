@@ -1377,7 +1377,7 @@ class Scene:
             for j in range(a["n"]):
                 hero = i == 0 and j == 0
                 if self.shot == "dekat":
-                    size = TALL.get(kind, 760) if hero else r.uniform(140, 260)
+                    size = TALL.get(kind, min(760, 1050 / WIDE.get(kind, 1))) if hero else r.uniform(140, 260)
                 else:
                     size = (430 if hero else r.uniform(150, 260))
                 if kind == "paus":
@@ -1423,6 +1423,8 @@ class Scene:
             hero["y"] = SH * 0.45
         if hero["mv"] in ("renang", "terbang", "jalan"):
             hero["face"] = 1 if hero["x"] < SW / 2 else -1
+            if self.shot == "dekat":                    # close-up: drift slowly through the middle of the frame
+                hero["x"] = SW / 2 - hero["face"] * 9 * hero["speed"] * self.dur
         items.sort(key=lambda it: (not it.get("siluet"), it["depth"], it["hero"]))
         return items
 
@@ -1471,13 +1473,13 @@ class Scene:
         x, y = it["x"], it["y"]
         sc = 1.0
         if mv == "renang":
-            x += it["face"] * t * (60 if it["hero"] else 130) * it["speed"]
+            x += it["face"] * t * ((18 if self.shot == "dekat" else 60) if it["hero"] else 130) * it["speed"]
             y += math.sin(t * 1.3 + it["phase"] * 6) * 26
         elif mv == "terbang":
-            x += it["face"] * t * (50 if it["hero"] else 110) * it["speed"]
+            x += it["face"] * t * ((18 if self.shot == "dekat" else 50) if it["hero"] else 110) * it["speed"]
             y += math.sin(t * 2.2 + it["phase"] * 6) * 40
         elif mv == "jalan":
-            x += it["face"] * t * (35 if it["hero"] else 60) * it["speed"]
+            x += it["face"] * t * ((18 if self.shot == "dekat" else 35) if it["hero"] else 60) * it["speed"]
             y += -abs(math.sin(ph * math.pi * 2)) * 6
         elif mv in ("apung", "putar"):
             y += math.sin(t * 1.4 + it["phase"] * 6) * 18
