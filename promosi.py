@@ -51,6 +51,13 @@ def judul_fakta(fset, seed):
     return f"{random.Random(seed).choice(hooks)} #Shorts"[:100]
 
 
+def judul_kenapa(story, seed):
+    j = story["judul"].rstrip(" ?!.")
+    hooks = [f"{j}? 🤔 Jawabannya bukan yang kamu kira", f"{j}? Kebanyakan orang salah nebak 🤔",
+             f"{j}? Ternyata ini alasannya 🤯", f"Baru tahu! {j}? 🤔"]
+    return f"{random.Random(seed).choice(hooks)} #Shorts"[:100]
+
+
 def judul_episode(pill, hari, ep, seed):
     pill = pill.rstrip(" !.")
     hooks = [f"{pill}! Siapa yang salah?", f"{hari}: {pill}!", f"{pill}! Kampung mana yang bertahan?"]
@@ -177,7 +184,8 @@ def sampul(base, kind, teks, out, target=(540, 1250), accent=(240, 128, 40), mba
         tw = d.textlength(line, font=font)
         col = (255, 222, 40) if i == len(lines) - 1 else (255, 255, 255)
         d.text(((W - tw) / 2, y0 + i * lh), line, font=font, fill=col, stroke_width=16, stroke_fill=(24, 14, 30))
-    label = {"parodi": "PARODI PULAU", "fakta": "KATA MBAH WOWO", "episode": "SEMESTA SEJENGKAL"}.get(kind, "")
+    label = {"parodi": "PARODI PULAU", "fakta": "KATA MBAH WOWO", "episode": "SEMESTA SEJENGKAL",
+             "kenapa": "KENAPA YA?"}.get(kind, "")
     f2 = mw.fred(46)
     lw = d.textlength(label, font=f2)
     d.rounded_rectangle((W / 2 - lw / 2 - 34, H * 0.1, W / 2 + lw / 2 + 34, H * 0.1 + 84), radius=42, fill=accent,
@@ -313,6 +321,19 @@ def fakta(yt, vid_id, fset, work):
     pasang_sampul(yt, vid_id, path)
     komentar(yt, vid_id, "Fakta mana yang paling bikin kaget? 👇 Mbah Wowo nunggu jawabanmu. "
                          "Mau fakta soal apa besok? Tulis juga!")
+
+
+@_safe
+def kenapa(yt, vid_id, video_obj, story, seed, work):
+    import kenapa as kn
+    idx = next(i for i, x in enumerate(video_obj.sc) if x.get("beat") == kn.JENIS.index("buka"))
+    shot = video_obj.shot(idx, 9, "dekat", "a", 4)
+    im, target = gambar_adegan(shot, 2.0, story["a"]["rupa"])
+    hook = story["judul"].rstrip(" ?!.") + "? 🤔"
+    path = sampul(im, "kenapa", hook, os.path.join(work, "sampul.jpg"), target, accent=(30, 170, 150), mbah=True)
+    pasang_sampul(yt, vid_id, path)
+    komentar(yt, vid_id, "Kamu sudah tahu jawabannya sebelum nonton? 👇 Tulis SUDAH atau BELUM. "
+                         "Mau ditanyain \"kenapa\" soal apa lagi? Tulis juga!")
 
 
 @_safe

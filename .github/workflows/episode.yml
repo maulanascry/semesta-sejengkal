@@ -29,7 +29,7 @@ on:
       kind:
         description: 'Video apa'
         type: choice
-        options: [episode, fakta, parodi]
+        options: [episode, fakta, parodi, kenapa]
         default: episode
       no_upload:
         description: 'Render saja tanpa upload (hasil jadi artifact)'
@@ -64,6 +64,7 @@ jobs:
           fi
           if [ "$KIND" = "fakta" ] && [ ! -f mbahwowo.py ]; then KIND=none; fi
           if [ "$KIND" = "parodi" ] && [ ! -f tetangga.py ]; then KIND=none; fi
+          if [ "$KIND" = "kenapa" ] && [ ! -f kenapa.py ]; then KIND=none; fi
           PUBLISH_AT=""
           if [ "${{ github.event_name }}" = "schedule" ]; then
             PUBLISH_AT=$(python3 jadwal.py --publish "${{ github.event.schedule }}")
@@ -107,6 +108,8 @@ jobs:
             python mbahwowo.py $NOUP 2>&1 | tee pulau_work_run.log
           elif [ "${{ steps.plan.outputs.kind }}" = "parodi" ]; then
             python tetangga.py $NOUP 2>&1 | tee pulau_work_run.log
+          elif [ "${{ steps.plan.outputs.kind }}" = "kenapa" ]; then
+            python kenapa.py $NOUP 2>&1 | tee pulau_work_run.log
           else
             python pulau.py $ARGS 2>&1 | tee pulau_work_run.log
           fi
@@ -130,9 +133,11 @@ jobs:
             pulau_work/*.mp4
             mbahwowo_work/*.mp4
             tetangga_work/*.mp4
+            kenapa_work/*.mp4
             pulau_work/sampul.jpg
             mbahwowo_work/sampul.jpg
             tetangga_work/sampul.jpg
+            kenapa_work/sampul.jpg
             pulau_work/*_log.json
             pulau_work_run.log
           if-no-files-found: ignore
@@ -143,7 +148,7 @@ jobs:
         run: |
           git config user.name "Semesta Sejengkal Bot"
           git config user.email "bot@semesta.local"
-          for f in pulau_state.json fakta_state.json tetangga_state.json komentar_antre.json; do
+          for f in pulau_state.json fakta_state.json tetangga_state.json kenapa_state.json komentar_antre.json; do
             if [ -f "$f" ]; then git add "$f"; fi
           done
           if git diff --staged --quiet; then exit 0; fi

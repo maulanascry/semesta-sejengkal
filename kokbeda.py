@@ -114,7 +114,12 @@ def gemini(prompt, api_key, grounded=False, temperature=0.8):
                 if res.status_code == 200:
                     parts = res.json()["candidates"][0]["content"]["parts"]
                     return extract_json("".join(p.get("text", "") for p in parts))
-                last = f"{model}: HTTP {res.status_code}"
+                try:
+                    why = res.json().get("error", {}).get("message", "")
+                except ValueError:
+                    why = res.text
+                last = f"{model}: HTTP {res.status_code} {str(why).replace(api_key, '***')[:160]}"
+                log(f"  (info) {last}")
                 if res.status_code in (429, 500, 503):
                     time.sleep(5)
             except Exception as e:

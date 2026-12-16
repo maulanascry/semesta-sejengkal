@@ -51,6 +51,7 @@ class Teaser:
         emo = "".join(c for c in self.hook if ord(c) > 0x2000 and not c.isalnum())
         word = "".join(c for c in self.hook if not (ord(c) > 0x2000 and not c.isalnum())).strip().upper()
         pop = _ease((t - 0.05) / 0.25)
+        tag_y = H * 0.76
         if pop > 0 and not rewinding:
             from promosi import _lines
             size = 118
@@ -62,6 +63,7 @@ class Teaser:
                 size -= 8
             lh = font.size * 1.1
             y0 = H * 0.87 - lh * len(lines) / 2
+            tag_y = y0 - 130
             for i, line in enumerate(lines):
                 tw = d.textlength(line, font=font)
                 col = (255, 222, 40) if i == len(lines) - 1 else (255, 255, 255)
@@ -74,8 +76,8 @@ class Teaser:
         f = mw.fred(40)
         tag = "NANTI..."
         tw = d.textlength(tag, font=f)
-        d.rounded_rectangle((38, H * 0.205, tw + 90, H * 0.205 + 70), radius=35, fill=(235, 40, 40))
-        d.text((64, H * 0.205 + 12), tag, font=f, fill=(255, 255, 255))
+        d.rounded_rectangle((60, tag_y, tw + 112, tag_y + 70), radius=35, fill=(235, 40, 40))  # in the dark band,
+        d.text((86, tag_y + 12), tag, font=f, fill=(255, 255, 255))                           # clear of captions
         if rewinding:                             # rewind: glitch lines, a white flash
             img = self._rewind(img, (t - (T0 - REWIND)) / REWIND)
         return img
