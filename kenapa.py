@@ -27,6 +27,7 @@ import jadwal
 import pembuka
 import promosi
 import pulau_render as pr
+import sinema
 import tetangga as tg
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -191,6 +192,29 @@ def stamp(img, lt, text, col):
 # Video: the parody engine's camera and kampung, with this format's beats and overlays
 # ----------------------------------------------------------------------------
 class Video(tg.Video):
+    CUT = 0.3
+
+    def lens(self, img, t, idx, k, shot, focus, st, dur):
+        if not hasattr(self, "_lens"):
+            self._lens = sinema.Lens(self.seed)
+        j = self.sc[idx]["beat"]
+        kind = JENIS[j] if isinstance(j, int) else j
+        punch = 0.0
+        if kind in ("jawab",) and k == 0:                       # the answer lands: quick push-in
+            punch = sinema.ease(st / 0.25) * (1 - 0.6 * sinema.ease((st - 0.7) / 0.8))
+        tl = self.tl[idx]
+        left = tl["dur"] - (t - tl["start"])
+        if kind in ("tebak", "tebak2") and left < 1.5 and tl["dur"] > 2.5:   # the guess is crossed out
+            punch = 0.7 * sinema.ease((1.5 - left) / 0.2)
+        cold = self.st["id"].startswith("es-")
+        key = None if kind in ("mbah", "outro") else (idx, k)    # no foreground over Mbah or the end card
+        return self._lens.frame(img, t, key, st, dur, shot, punch, cold)
+
+    def cut_fx(self, prev, cur, u):
+        if self.cut_beat:
+            return sinema.whip(prev, cur, u, 1 if self.key[0] % 2 else -1)
+        return Image.blend(prev, cur, min(1.0, u * 1.4))
+
     def plan(self, idx):
         sc, tl = self.sc[idx], self.tl[idx]
         n = max(1, min(4, round(tl["dur"] / 3.0)))

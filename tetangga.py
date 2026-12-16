@@ -392,7 +392,7 @@ class Video:
         shot, focus = segs[k]
         st = lt - k * seg_len
         scene = self.shot(idx, k, shot, focus, seg_len)
-        img = scene.frame(st)
+        img = self.lens(scene.frame(st), t, idx, k, shot, focus, st, seg_len)
         f = int(t * self.fps)
         amp = self.env[f] if f < len(self.env) else 0.0
         self.overlay(img, idx, sc, tl, t, lt, st, scene, shot, focus, amp)
@@ -401,10 +401,23 @@ class Video:
         key = (idx, k)
         if key != self.key:
             self.prev, self.key, self.cut = self.last, key, t
-        if self.prev is not None and t - self.cut < 0.22:
-            out = Image.blend(self.prev, out, (t - self.cut) / 0.22)
+            self.cut_beat = self.prev is not None and key[0] != (self.prev_key[0] if self.prev_key else key[0])
+            self.prev_key = key
+        if self.prev is not None and t - self.cut < self.CUT:
+            out = self.cut_fx(self.prev, out, (t - self.cut) / self.CUT)
         self.last = out
         return out
+
+    # hooks for subclasses: a lens on the scene before captions, and the cut between shots
+    CUT = 0.22
+    prev_key = None
+    cut_beat = False
+
+    def lens(self, img, t, idx, k, shot, focus, st, dur):
+        return img
+
+    def cut_fx(self, prev, cur, u):
+        return Image.blend(prev, cur, u)
 
     def overlay(self, img, idx, sc, tl, t, lt, st, scene, shot, focus, amp):
         A, B = self.st["a"], self.st["b"]
