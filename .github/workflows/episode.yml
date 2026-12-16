@@ -85,7 +85,7 @@ jobs:
 
       - name: Install Python packages
         if: steps.plan.outputs.kind != 'none'
-        run: pip install requests pillow edge-tts google-api-python-client google-auth google-auth-oauthlib
+        run: pip install requests pillow numpy edge-tts google-api-python-client google-auth google-auth-oauthlib
 
       - name: Simulate, render (and upload) the video
         if: steps.plan.outputs.kind != 'none'
