@@ -24,6 +24,8 @@ on:
     - cron: '29 11 * * *'   # parodi 21:29 WIB
     - cron: '53 11 * * *'   # parodi 21:53 WIB
     - cron: '17 12 * * *'   # parodi 22:17 WIB
+    - cron: '45 13 * * *'   # komentar pertama untuk video malam (20:45 WIB)
+    - cron: '25 15 * * *'   # komentar pertama untuk parodi malam (22:25 WIB)
   workflow_dispatch:
     inputs:
       kind:
