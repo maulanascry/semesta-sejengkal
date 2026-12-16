@@ -326,9 +326,13 @@ def fakta(yt, vid_id, fset, work):
 @_safe
 def kenapa(yt, vid_id, video_obj, story, seed, work):
     import kenapa as kn
-    idx = next(i for i, x in enumerate(video_obj.sc) if x.get("beat") == kn.JENIS.index("buka"))
-    shot = video_obj.shot(idx, 9, "dekat", "a", 4)
-    im, target = gambar_adegan(shot, 2.0, story["a"]["rupa"])
+    import adegan
+    bt = story["beats"][0]
+    lat = "kampung" + ("." + bt["cuaca"] if bt["cuaca"] else "")
+    prop = (bt["kiri"] or ["🤔"])[0].split("*")[0]               # the puzzling thing, circled
+    spec = {"latar": lat, "aktor": [story["a"]["rupa"], "emoji:" + prop], "tempat": getattr(video_obj, "place", 11)}
+    shot = adegan.Scene(spec, 7 + len(story["id"]), "dekat", 4)
+    im, target = gambar_adegan(shot, 2.0, "emoji")
     hook = story["judul"].rstrip(" ?!.") + "? 🤔"
     path = sampul(im, "kenapa", hook, os.path.join(work, "sampul.jpg"), target, accent=(30, 170, 150), mbah=True)
     pasang_sampul(yt, vid_id, path)
