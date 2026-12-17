@@ -21,7 +21,8 @@ import dunia as d     # noqa: E402
 import latar          # noqa: E402
 
 CERITA = {"kerupuk-mengembang": "cerita_kerupuk", "bawang-nangis": "cerita_bawang",
-          "es-teh-berkeringat": "cerita_esteh", "kucing-motor": "cerita_kucing"}
+          "es-teh-berkeringat": "cerita_esteh", "kucing-motor": "cerita_kucing",
+          "aspal-basah": "cerita_aspal", "sambal-air": "cerita_sambal", "nasi-semalam": "cerita_nasi", "nyamuk-pilih": "cerita_nyamuk", "ayam-kokok": "cerita_ayam", "telur-asin": "cerita_telur", "layangan-angin": "cerita_layangan", "es-batu-mengapung": "cerita_esbatu", "putri-malu": "cerita_putri", "kipas-adem": "cerita_kipas"}
 
 
 class Ctx:

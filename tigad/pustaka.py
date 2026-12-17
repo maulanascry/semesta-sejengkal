@@ -3,6 +3,7 @@
 motor(name, loc, ...)   a scooter (motor matic); wheels turn, the headlight switches, the engine can glow
 kucing(name, loc, ...)  a village cat with poses (berdiri, tidur, duduk) and moves (jalan, lompat, napas)
 termal(...)             colour sets that turn a motor or a cat into a thermal-camera picture
+beam, puff, pop_text    effects: a dotted ray of light, a puff of steam, a word that pops up facing the camera
 
 Heading: a prop's local +x is its front; facing=a turns it so the front points along (cos a, sin a).
 """
@@ -10,6 +11,7 @@ import math
 import random
 
 import bpy
+from mathutils import Vector
 
 import dunia as d
 import gerak as g
@@ -409,8 +411,9 @@ def zzz(name, at, f0, f1, s=1.0, col=(230, 235, 255)):
     return obs
 
 
-def text(name, body, loc, size, col, emit=0.6, rot=(R(90), 0, 0)):
-    """A short 3D word (an onomatopoeia or a number) facing the -y camera."""
+def text(name, body, loc, size, col, emit=0.6, rot=(R(90), 0, 0), edge=None):
+    """A short 3D word (an onomatopoeia or a number) facing the -y camera. edge: a dark rim colour behind it,
+    so the word reads on a busy or pale background."""
     cu = bpy.data.curves.new(name, "FONT")
     cu.body = body
     cu.size, cu.extrude = size, size * 0.08
@@ -420,6 +423,16 @@ def text(name, body, loc, size, col, emit=0.6, rot=(R(90), 0, 0)):
     ob.location = loc
     ob.rotation_euler = rot
     ob.data.materials.append(d.mat(name, col, 0.5, emit=emit))
+    if edge:
+        cu2 = bpy.data.curves.new(name + ".tepi", "FONT")
+        cu2.body = body
+        cu2.size, cu2.extrude, cu2.offset = size, 0.0, size * 0.07
+        cu2.align_x, cu2.align_y = "CENTER", "CENTER"
+        rim = bpy.data.objects.new(name + ".tepi", cu2)
+        bpy.context.collection.objects.link(rim)
+        rim.parent = ob
+        rim.location = (0, 0, -size * 0.12)
+        rim.data.materials.append(d.mat(name + ".tepi", edge, 0.9, emit=0.0))
     return ob
 
 
@@ -433,3 +446,89 @@ def heart(name, loc, s=1.0, col=(240, 70, 110)):
     _paint(d.cyl(f"{name}.ujung", 0.075 * s, 0.09 * s, (loc[0], loc[1], loc[2] - 0.045 * s), col, root, r2=0.004,
                  verts=16, line=0.004, rot=(R(180), 0, 0)), m)
     return root
+
+
+# --- effects any story can use -------------------------------------------------------------------
+def clear(name, col, alpha, rough=0.08, emit=0.0):
+    m = d.mat(name, col, rough, emit=emit)
+    m.blend_method = "BLEND"
+    m.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = alpha
+    return m
+
+
+def ease(t):
+    t = max(0.0, min(1.0, t))
+    return t * t * (3 - 2 * t)
+
+
+def face_cam(loc, cam):
+    """z rotation that turns a -y facing word toward a camera position."""
+    return g.heading(cam[0] - loc[0], cam[1] - loc[1])
+
+
+def bez(p0, p1, p2, t):
+    a = (1 - t) * (1 - t)
+    b = 2 * (1 - t) * t
+    c = t * t
+    return tuple(a * p0[i] + b * p1[i] + c * p2[i] for i in range(3))
+
+
+def beam(name, path, f0, f1, n=22, col=(255, 236, 140), r=0.022, emit=3.0, photon=True, end_frame=None):
+    """A dotted ray of light drawn along path(u), u 0..1, from f0 to f1; a bright photon then runs along it."""
+    m = d.mat(name, col, 0.3, emit=emit)
+    dots = []
+    for i in range(n):
+        u = i / (n - 1)
+        b = d.ball(f"{name}.{i}", r, path(u), col, line=0, seg=10)
+        b.data.materials[0] = m
+        g.appear(b, int(f0 + (f1 - f0) * u), end_frame)
+        dots.append(b)
+    # an arrow head at the end, pointing along the ray
+    tip, pre = Vector(path(1.0)), Vector(path(0.96))
+    v = (tip - pre).normalized()
+    head = d.cyl(f"{name}.ujung", r * 2.6, r * 5, tuple(tip + v * r * 2), col, verts=16, line=0, r2=0.0)
+    head.rotation_euler = v.to_track_quat("Z", "Y").to_euler()
+    head.data.materials[0] = m
+    g.appear(head, f1, end_frame)
+    if photon:
+        ph = d.ball(name + ".foton", r * 2.4, path(0.0), (255, 255, 230), line=0, seg=16)
+        ph.data.materials[0] = d.mat(name + ".foton", (255, 255, 235), 0.2, emit=6.0)
+        g.appear(ph, f1, end_frame)
+        run = max(24, int((f1 - f0) * 0.8))
+        fr = f1
+        stop = end_frame or (f1 + 3 * run)
+        while fr + run <= stop:
+            for k in range(7):
+                d.key(ph, fr + run * k // 6, location=path(k / 6))
+            fr += run + 4
+    return dots
+
+
+def puff(name, loc, f0, n=8, s=1.0, seed=3, col=(250, 250, 255), rise=0.6):
+    """Steam: soft white balls that swell, rise and fade."""
+    rr = random.Random(seed)
+    m = clear(name, col, 0.7, 0.5, emit=0.6)
+    for k in range(n):
+        st = (loc[0] + rr.uniform(-0.25, 0.25) * s, loc[1] + rr.uniform(-0.2, 0.2) * s, loc[2])
+        b = d.ball(f"{name}{k}", 0.08 * s, st, col, line=0, seg=16)
+        b.data.materials[0] = m
+        a = f0 + rr.randrange(0, 8)
+        d.key(b, 1, scale=(0, 0, 0), location=st)
+        d.key(b, a, scale=(0, 0, 0), location=st)
+        d.key(b, a + 3, scale=(1, 1, 1), location=st)
+        d.key(b, a + 22, scale=(2.2, 2.2, 2.2),
+              location=(st[0] + rr.uniform(-0.15, 0.15), st[1], st[2] + rise * s * rr.uniform(0.7, 1.2)))
+        d.key(b, a + 26, scale=(0, 0, 0), location=(st[0], st[1], st[2] + rise * s * 1.3))
+
+
+def pop_text(name, body, loc, size, col, f0, f1=None, cam=None, emit=0.5, edge=None):
+    rot = (R(90), 0, face_cam(loc, cam) if cam else 0)
+    t = text(name, body, loc, size, col, emit=emit, rot=rot, edge=edge)
+    d.key(t, 1, scale=(0, 0, 0))
+    d.key(t, f0 - 1, scale=(0, 0, 0))
+    d.key(t, f0 + 3, scale=(1.25, 1.25, 1.25))
+    d.key(t, f0 + 6, scale=(1, 1, 1))
+    if f1:
+        d.key(t, f1, scale=(1, 1, 1))
+        d.key(t, f1 + 3, scale=(0, 0, 0))
+    return t
