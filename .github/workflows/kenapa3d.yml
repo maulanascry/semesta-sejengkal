@@ -13,6 +13,10 @@ on:
         description: 'Render saja tanpa upload (contoh ke branch contoh)'
         type: boolean
         default: true
+      suara_saja:
+        description: 'Uji suara narator saja (tanpa render)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -58,6 +62,7 @@ jobs:
 
   render:
     needs: suara
+    if: ${{ !inputs.suara_saja }}
     runs-on: ubuntu-latest
     timeout-minutes: 300
     strategy:

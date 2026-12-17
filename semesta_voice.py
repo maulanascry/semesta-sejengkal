@@ -68,37 +68,66 @@ def _models(key):
     return list(dict.fromkeys(found + ["gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts"]))
 
 
+_FORM = {"first": "sistem"}     # the request form that last worked
+
+
+def _expected(text, mood):
+    """About how long a lively narrator takes for this line, in seconds."""
+    w = len(text.split())
+    stops = len(re.findall(r"[.!?]", text)) + 0.5 * text.count(",") + 0.5 * text.count("...")
+    t = w / 2.6 + 0.35 * stops
+    return t * (1.5 if mood == "mbah" else 1.0)
+
+
 def _gemini_line(text, mood, out_mp3, key, models):
+    """One line of Gemini speech. The style goes in as a system instruction where the model takes one, so it
+    is never read out; a take far longer than the line needs (the instruction read aloud, or a sleepy reading)
+    is thrown away and tried again another way."""
     voice = MOOD_VOICE.get(mood, (os.environ.get("SEMESTA_TTS_VOICE") or "Achird",))[0]
-    prompt = f"{STYLE.get(mood, STYLE['happy'])}:\n{text}"
-    body = {"contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": {"responseModalities": ["AUDIO"],
-                                 "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
+    style = STYLE.get(mood, STYLE["happy"])
+    cfg = {"responseModalities": ["AUDIO"],
+           "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}
+    forms = [("sistem", {"systemInstruction": {"parts": [{"text": style + "."}]},
+                         "contents": [{"parts": [{"text": text}]}], "generationConfig": cfg}),
+             ("gabung", {"contents": [{"parts": [{"text": f"{style}:\n{text}"}]}], "generationConfig": cfg})]
+    if _FORM["first"] != forms[0][0]:
+        forms.reverse()
+    limit = max(3.0, _expected(text, mood) * 1.7)
     last = None
-    for attempt in range(4):
-        for model in models:
-            try:
-                res = requests.post(f"{API}/models/{model}:generateContent?key={key}", json=body, timeout=180)
-                if res.status_code == 200:
+    for attempt in range(3):
+        for model in list(models):
+            for form, body in forms:
+                try:
+                    res = requests.post(f"{API}/models/{model}:generateContent?key={key}", json=body, timeout=180)
+                    if res.status_code != 200:
+                        last = f"{model}/{form}: HTTP {res.status_code} {res.text[:160]}"
+                        if res.status_code == 429:
+                            time.sleep(20 + attempt * 15)
+                        continue
                     part = res.json()["candidates"][0]["content"]["parts"][0]["inlineData"]
                     pcm = base64.b64decode(part["data"])
                     rate = int((re.search(r"rate=(\d+)", part.get("mimeType", "")) or [None, "24000"])[1])
                     raw = out_mp3 + ".pcm"
                     with open(raw, "wb") as f:
                         f.write(pcm)
-                    # trim the silence Gemini leaves at both ends, then encode
+                    # trim the silence Gemini leaves at both ends, and shorten long pauses inside, then encode
                     trim = ("silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
-                            "silenceremove=start_periods=1:start_threshold=-45dB,areverse")
+                            "silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
+                            "silenceremove=stop_periods=-1:stop_duration=0.5:stop_threshold=-45dB:stop_silence=0.3")
                     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "s16le", "-ar", str(rate), "-ac", "1",
                                     "-i", raw, "-af", trim, "-ar", "44100", "-b:a", "160k", out_mp3], check=True)
                     os.remove(raw)
+                    dur = _dur(out_mp3)
+                    if dur > limit:
+                        last = f"{model}/{form}: {dur:.1f} s untuk baris yang cukup {limit / 1.7:.1f} s"
+                        log("  suara terlalu panjang, ulang:", last)
+                        continue
+                    log(f"  {model}/{form} {dur:.1f} s: {text[:50]}")
                     models[:] = [model] + [m for m in models if m != model]
+                    _FORM["first"] = form
                     return
-                last = f"{model}: HTTP {res.status_code} {res.text[:160]}"
-                if res.status_code == 429:
-                    time.sleep(20 + attempt * 15)
-            except Exception as ex:
-                last = f"{model}: {ex}"
+                except Exception as ex:
+                    last = f"{model}/{form}: {ex}"
         time.sleep(3)
     raise RuntimeError(last)
 
