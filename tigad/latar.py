@@ -3,6 +3,7 @@
 halaman(x0)  a sunny village yard with a bamboo fence, a drying rack and a woven tray (tampah)
 lab(x0)      a dark close-up stage for "inside the thing" cutaways, lit warm from below
 beranda(x0)  Mbah Wowo's porch: a bamboo bench (bale-bale) against a plank wall
+malam(x0)    a house front at night: a terrace, a lit door, a street lamp, the moon and stars
 """
 import math
 import random
@@ -107,3 +108,74 @@ def beranda(x0=-30.0, seed=9):
     d.area((x0 - 1.5, -2.5, 2.6), (x0, 0.8, 1.0), energy=260, size=3, col=(230, 235, 255))
     d.area((x0 + 2.2, -0.8, 1.8), (x0, 0.8, 1.0), energy=110, size=1.5, col=(255, 210, 170))
     return (x0, 0.85, 0.5)
+
+
+def malam(x0=90.0, seed=11):
+    """A village house front at night, centred on (x0, 0): cement yard, a tiled terrace under a lit door,
+    a glowing window, a street lamp at the left, the moon and stars. Stories that use it dim the sun
+    (gerak.night). Returns handy points."""
+    r = random.Random(seed)
+    O = {}
+    d.box("halaman_m", (14, 14, 0.1), (x0, 2, -0.05), (96, 94, 100), bevel=0, line=0)
+    for i in range(10):                                  # cracks and joints in the cement
+        d.box(f"nat_m{i}", (0.02, 6, 0.004), (x0 - 4.5 + i, 0.4, 0.002), (70, 68, 74), bevel=0, line=0)
+    sky = d.box("langit_m", (30, 0.1, 14), (x0, 12, 4), (20, 28, 60), bevel=0, line=0)
+    _emit(sky, (24, 34, 78), 0.9)
+    moon = d.ball("bulan", 0.55, (x0 - 3.2, 11.8, 5.4), (250, 245, 220), line=0, seg=32)
+    _emit(moon, (255, 246, 214), 4.0)
+    for i in range(46):
+        s = d.ball(f"bintang{i}", r.uniform(0.02, 0.05), (x0 + r.uniform(-9, 9), 11.85, r.uniform(2.5, 9.5)),
+                   (255, 255, 240), line=0, seg=8)
+        _emit(s, (255, 252, 230), r.uniform(2.0, 5.0))
+    # the house: wall, door, window, roof overhang, terrace
+    d.box("dinding_m", (6.4, 0.3, 2.9), (x0, 2.5, 1.45), (222, 206, 178), bevel=0.02, line=0.008)
+    d.box("pintu_m", (0.9, 0.06, 2.0), (x0 + 0.9, 2.33, 1.12), (128, 80, 48), bevel=0.02, line=0.006)
+    for i in range(2):
+        d.box(f"panel_pintu{i}", (0.6, 0.02, 0.7), (x0 + 0.9, 2.295, 0.62 + i * 0.95), (110, 68, 40), bevel=0.01,
+              line=0.003)
+    d.ball("gagang_pintu", 0.035, (x0 + 1.22, 2.28, 1.1), (220, 190, 90), line=0.003)
+    win = d.box("jendela_m", (1.1, 0.05, 0.85), (x0 - 1.0, 2.33, 1.55), (255, 214, 150), bevel=0.01, line=0.006)
+    _emit(win, (255, 206, 140), 1.4)
+    for i in (-1, 0, 1):
+        d.box(f"kusen_v{i}", (0.05, 0.07, 0.9), (x0 - 1.0 + i * 0.55, 2.3, 1.55), (120, 80, 50), bevel=0.01,
+              line=0.003)
+    d.box("kusen_h", (1.15, 0.07, 0.05), (x0 - 1.0, 2.3, 1.55), (120, 80, 50), bevel=0.01, line=0.003)
+    d.box("tirai_m", (0.5, 0.03, 0.8), (x0 - 1.28, 2.29, 1.56), (200, 110, 120), bevel=0.01, line=0.003)
+    d.box("atap_m", (6.8, 1.5, 0.12), (x0, 1.95, 2.95), (165, 72, 52), bevel=0.02, line=0.008,
+          rot=(math.radians(-12), 0, 0))
+    d.box("teras_m", (6.4, 1.1, 0.14), (x0, 1.85, 0.07), (205, 196, 178), bevel=0.01, line=0.005)
+    for sx in (-3.0, 3.0):
+        d.cyl(f"tiang_teras{sx}", 0.06, 2.8, (x0 + sx, 1.4, 1.4), (230, 225, 210), verts=16, line=0.005)
+    for k, px in enumerate((x0 + 1.75, x0 - 2.1)):        # potted plants by the door and the window
+        d.cyl(f"pot_m{k}", 0.15, 0.3, (px, 1.95, 0.29), (176, 92, 58), r2=0.11, bevel=0.01, line=0.005)
+        for j in range(6):
+            a = j * 1.05
+            d.ball(f"daun_m{k}{j}", 0.15, (px + math.cos(a) * 0.09, 1.95 + math.sin(a) * 0.09, 0.56 + j * 0.03),
+                   (56, 130, 70), (1.6, 0.5, 0.2), line=0.004, rot=(0, -0.6, a))
+    # a lamp over the door
+    d.box("lampu_pintu.dudukan", (0.12, 0.08, 0.12), (x0 + 0.9, 2.3, 2.35), (60, 60, 60), bevel=0.01, line=0.003)
+    bulb = d.ball("lampu_pintu", 0.07, (x0 + 0.9, 2.22, 2.3), (255, 230, 170), line=0.003)
+    _emit(bulb, (255, 226, 160), 6.0)
+    d.point((x0 + 0.9, 2.05, 2.25), energy=160, col=(255, 200, 130), radius=0.15, name="lampu_teras")
+    # a street lamp on the left
+    lx = x0 - 2.6
+    d.cyl("tiang_lampu", 0.05, 3.0, (lx, 0.8, 1.5), (90, 96, 104), verts=16, line=0.006)
+    d.cyl("lengan_lampu", 0.03, 0.6, (lx + 0.28, 0.8, 2.95), (90, 96, 104), rot=(0, math.radians(90), 0), verts=12,
+          line=0.004)
+    d.cyl("kap_lampu", 0.16, 0.1, (lx + 0.55, 0.8, 2.92), (70, 76, 84), r2=0.06, verts=24, line=0.004,
+          rot=(math.radians(180), 0, 0))
+    lb = d.ball("bohlam_jalan", 0.07, (lx + 0.55, 0.8, 2.84), (255, 230, 170), line=0)
+    _emit(lb, (255, 220, 150), 8.0)
+    d.point((lx + 0.55, 0.8, 2.7), energy=420, col=(255, 196, 120), radius=0.2, name="lampu_jalan")
+    # bushes at the sides
+    for k in range(7):
+        bx = x0 + 3.2 + r.uniform(-0.2, 0.6)
+        d.ball(f"semak_m{k}", r.uniform(0.3, 0.45), (bx, 0.8 + k * 0.25, 0.25), (40, 96, 56), (1.2, 1, 0.8),
+               line=0.006, rough=0.9)
+    # moonlight
+    d.area((x0 - 2.5, -3.5, 5.0), (x0, 1.0, 0.5), energy=420, size=5, col=(140, 165, 255))
+    d.area((x0, -2.6, 1.9), (x0, 1.0, 1.0), energy=230, size=3, col=(255, 214, 170))   # soft fill on faces
+    O["pintu"] = (x0 + 0.9, 1.75)
+    O["parkir"] = (x0 - 0.2, 0.75)
+    O["teras"] = (x0 - 1.4, 1.75)
+    return O

@@ -35,6 +35,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: semesta3d
@@ -95,6 +96,27 @@ jobs:
           if [ -n "${{ inputs.story }}" ]; then ARGS="--story ${{ inputs.story }}"; fi
           if [ "${{ github.event_name }}" = "schedule" ]; then ARGS="--auto"; fi
           python tigad/kenapa3d_run.py suara k3d $ARGS
+      - name: Story stock reminder
+        # opens one GitHub issue (GitHub emails it to the repo owner) when 3 or fewer new stories are left
+        if: steps.v.outputs.stok != '' && steps.v.outputs.stok <= 3
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STOK: ${{ steps.v.outputs.stok }}
+        run: |
+          OPEN=$(gh api "repos/${{ github.repository }}/issues?state=open&labels=stok-cerita" --jq length || echo 0)
+          if [ "$OPEN" != "0" ]; then echo "Pengingat stok sudah terbuka."; exit 0; fi
+          gh api "repos/${{ github.repository }}/labels" -f name=stok-cerita -f color=f9a825 >/dev/null 2>&1 || true
+          if [ "$STOK" = "0" ]; then
+            JUDUL="Stok cerita Kenapa Ya 3D habis"
+            ISI="Semua cerita 3D sudah dijadwalkan. Slot Kenapa Ya berikutnya akan dilewati sampai ada cerita baru."
+          else
+            JUDUL="Stok cerita Kenapa Ya 3D tinggal $STOK"
+            ISI="Setelah video hari ini, tinggal $STOK cerita 3D yang belum tayang (sekitar $STOK hari). Tambahkan cerita baru supaya jadwal harian tidak kosong."
+          fi
+          gh api "repos/${{ github.repository }}/issues" -f title="$JUDUL" -f body="$ISI
+
+          Tutup issue ini setelah cerita baru ditambahkan." -f "labels[]=stok-cerita" >/dev/null
+          echo "Pengingat dibuat: $JUDUL"
       - uses: actions/upload-artifact@v4
         if: steps.plan.outputs.go == '1' && steps.v.outputs.skip == '0'
         with:

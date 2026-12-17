@@ -229,3 +229,144 @@ def after_smooth(c):
                 if fc.data_path == "hide_render":
                     for kp in fc.keyframe_points:
                         kp.interpolation = "CONSTANT"
+
+
+# --- scene library: moving about, sitting, night ----------------------------------------------------
+def heading(dx, dy):
+    """The facing angle that turns a person toward (dx, dy). A person's front is (sin a, -cos a)."""
+    return math.atan2(dx, -dy)
+
+
+def walk(P, f0, f1, p0, p1, step=7, turn=4, arms=True):
+    """Walk from p0 to p1 (world x, y): turn toward the goal, swing legs and arms, a small bob."""
+    root = P["root"]
+    z = root.location.z
+    a = heading(p1[0] - p0[0], p1[1] - p0[1])
+    d.key(root, f0 - turn, location=(p0[0], p0[1], z))
+    d.key(root, f0, location=(p0[0], p0[1], z), rotation_euler=(0, 0, a))
+    d.key(root, f1, location=(p1[0], p1[1], z), rotation_euler=(0, 0, a))
+    hips = P["hips"]
+    hz = hips.location.z
+    f, i = f0, 0
+    while f < f1:
+        sw = R(26 if i % 2 else -26)
+        d.key(P["leg_l"], f, rotation_euler=(sw, 0, 0))
+        d.key(P["leg_r"], f, rotation_euler=(-sw, 0, 0))
+        if arms:
+            d.key(P["arm_l"], f, rotation_euler=(-sw * 0.8, 0, 0))
+            d.key(P["arm_r"], f, rotation_euler=(sw * 0.8, 0, 0))
+        d.key(hips, f + step // 2, location=(hips.location.x, hips.location.y, hz + 0.02))
+        d.key(hips, f + step, location=(hips.location.x, hips.location.y, hz))
+        f += step
+        i += 1
+    for k in ("leg_l", "leg_r") + (("arm_l", "arm_r") if arms else ()):
+        d.key(P[k], f1 + 3, rotation_euler=(0, 0, 0))
+    return a
+
+
+def turn(P, f0, f1, angle):
+    """Turn on the spot to a facing angle (radians)."""
+    root = P["root"]
+    d.key(root, f0, rotation_euler=tuple(root.rotation_euler))
+    d.key(root, f1, rotation_euler=(0, 0, angle))
+
+
+def ride_pose(P, f, on=True):
+    """Sitting astride a seat: thighs forward, hands forward on a handlebar."""
+    leg = R(-78) if on else 0
+    arm = R(-62) if on else 0
+    for k in ("leg_l", "leg_r"):
+        d.key(P[k], f, rotation_euler=(leg, 0, 0))
+    for k in ("arm_l", "arm_r"):
+        d.key(P[k], f, rotation_euler=(arm, 0, 0))
+
+
+def shrug(P, f0, f1):
+    """Palms up, head tilted: "why?"."""
+    for s, k in ((-1, "arm_l"), (1, "arm_r")):
+        a = P[k]
+        d.key(a, f0, rotation_euler=(0, 0, 0))
+        d.key(a, f0 + 6, rotation_euler=(R(-50), R(-38 * s), R(-30 * s)))
+        d.key(a, f1 - 6, rotation_euler=(R(-50), R(-38 * s), R(-30 * s)))
+        d.key(a, f1, rotation_euler=(0, 0, 0))
+    hd = P["head"]
+    calm(hd, f0 - 1, f1 + 1)
+    d.key(hd, f0, rotation_euler=(0, 0, 0))
+    d.key(hd, f0 + 6, rotation_euler=(0, R(14), 0))
+    d.key(hd, f1 - 4, rotation_euler=(0, R(14), 0))
+    d.key(hd, f1, rotation_euler=(0, 0, 0))
+    for s, bw in zip((-1, 1), P["brows"]):
+        d.key(bw, f0, rotation_euler=(0, 0, 0))
+        d.key(bw, f0 + 5, rotation_euler=(0, R(18 * s), 0))
+        d.key(bw, f1 - 4, rotation_euler=(0, R(18 * s), 0))
+        d.key(bw, f1, rotation_euler=(0, 0, 0))
+
+
+def proud(P, f0, f1):
+    """Hands on hips, chest out, a big grin."""
+    for s, k in ((-1, "arm_l"), (1, "arm_r")):
+        a = P[k]
+        d.key(a, f0, rotation_euler=(0, 0, 0))
+        d.key(a, f0 + 5, rotation_euler=(R(-10), R(-35 * s), R(40 * s)))
+        d.key(a, f1, rotation_euler=(R(-10), R(-35 * s), R(40 * s)))
+        d.key(a, f1 + 5, rotation_euler=(0, 0, 0))
+    happy(P, f0 + 2, f1)
+
+
+def slump(P, f0, f1):
+    """Disappointed: head and shoulders drop, worried brows."""
+    hd = P["head"]
+    calm(hd, f0 - 1, f1 + 1)
+    d.key(hd, f0, rotation_euler=(0, 0, 0))
+    d.key(hd, f0 + 6, rotation_euler=(R(18), 0, 0))
+    d.key(hd, f1, rotation_euler=(R(16), 0, 0))
+    d.key(hd, f1 + 6, rotation_euler=(0, 0, 0))
+    ch = P["chest"]
+    calm(ch, f0 - 1, f1 + 7)
+    d.key(ch, f0, rotation_euler=(0, 0, 0))
+    d.key(ch, f0 + 6, rotation_euler=(R(8), 0, 0))
+    d.key(ch, f1, rotation_euler=(R(8), 0, 0))
+    d.key(ch, f1 + 6, rotation_euler=(0, 0, 0))
+    for s, bw in zip((-1, 1), P["brows"]):
+        d.key(bw, f0, rotation_euler=(0, 0, 0))
+        d.key(bw, f0 + 5, rotation_euler=(0, R(20 * s), 0))
+        d.key(bw, f1, rotation_euler=(0, R(20 * s), 0))
+        d.key(bw, f1 + 5, rotation_euler=(0, 0, 0))
+
+
+def point_at(P, f0, f1, arm="arm_r"):
+    """Arm straight out forward-sideways, as if pointing at something beside them."""
+    s = 1 if arm == "arm_r" else -1
+    a = P[arm]
+    d.key(a, f0, rotation_euler=(0, 0, 0))
+    d.key(a, f0 + 5, rotation_euler=(R(-84), 0, R(42 * s)))
+    d.key(a, f1, rotation_euler=(R(-84), 0, R(42 * s)))
+    d.key(a, f1 + 6, rotation_euler=(0, 0, 0))
+
+
+def night(c, day_spans, night_sun=0.12, day_sun=4.5):
+    """Dim the shared sun and sky for a night set, and bring the day back for day shots
+    (Mbah's porch). day_spans: [(first frame, last frame), ...] that should look like day."""
+    sun = bpy.data.objects["matahari"].data
+    bg = bpy.context.scene.world.node_tree.nodes["Background"]
+    col = bg.inputs[0].default_value[:]
+
+    def setk(f, day):
+        sun.energy = day_sun if day else night_sun
+        sun.keyframe_insert("energy", frame=f)
+        bg.inputs[0].default_value = col if day else d.srgb((40, 52, 96))
+        bg.inputs[0].keyframe_insert("default_value", frame=f)
+        bg.inputs[1].default_value = 0.55 if day else 0.22
+        bg.inputs[1].keyframe_insert("default_value", frame=f)
+
+    setk(1, False)
+    for a, b in day_spans:
+        setk(a - 1, False)
+        setk(a, True)
+        setk(b, True)
+        setk(b + 1, False)
+    for fc in list((sun.animation_data.action.fcurves if sun.animation_data else [])) + \
+            list((bpy.context.scene.world.node_tree.animation_data.action.fcurves
+                  if bpy.context.scene.world.node_tree.animation_data else [])):
+        for kp in fc.keyframe_points:
+            kp.interpolation = "CONSTANT"

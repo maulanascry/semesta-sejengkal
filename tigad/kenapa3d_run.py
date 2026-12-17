@@ -22,7 +22,7 @@ sys.path.insert(0, ROOT)
 sys.path.insert(0, HERE)
 
 FPS = 24
-CERITA = {"kerupuk-mengembang", "bawang-nangis", "es-teh-berkeringat"}      # stories that have their 3D choreography written
+CERITA = {"kerupuk-mengembang", "bawang-nangis", "es-teh-berkeringat", "kucing-motor"}      # stories that have their 3D choreography written
 
 
 def log(*a):
@@ -44,9 +44,13 @@ def suara(args):
             log("(info) Semua cerita 3D sudah tayang, slot ini dilewati.")
             if os.environ.get("GITHUB_OUTPUT"):
                 with open(os.environ["GITHUB_OUTPUT"], "a") as f:
-                    f.write("skip=1\n")
+                    f.write("skip=1\nstok=0\n")
             return
         story = random.Random(n * 7919 + 53).choice(left or [s for s in bank if s["id"] in CERITA])
+        if args.auto and os.environ.get("GITHUB_OUTPUT"):
+            # stories still unused after this one, so the workflow can warn when the stock runs low
+            with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+                f.write(f"stok={max(0, len(left) - 1)}\n")
     log("cerita:", story["id"], "|", story["judul"])
     scenes = kn.build_script(story, n * 31 + len(story["id"]))
     import kokbeda
