@@ -213,7 +213,74 @@ LOOK = {
     "warga_b": {"shirt": (70, 130, 220), "pants": (60, 60, 70), "hat": "peci", "woman": False},
     "warga_c": {"shirt": (220, 120, 150), "pants": (120, 70, 60), "hat": "sanggul", "woman": True},
     "warga_d": {"shirt": (120, 190, 110), "pants": (80, 70, 120), "hat": "kerudung", "woman": True},
+    # Mbah Wowo: blangkon, round spectacles, white brows and moustache, lurik shirt, batik sarong
+    "mbah": {"shirt": (150, 112, 70), "pants": (120, 60, 50), "hat": "blangkon", "woman": True, "tua": True,
+             "stripe": (96, 66, 40), "batik": (214, 170, 90)},
 }
+
+
+def stripe_mat(name, c1, c2, scale=18.0, along="X", width=0.5):
+    """Lurik / batik look: bands of c2 over c1 from a wave texture in object space."""
+    key = ("stripe", name)
+    if key in _mats:
+        return _mats[key]
+    m = D.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    b = nt.nodes["Principled BSDF"]
+    b.inputs["Roughness"].default_value = 0.8
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    wv = nt.nodes.new("ShaderNodeTexWave")
+    wv.wave_type = "BANDS"
+    wv.bands_direction = along
+    wv.inputs["Scale"].default_value = scale
+    wv.inputs["Distortion"].default_value = 0.0
+    nt.links.new(tc.outputs["Object"], wv.inputs["Vector"])
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.interpolation = "CONSTANT"
+    ramp.color_ramp.elements[0].position = 0.0
+    ramp.color_ramp.elements[0].color = srgb(c1)
+    ramp.color_ramp.elements[1].position = width
+    ramp.color_ramp.elements[1].color = srgb(c2)
+    nt.links.new(wv.outputs["Fac"], ramp.inputs["Fac"])
+    nt.links.new(ramp.outputs["Color"], b.inputs["Base Color"])
+    _mats[key] = m
+    return m
+
+
+def dome(name, r, loc, col, scale=(1, 1, 1), parent=None, rough=0.55, line=0.012, seg=48):
+    """The top half of a sphere, its flat side at loc: caps and hats that sit on a head."""
+    import bmesh
+    ob = _new(bpy.ops.mesh.primitive_uv_sphere_add, segments=seg, ring_count=seg // 2, radius=r, location=loc)
+    ob.name = name
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < -1e-4], context="VERTS")
+    bm.to_mesh(ob.data)
+    bm.free()
+    ob.scale = scale
+    finish(ob, mat(name, col, rough), line, subdiv=1)
+    so = ob.modifiers.new("tebal", "SOLIDIFY")        # some thickness, so the open rim never shows a gap
+    so.thickness = 0.02
+    ob.modifiers.move(len(ob.modifiers) - 1, 0)
+    if parent:
+        keep(ob, parent)
+    return ob
+
+
+def restyle(ob, m):
+    """Swap an object's own colour material (slot 0) for another, keeping the outline slot."""
+    ob.data.materials[0] = m
+
+
+def torus(name, r, thick, loc, col, parent=None, rot=(0, 0, 0)):
+    ob = _new(bpy.ops.mesh.primitive_torus_add, major_radius=r, minor_radius=thick, major_segments=32,
+              minor_segments=8, location=loc, rotation=rot)
+    ob.name = name
+    finish(ob, mat(name, col, 0.3, metal=0.4), 0, subdiv=0)
+    if parent:
+        keep(ob, parent)
+    return ob
 
 
 def person(name, look, loc=(0, 0, 0), facing=0.0, size=1.22):
@@ -303,9 +370,38 @@ def person(name, look, loc=(0, 0, 0), facing=0.0, size=1.22):
         # a hood that sits behind the face: the face pokes out of it, so there is no cut edge to flicker
         ball(name + ".kerudung", 0.345, (0, 0.13, 1.18), col, (1.0, 0.95, 1.05), neck, rough=0.85, seg=48)
         cyl(name + ".jilbab", 0.36, 0.3, (0, 0.02, 0.83), col, chest, r2=0.2, rough=0.85, bevel=0.03)
+    elif hat == "blangkon":
+        base = (64, 42, 30)
+        cap = dome(name + ".blangkon", 0.31, (0, 0.03, 1.3), base, (1.03, 1.0, 0.62), neck, rough=0.7)
+        restyle(cap, stripe_mat("blangkon.batik", base, (176, 124, 64), scale=9.0, along="X", width=0.85))
+        cyl(name + ".blangkon.ikat", 0.318, 0.045, (0, 0.03, 1.315), (110, 74, 44), neck, verts=48, line=0.008)
+        ball(name + ".mondolan", 0.1, (0, 0.29, 1.24), base, (1.1, 0.8, 1.0), neck, rough=0.7)
     elif hat == "sanggul":
         ball(name + ".rambut", 0.31, (0, 0.03, 1.2), (30, 24, 22), (1.02, 1.0, 0.95), neck)
         ball(name + ".sanggul", 0.14, (0, 0.27, 1.33), (30, 24, 22), parent=neck)
+    if look.get("tua"):
+        white = (238, 236, 230)
+        for bw in P["brows"]:                 # bushy white brows
+            for ch in bw.children:
+                ch.scale = (1.35, 0.5, 0.42)
+                restyle(ch, mat("alis.putih", white, 0.9))
+        # a drooping white moustache over the mouth
+        for s in (-1, 1):
+            ball(f"{name}.kumis{s}", 0.07, (0.06 * s, -0.285, 1.055), white, (1.15, 0.45, 0.38), neck, rough=0.9,
+                 line=0.006, rot=(0, math.radians(-18 * s), 0))
+        # round spectacles
+        for s in (-1, 1):
+            torus(f"{name}.kacamata{s}", 0.085, 0.011, (0.11 * s, -0.315, 1.2), (74, 56, 40), neck,
+                  rot=(math.radians(90), 0, 0))
+        cyl(name + ".kacamata.jembatan", 0.008, 0.06, (0, -0.32, 1.215), (74, 56, 40), neck,
+            rot=(0, math.radians(90), 0), verts=8, line=0)
+        if look.get("stripe"):
+            restyle(bpy.data.objects[name + ".badan"], stripe_mat("lurik", look["shirt"], look["stripe"], 26.0))
+            for s in (-1, 1):
+                restyle(bpy.data.objects[f"{name}.lengan{s}"], stripe_mat("lurik", look["shirt"], look["stripe"]))
+        if look.get("batik"):
+            restyle(bpy.data.objects[name + ".rok"],
+                    stripe_mat("batik.sarung", look["pants"], look["batik"], 14.0, along="DIAGONAL", width=0.8))
     root.location = loc
     root.rotation_euler = (0, 0, facing)
     root.scale = (size, size, size)

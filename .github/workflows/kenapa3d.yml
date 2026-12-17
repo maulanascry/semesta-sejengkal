@@ -1,0 +1,158 @@
+name: Kenapa Ya 3D
+
+# The 3D "Kenapa Ya?" video: narrator voice first, then the Blender frames in parallel chunks
+# (one chunk per job, each well under the 6-hour job limit), then captions, sound and upload.
+on:
+  workflow_dispatch:
+    inputs:
+      story:
+        description: 'Cerita (kosong = pilih otomatis)'
+        type: string
+        default: ''
+      no_upload:
+        description: 'Render saja tanpa upload (contoh ke branch contoh)'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: semesta3d
+  cancel-in-progress: false
+
+env:
+  CHUNKS: 8
+
+jobs:
+  suara:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      frames: ${{ steps.v.outputs.frames }}
+      story: ${{ steps.v.outputs.story }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install requests pillow numpy edge-tts
+      - name: Narrator voice and timings
+        id: v
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          KOKBEDA_VOICE: ${{ vars.SEMESTA_VOICE }}
+          SEMESTA_TTS_VOICE: ${{ vars.SEMESTA_TTS_VOICE }}
+        run: |
+          ARGS=""
+          if [ -n "${{ inputs.story }}" ]; then ARGS="--story ${{ inputs.story }}"; fi
+          python tigad/kenapa3d_run.py suara k3d $ARGS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: suara
+          path: k3d
+          retention-days: 3
+
+  render:
+    needs: suara
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: true
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: suara
+          path: k3d
+      - name: Install Blender
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq blender xvfb
+      - name: Render this part of the frames
+        run: |
+          N=${{ needs.suara.outputs.frames }}
+          P=${{ matrix.part }}
+          STEP=$(( (N + CHUNKS - 1) / CHUNKS ))
+          A=$(( P * STEP + 1 ))
+          B=$(( A + STEP - 1 ))
+          if [ $B -gt $N ]; then B=$N; fi
+          echo "frame $A-$B dari $N"
+          if [ $A -le $N ]; then
+            xvfb-run -a -s "-screen 0 1280x1024x24" blender -b --factory-startup -P tigad/kenapa3d.py -- \
+              k3d/waktu.json frames 720 1280 dari$A-$B | grep -E "^Saved|Error|Traceback" || true
+          fi
+          mkdir -p frames
+          ls frames | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frame-${{ matrix.part }}
+          path: frames
+          retention-days: 2
+          if-no-files-found: ignore
+
+  gabung:
+    needs: [suara, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji
+          pip install requests pillow numpy google-api-python-client google-auth google-auth-oauthlib
+      - uses: actions/download-artifact@v4
+        with:
+          name: suara
+          path: k3d
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frame-*
+          path: frames
+      - name: Captions, sound, mp4
+        run: |
+          N=$(find frames -name '*.png' | wc -l)
+          echo "frame: $N dari ${{ needs.suara.outputs.frames }}"
+          if [ "$N" -lt "${{ needs.suara.outputs.frames }}" ]; then echo "Ada frame yang hilang"; exit 1; fi
+          python tigad/kenapa3d_run.py gabung k3d frames k3d/kenapa3d.mp4
+      - name: Sample to the contoh branch
+        if: inputs.no_upload
+        run: |
+          git config user.name "Semesta Sejengkal Bot"
+          git config user.email "bot@semesta.local"
+          mkdir -p /tmp/c && cp k3d/kenapa3d.mp4 k3d/sampul_dasar.png /tmp/c/
+          git checkout --orphan contoh
+          git rm -rqf .
+          cp /tmp/c/* .
+          git add kenapa3d.mp4 sampul_dasar.png
+          git commit -qm "contoh kenapa 3d ${{ needs.suara.outputs.story }}"
+          git push -f origin contoh
+      - name: Upload to YouTube
+        if: ${{ !inputs.no_upload }}
+        env:
+          YOUTUBE_TOKEN_JSON_SEMESTA: ${{ secrets.YOUTUBE_TOKEN_JSON_SEMESTA }}
+          SEMESTA_PRIVACY: ${{ vars.SEMESTA_PRIVACY }}
+        run: python tigad/kenapa3d_run.py unggah k3d k3d/kenapa3d.mp4
+      - name: Commit state
+        if: ${{ !inputs.no_upload }}
+        run: |
+          git config user.name "Semesta Sejengkal Bot"
+          git config user.email "bot@semesta.local"
+          for f in kenapa_state.json komentar_antre.json unggahan.json; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
+          if git diff --staged --quiet; then exit 0; fi
+          git commit -m "chore: kenapa 3d state"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push && exit 0
+            sleep 5
+          done
+          exit 1
