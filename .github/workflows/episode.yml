@@ -1,8 +1,8 @@
 name: Semesta Sejengkal (episode harian)
 
 # Every slot below wakes the workflow 3 hours before an air time; jadwal.py says which slot is today's for
-# the island episode (17:21-20:33 WIB), the fakta unik short (07:11-16:03 WIB) and the Parodi Pulau short
-# (12:51-13:37 or 20:57-22:17 WIB). The video is uploaded private with publishAt, so it airs on time
+# the island episode (17:21-20:33 WIB) and the fakta unik short (07:11-16:03 WIB); Parodi Pulau is 3D now
+# (parodi3d.yml), and runs here only by hand or as that workflow's 2.5D backup. The video is uploaded private with publishAt, so it airs on time
 # even when GitHub starts the run late. A backup wake-up 95 minutes before air time renders the slot again
 # when the first run failed or GitHub skipped it; unggahan.json says which slots are already uploaded.
 on:
@@ -19,13 +19,7 @@ on:
     - cron: '23 2 * * *'   # fakta 12:23 WIB
     - cron: '9 5 * * *'   # fakta 15:09 WIB
     - cron: '3 6 * * *'   # fakta 16:03 WIB
-    - cron: '51 2 * * *'   # parodi 12:51 WIB
-    - cron: '37 3 * * *'   # parodi 13:37 WIB
-    - cron: '57 10 * * *'   # parodi 20:57 WIB
-    - cron: '29 11 * * *'   # parodi 21:29 WIB
-    - cron: '53 11 * * *'   # parodi 21:53 WIB
-    - cron: '17 12 * * *'   # parodi 22:17 WIB
-    - cron: '46 8 * * *'   # episode 17:21 WIB, cadangan bila yang pertama gagal
+    - cron: '46 8 * * *'   # episode 17:21 WIB, cadangan
     - cron: '32 9 * * *'   # episode 18:07 WIB, cadangan
     - cron: '14 10 * * *'   # episode 18:49 WIB, cadangan
     - cron: '40 10 * * *'   # episode 19:15 WIB, cadangan
@@ -37,12 +31,6 @@ on:
     - cron: '48 3 * * *'   # fakta 12:23 WIB, cadangan
     - cron: '34 6 * * *'   # fakta 15:09 WIB, cadangan
     - cron: '28 7 * * *'   # fakta 16:03 WIB, cadangan
-    - cron: '16 4 * * *'   # parodi 12:51 WIB, cadangan
-    - cron: '2 5 * * *'   # parodi 13:37 WIB, cadangan
-    - cron: '22 12 * * *'   # parodi 20:57 WIB, cadangan
-    - cron: '54 12 * * *'   # parodi 21:29 WIB, cadangan
-    - cron: '18 13 * * *'   # parodi 21:53 WIB, cadangan
-    - cron: '42 13 * * *'   # parodi 22:17 WIB, cadangan
     - cron: '45 13 * * *'   # komentar pertama untuk video malam (20:45 WIB)
     - cron: '25 15 * * *'   # komentar pertama untuk parodi malam (22:25 WIB)
   workflow_dispatch:

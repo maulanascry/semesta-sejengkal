@@ -41,8 +41,12 @@ yang bergiliran:
 |---|---|
 | Senin, Kamis | Kenapa Ya 3D |
 | Selasa, Jumat | Mbah Wowo |
-| Rabu, Sabtu | Parodi |
+| Rabu, Sabtu | Parodi 3D |
 | Minggu | format yang paling ramai minggu itu (Mbah Wowo sampai datanya cukup) |
+
+Parodi Pulau dibuat 3D di Blender (workflow "Parodi Pulau 3D", `tigad/parodi3d.py`), dengan cerita baru dari
+Gemini tiap tayang. Kalau langkah 3D gagal, workflow itu langsung mengunggah versi 2,5D (`tetangga.py`) untuk
+slot yang sama, jadi hari Parodi tidak terlewat.
 
 Untuk mengubah hari, edit `TEMA` di `jadwal.py` (0 = Senin). `python jadwal.py --show 7` menampilkan rencana
 seminggu.

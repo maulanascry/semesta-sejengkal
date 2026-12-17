@@ -89,6 +89,8 @@ def check_story(s):
         raise ValueError("mbah")
     if len(s["judul"]) > 60:
         raise ValueError("judul")
+    if s.get("menang") not in ("a", "b", "seri"):
+        s["menang"] = "a"                           # who comes out on top after the twist (the 3D version acts it)
     return s
 
 
@@ -124,9 +126,10 @@ Aturan:
 - "mbah": Mbah Wowo, sesepuh pulau, menutup cerita. "kunci" 2 kata benda dari cerita (huruf saja). "arti" diawali
   "Artinya:", satu pelajaran yang lucu dan sedikit nyeleneh, maksimal 25 kata.
 - "judul" maksimal 45 karakter, bikin penasaran, menyebut ide konyol A.
+- "menang": siapa yang menang setelah kejutan, "a", "b", atau "seri" (sama-sama apes). Biasanya "a".
 
 Jawab JSON saja dengan bentuk ini:
-{{"id": "kata-kata-pendek", "judul": "...", "a": {{"nama": "...", "rupa": "warga_a"}}, "b": {{"nama": "...", "rupa": "warga_b"}},
+{{"id": "kata-kata-pendek", "judul": "...", "menang": "a", "a": {{"nama": "...", "rupa": "warga_a"}}, "b": {{"nama": "...", "rupa": "warga_b"}},
  "beats": [{{"jenis": "buka", "cuaca": "", "teks": "...", "emosi": "heboh", "kiri": [], "kanan": []}},
            {{"jenis": "a", ...}}, {{"jenis": "b", ...}}, {{"jenis": "ejek", ..., "pesan": "..."}},
            {{"jenis": "tengah", ...}}, {{"jenis": "twist", ...}}, {{"jenis": "hasil", ...}}],

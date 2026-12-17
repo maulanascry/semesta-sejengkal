@@ -1,0 +1,289 @@
+name: Parodi Pulau 3D
+
+# The 3D Parodi Pulau video: a new story (Gemini, else the bank), the narrator voice, the Blender frames in
+# parallel chunks, then captions, sound and upload. If any 3D step fails, the "cadangan" job posts the same slot
+# as the old 2.5D video (tetangga.py), so no Parodi day is missed.
+on:
+  # Each slot wakes 4 hours before air time (backup 2 hours before) and uploads private with publishAt;
+  # jadwal.py says which slot is today's, unggahan.json says whether today's video is already up.
+  schedule:
+    - cron: '51 1 * * *'   # parodi 12:51 WIB
+    - cron: '37 2 * * *'   # parodi 13:37 WIB
+    - cron: '57 9 * * *'   # parodi 20:57 WIB
+    - cron: '29 10 * * *'   # parodi 21:29 WIB
+    - cron: '53 10 * * *'   # parodi 21:53 WIB
+    - cron: '17 11 * * *'   # parodi 22:17 WIB
+    - cron: '51 3 * * *'   # parodi 12:51 WIB, cadangan
+    - cron: '37 4 * * *'   # parodi 13:37 WIB, cadangan
+    - cron: '57 11 * * *'   # parodi 20:57 WIB, cadangan
+    - cron: '29 12 * * *'   # parodi 21:29 WIB, cadangan
+    - cron: '53 12 * * *'   # parodi 21:53 WIB, cadangan
+    - cron: '17 13 * * *'   # parodi 22:17 WIB, cadangan
+  workflow_dispatch:
+    inputs:
+      story:
+        description: 'Cerita dari bank (kosong = cerita baru dari Gemini)'
+        type: string
+        default: ''
+      no_upload:
+        description: 'Render saja tanpa upload (contoh ke branch contoh)'
+        type: boolean
+        default: true
+      suara_saja:
+        description: 'Uji cerita dan suara narator saja (tanpa render)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: semesta3d-parodi
+  cancel-in-progress: false
+
+env:
+  CHUNKS: 10
+
+jobs:
+  suara:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      frames: ${{ steps.v.outputs.frames }}
+      story: ${{ steps.v.outputs.story }}
+      go: ${{ steps.plan.outputs.go == '1' && steps.v.outputs.skip == '0' && '1' || '0' }}
+      plan_go: ${{ steps.plan.outputs.go }}
+      publish_at: ${{ steps.plan.outputs.publish_at }}
+      slot_day: ${{ steps.plan.outputs.slot_day }}
+      mark: ${{ steps.plan.outputs.mark }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Today's slot?
+        id: plan
+        run: |
+          GO=1; PUBLISH_AT=""; SLOT_DAY=""; MARK=""
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            # work from the newest commit: a backup run must see what the first run already uploaded
+            git fetch -q origin "${GITHUB_REF_NAME}" && git reset -q --hard FETCH_HEAD
+            KIND=$(python3 jadwal.py "${{ github.event.schedule }}")
+            PUBLISH_AT=$(python3 jadwal.py --publish "${{ github.event.schedule }}")
+            SLOT_DAY=$(python3 jadwal.py --day "${{ github.event.schedule }}")
+            MARK=$(python3 jadwal.py --mark "${{ github.event.schedule }}")
+            if [ "$KIND" != "parodi" ]; then GO=0; echo "Bukan slot hari ini."; fi
+            if [ "$GO" = "1" ] && [ "$(python3 jadwal.py --done "$MARK" "$SLOT_DAY")" = "1" ]; then
+              GO=0; echo "Video $MARK untuk $SLOT_DAY sudah diunggah, lewati."
+            fi
+          fi
+          echo "go=$GO" >> "$GITHUB_OUTPUT"
+          echo "publish_at=$PUBLISH_AT" >> "$GITHUB_OUTPUT"
+          echo "slot_day=$SLOT_DAY" >> "$GITHUB_OUTPUT"
+          echo "mark=$MARK" >> "$GITHUB_OUTPUT"
+          echo "Tayang: ${PUBLISH_AT:-langsung}"
+      - uses: actions/setup-python@v5
+        if: steps.plan.outputs.go == '1'
+        with:
+          python-version: '3.11'
+      - if: steps.plan.outputs.go == '1'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji fonts-inter
+          pip install requests pillow numpy edge-tts
+      - name: Story, narrator voice and timings
+        id: v
+        if: steps.plan.outputs.go == '1'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          KOKBEDA_VOICE: ${{ vars.SEMESTA_VOICE }}
+          SEMESTA_TTS_VOICE: ${{ vars.SEMESTA_TTS_VOICE }}
+        run: |
+          ARGS=""
+          if [ -n "${{ inputs.story }}" ]; then ARGS="--story ${{ inputs.story }}"; fi
+          python tigad/parodi3d_run.py suara p3d $ARGS
+      - uses: actions/upload-artifact@v4
+        if: steps.plan.outputs.go == '1' && steps.v.outputs.skip == '0'
+        with:
+          name: suara
+          path: p3d
+          retention-days: 3
+
+  render:
+    needs: suara
+    if: ${{ !inputs.suara_saja && needs.suara.outputs.go == '1' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: true
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: suara
+          path: p3d
+      - name: Install Blender 4.0 (Ubuntu 24.04's own package, the version the scenes are made for)
+        run: |
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft*.sources
+          sudo apt-get update -qq || true
+          sudo apt-get install -y -qq blender xvfb
+          blender --version | head -1
+      - name: Render this part of the frames
+        run: |
+          N=${{ needs.suara.outputs.frames }}
+          P=${{ matrix.part }}
+          STEP=$(( (N + CHUNKS - 1) / CHUNKS ))
+          A=$(( P * STEP + 1 ))
+          B=$(( A + STEP - 1 ))
+          if [ $B -gt $N ]; then B=$N; fi
+          echo "frame $A-$B dari $N"
+          if [ $A -le $N ]; then
+            xvfb-run -a -s "-screen 0 1280x1024x24" blender -b --factory-startup -P tigad/parodi3d.py -- \
+              p3d/waktu.json frames 720 1280 dari$A-$B > blender.log 2>&1 || { tail -40 blender.log; exit 1; }
+            grep -E "Error|Traceback" blender.log | head -20 || true
+          fi
+          mkdir -p frames
+          GOT=$(ls frames | wc -l)
+          echo "jadi $GOT frame"
+          if [ $A -le $N ] && [ "$GOT" -lt $(( B - A + 1 )) ]; then tail -40 blender.log; exit 1; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frame-${{ matrix.part }}
+          path: frames
+          retention-days: 2
+          if-no-files-found: ignore
+
+  gabung:
+    needs: [suara, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      uploaded: ${{ steps.up.outputs.uploaded }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji fonts-inter
+          pip install requests pillow numpy google-api-python-client google-auth google-auth-oauthlib
+      - uses: actions/download-artifact@v4
+        with:
+          name: suara
+          path: p3d
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frame-*
+          path: frames
+      - name: Captions, sound, mp4
+        run: |
+          N=$(find frames -name '*.png' | wc -l)
+          echo "frame: $N dari ${{ needs.suara.outputs.frames }}"
+          if [ "$N" -lt "${{ needs.suara.outputs.frames }}" ]; then echo "Ada frame yang hilang"; exit 1; fi
+          python tigad/parodi3d_run.py gabung p3d frames p3d/parodi3d.mp4
+      - name: Sample to the contoh branch
+        if: inputs.no_upload
+        run: |
+          git config user.name "Semesta Sejengkal Bot"
+          git config user.email "bot@semesta.local"
+          mkdir -p /tmp/c && cp p3d/parodi3d.mp4 p3d/sampul_dasar.png /tmp/c/
+          git checkout --orphan contoh
+          git rm -rqf .
+          cp /tmp/c/* .
+          git add parodi3d.mp4 sampul_dasar.png
+          git commit -qm "contoh parodi 3d ${{ needs.suara.outputs.story }}"
+          git push -f origin contoh
+      - name: Upload to YouTube
+        id: up
+        if: ${{ !inputs.no_upload }}
+        env:
+          YOUTUBE_TOKEN_JSON_SEMESTA: ${{ secrets.YOUTUBE_TOKEN_JSON_SEMESTA }}
+          SEMESTA_PRIVACY: ${{ vars.SEMESTA_PRIVACY }}
+          PUBLISH_AT: ${{ needs.suara.outputs.publish_at }}
+          SLOT_DAY: ${{ needs.suara.outputs.slot_day }}
+          SLOT_MARK: ${{ needs.suara.outputs.mark }}
+        run: |
+          # take the newest state (other videos may have posted during the render) so the commit does not clash
+          git fetch -q origin "${GITHUB_REF_NAME}" && git reset -q --hard FETCH_HEAD
+          python tigad/parodi3d_run.py unggah p3d p3d/parodi3d.mp4
+          if [ -n "$(git status --porcelain unggahan.json tetangga_state.json)" ]; then echo "uploaded=1" >> "$GITHUB_OUTPUT"; fi
+      - name: Commit state
+        if: ${{ !inputs.no_upload }}
+        run: |
+          git config user.name "Semesta Sejengkal Bot"
+          git config user.email "bot@semesta.local"
+          for f in tetangga_state.json komentar_antre.json unggahan.json; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
+          if git diff --staged --quiet; then exit 0; fi
+          git commit -m "chore: parodi 3d state"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push && exit 0
+            sleep 5
+          done
+          exit 1
+
+  # a 3D step failed: post the slot as the 2.5D parodi instead, so the day is not missed
+  cadangan:
+    needs: [suara, render, gabung]
+    if: ${{ always() && !inputs.no_upload && !inputs.suara_saja && needs.suara.outputs.plan_go != '0' && needs.gabung.outputs.uploaded != '1' && contains(needs.*.result, 'failure') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Still needed?
+        id: plan
+        run: |
+          GO=1; PUBLISH_AT=""; SLOT_DAY=""; MARK=""
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            git fetch -q origin "${GITHUB_REF_NAME}" && git reset -q --hard FETCH_HEAD
+            KIND=$(python3 jadwal.py "${{ github.event.schedule }}")
+            PUBLISH_AT=$(python3 jadwal.py --publish "${{ github.event.schedule }}")
+            SLOT_DAY=$(python3 jadwal.py --day "${{ github.event.schedule }}")
+            MARK=$(python3 jadwal.py --mark "${{ github.event.schedule }}")
+            if [ "$KIND" != "parodi" ]; then GO=0; fi
+            if [ "$GO" = "1" ] && [ "$(python3 jadwal.py --done "$MARK" "$SLOT_DAY")" = "1" ]; then
+              GO=0; echo "Video $MARK untuk $SLOT_DAY sudah diunggah, lewati."
+            fi
+          fi
+          echo "go=$GO" >> "$GITHUB_OUTPUT"
+          echo "publish_at=$PUBLISH_AT" >> "$GITHUB_OUTPUT"
+          echo "slot_day=$SLOT_DAY" >> "$GITHUB_OUTPUT"
+          echo "mark=$MARK" >> "$GITHUB_OUTPUT"
+          echo "Versi 3D gagal, cadangan 2.5D: $GO"
+      - uses: actions/setup-python@v5
+        if: steps.plan.outputs.go == '1'
+        with:
+          python-version: '3.11'
+      - if: steps.plan.outputs.go == '1'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji fonts-inter
+          pip install requests pillow numpy edge-tts google-api-python-client google-auth google-auth-oauthlib
+      - name: 2.5D parodi (render and upload)
+        if: steps.plan.outputs.go == '1'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YOUTUBE_TOKEN_JSON_SEMESTA: ${{ secrets.YOUTUBE_TOKEN_JSON_SEMESTA }}
+          SEMESTA_PRIVACY: ${{ vars.SEMESTA_PRIVACY }}
+          KOKBEDA_VOICE: ${{ vars.SEMESTA_VOICE }}
+          SEMESTA_TTS_VOICE: ${{ vars.SEMESTA_TTS_VOICE }}
+          PUBLISH_AT: ${{ steps.plan.outputs.publish_at }}
+          SLOT_DAY: ${{ steps.plan.outputs.slot_day }}
+          SLOT_MARK: ${{ steps.plan.outputs.mark }}
+        run: python tetangga.py
+      - name: Commit state
+        if: steps.plan.outputs.go == '1'
+        run: |
+          git config user.name "Semesta Sejengkal Bot"
+          git config user.email "bot@semesta.local"
+          for f in tetangga_state.json komentar_antre.json unggahan.json; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
+          if git diff --staged --quiet; then exit 0; fi
+          git commit -m "chore: parodi 2.5d cadangan state"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push && exit 0
+            sleep 5
+          done
+          exit 1

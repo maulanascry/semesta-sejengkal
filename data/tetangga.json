@@ -86,7 +86,8 @@
     "pasir"
    ],
    "arti": "Artinya: yang kelihatan bodoh belum tentu bodoh, kadang dia cuma lagi nyimpen semangka. Mbah minta satu, ya."
-  }
+  },
+  "menang": "a"
  },
  {
   "id": "layangan-angin",
@@ -173,7 +174,8 @@
     "tambang"
    ],
    "arti": "Artinya: pegangan yang kuat belum tentu kuat, kalau yang dipegang ikut tumbang. Dan tolong, layangan Mbah dibalikin."
-  }
+  },
+  "menang": "a"
  },
  {
   "id": "ayam-perahu",
@@ -268,7 +270,8 @@
     "pagar"
    ],
    "arti": "Artinya: tembok bisa nahan orang, tapi nggak bisa nahan air. Slamet sekarang di mana? Mbah juga nggak tahu."
-  }
+  },
+  "menang": "a"
  },
  {
   "id": "garam-hujan",
@@ -357,7 +360,8 @@
     "wajan"
    ],
    "arti": "Artinya: kalau sama-sama rugi, ya sudah, sama-sama beli. Harga garamnya? Ternyata nggak jadi naik."
-  }
+  },
+  "menang": "seri"
  },
  {
   "id": "mancing-donat",
@@ -451,7 +455,8 @@
     "cacing"
    ],
    "arti": "Artinya: jangan ngeremehin umpan orang lain. Tapi juga, jangan kasih donat ke kepiting. Mbah juga mau donat."
-  }
+  },
+  "menang": "seri"
  },
  {
   "id": "kodok-kelambu",
@@ -537,7 +542,8 @@
     "kelambu"
    ],
    "arti": "Artinya: kadang satpam yang berisik lebih berguna daripada pagar yang rapi. Kodoknya tolong jangan masuk pendopo Mbah."
-  }
+  },
+  "menang": "a"
  },
  {
   "id": "ikan-asin",
@@ -629,7 +635,8 @@
     "kulkas"
    ],
    "arti": "Artinya: yang awet itu bukan yang paling dingin, tapi yang paling sabar dijemur. Mbah titip ikan asin dua."
-  }
+  },
+  "menang": "a"
  },
  {
   "id": "pisang-gentong",
@@ -719,6 +726,7 @@
     "gentong"
    ],
    "arti": "Artinya: simpan air jangan cuma di satu tempat. Tanam yang bisa nyimpenin buatmu. Mbah haus, minta pisangnya."
-  }
+  },
+  "menang": "a"
  }
 ]
