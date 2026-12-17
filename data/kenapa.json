@@ -96,66 +96,72 @@
    {
     "jenis": "buka",
     "cuaca": "",
-    "teks": "Bu Lastri lagi masak buat hajatan. Baru motong tiga bawang, air matanya sudah ngalir deras. Joko bingung, kenapa bawang bisa bikin nangis?",
+    "teks": "Bu Lastri masak buat hajatan. Baru tiga bawang, air matanya sudah banjir kayak nonton sinetron. Joko panik. Kenapa bawang bisa bikin orang nangis?",
     "kiri": [
      "🧅",
      "😭"
     ],
-    "kanan": []
+    "kanan": [],
+    "emosi": "heboh"
    },
    {
     "jenis": "tebak",
     "cuaca": "",
-    "teks": "Joko nebak, Bu Lastri sedih bawangnya dipotong. Bukan. Bu Lastri nggak sesayang itu sama bawang.",
+    "teks": "Joko nebak, Bu Lastri sedih bawangnya dipotong. Joko, Joko. Bu Lastri nggak sesayang itu sama bawang.",
     "kiri": [
      "🧅"
     ],
     "kanan": [],
-    "pesan": "Ibu sedih bawangnya dipotong?"
+    "pesan": "Ibu sedih bawangnya dipotong?",
+    "emosi": "nyolot"
    },
    {
     "jenis": "tebak2",
     "cuaca": "",
-    "teks": "Tebakan kedua, karena bawangnya pedas kayak cabai. Juga bukan. Pedas cabai nggak bikin mata perih cuma karena dipotong.",
+    "teks": "Tebakan kedua, bawangnya pedas kayak cabai. Salah lagi! Cabai dipotong nggak bikin mata perih. Joko, tolong mikir dulu.",
     "kiri": [
      "🧅"
     ],
     "kanan": [
      "🌶️"
     ],
-    "pesan": "Bawangnya pedas kayak cabai?"
+    "pesan": "Bawangnya pedas kayak cabai?",
+    "emosi": "ngamuk"
    },
    {
     "jenis": "jawab",
     "cuaca": "",
-    "teks": "Jawabannya, saat bawang dipotong, sel-selnya pecah. Zat di dalamnya bercampur dan berubah jadi gas yang ringan, lalu melayang naik ke mata.",
+    "teks": "Jawabannya, waktu bawang dipotong, sel-selnya pecah. Zat di dalamnya bercampur, berubah jadi gas ringan, lalu melayang naik ke mata.",
     "kiri": [
      "🧅",
      "💨"
     ],
-    "kanan": []
+    "kanan": [],
+    "emosi": "bisik"
    },
    {
     "jenis": "jawab2",
     "cuaca": "",
-    "teks": "Gas itu bikin mata perih. Mata langsung membela diri dengan membanjiri dirinya pakai air mata, supaya gasnya tercuci keluar.",
+    "teks": "Gas itu bikin mata perih. Mata langsung panik dan membanjiri dirinya pakai air mata, biar gasnya tercuci keluar. Jadi Bu Lastri bukan cengeng.",
     "kiri": [
      "😭",
      "💦"
     ],
-    "kanan": []
+    "kanan": [],
+    "emosi": "heboh"
    },
    {
     "jenis": "hasil",
     "cuaca": "",
-    "teks": "Makanya pisau yang tajam membantu, sel yang pecah lebih sedikit. Bawang yang didinginkan dulu di kulkas juga mengeluarkan gas lebih sedikit.",
+    "teks": "Makanya pakai pisau tajam, sel yang pecah lebih sedikit. Bawang yang didinginkan dulu di kulkas juga keluar gasnya lebih sedikit. Gitu aja kok repot.",
     "kiri": [
      "🧅",
      "🔪"
     ],
     "kanan": [
      "😮"
-    ]
+    ],
+    "emosi": "nyolot"
    }
   ],
   "mbah": {
@@ -181,63 +187,69 @@
    {
     "jenis": "buka",
     "cuaca": "",
-    "teks": "Wati menggoreng kerupuk mentah yang kecil dan keras kayak koin. Sedetik masuk minyak, kerupuknya mekar jadi besar. Tarno curiga, ini sulap?",
+    "teks": "Wati goreng kerupuk mentah, kecil dan keras kayak koin. Sedetik masuk minyak, eh langsung mekar jadi besar! Tarno curiga ini ilmu sulap.",
     "kiri": [
      "🍤",
      "🍳"
     ],
-    "kanan": []
+    "kanan": [],
+    "emosi": "heboh"
    },
    {
     "jenis": "tebak",
     "cuaca": "",
-    "teks": "Tarno nebak, di dalam kerupuk ada anginnya. Hampir, tapi bukan angin yang dimasukin.",
+    "teks": "Tarno nebak, di dalam kerupuk ada anginnya. Hampir, Tarno. Hampir. Tapi nggak ada yang niupin angin ke kerupuk.",
     "kiri": [
      "🍤"
     ],
     "kanan": [],
-    "pesan": "Ada anginnya di dalam ya?"
+    "pesan": "Ada anginnya di dalam ya?",
+    "emosi": "nyolot"
    },
    {
     "jenis": "tebak2",
     "cuaca": "",
-    "teks": "Tebakan kedua, minyaknya yang masuk dan bikin kerupuk gendut. Bukan juga. Kerupuk yang bagus malah nggak banyak nyerap minyak.",
+    "teks": "Tebakan kedua, minyaknya masuk dan bikin kerupuk gendut. Aduh, bukan! Kerupuk yang bagus malah nggak banyak nyerap minyak.",
     "kiri": [
      "🍳"
     ],
     "kanan": [],
-    "pesan": "Minyaknya masuk ke dalam?"
+    "pesan": "Minyaknya masuk ke dalam?",
+    "emosi": "ngamuk"
    },
    {
     "jenis": "jawab",
     "cuaca": "",
-    "teks": "Jawabannya, kerupuk mentah memang sudah dijemur kering, tapi masih menyimpan sedikit air di dalam adonannya.",
+    "teks": "Jawabannya, kerupuk mentah memang sudah dijemur kering. Tapi diam-diam, adonannya masih nyimpan sedikit air di dalam.",
     "kiri": [
      "☀️",
      "🍤"
     ],
-    "kanan": []
+    "kanan": [],
+    "emosi": "bisik"
    },
    {
     "jenis": "jawab2",
     "cuaca": "",
-    "teks": "Di minyak panas, air itu langsung berubah jadi uap. Uapnya mendorong adonan dari dalam ke segala arah, jadi penuh gelembung lalu mengeras.",
+    "teks": "Di minyak panas, air itu langsung jadi uap. Uapnya ngamuk, dorong adonan dari dalam ke segala arah, penuh gelembung, lalu mengeras.",
     "kiri": [
      "💨",
      "🔥"
     ],
-    "kanan": []
+    "kanan": [],
+    "emosi": "heboh"
    },
    {
     "jenis": "hasil",
     "cuaca": "",
-    "teks": "Gelembung yang mengeras itulah yang bikin kerupuk renyah. Kalau dibiarkan terbuka, kerupuk menyerap uap air dari udara, lalu melempem.",
+    "teks": "Gelembung keras itulah yang bikin renyah. Tapi kalau dibiarkan terbuka, kerupuk nyerap uap air dari udara, lalu melempem. Tragis.",
     "kiri": [
      "🍤*2"
     ],
     "kanan": [
      "😋"
-    ]
+    ],
+    "emosi": "sedih"
    }
   ],
   "mbah": {
@@ -263,22 +275,24 @@
    {
     "jenis": "buka",
     "cuaca": "kemarau",
-    "teks": "Siang terik, Slamet naik motor ke pasar. Di depannya jalan kelihatan penuh genangan air. Begitu didekati, kering. Kok bisa?",
+    "teks": "Siang terik, Slamet naik motor ke pasar. Di depan, jalan kelihatan penuh genangan air. Begitu didekati, kering kerontang! Kok bisa?",
     "kiri": [
      "💧",
      "🛵"
     ],
-    "kanan": []
+    "kanan": [],
+    "emosi": "heboh"
    },
    {
     "jenis": "tebak",
     "cuaca": "kemarau",
-    "teks": "Yuni nebak, airnya langsung menguap pas motor datang. Secepat itu? Nggak.",
+    "teks": "Yuni nebak, airnya langsung menguap pas motor datang. Secepat itu? Yun, ini aspal, bukan pesulap.",
     "kiri": [
      "🛵"
     ],
     "kanan": [],
-    "pesan": "Airnya menguap pas didekati?"
+    "pesan": "Airnya menguap pas didekati?",
+    "emosi": "nyolot"
    },
    {
     "jenis": "tebak2",
@@ -288,7 +302,8 @@
      "🥵"
     ],
     "kanan": [],
-    "pesan": "Mas Slamet kurang minum ya?"
+    "pesan": "Mas Slamet kurang minum ya?",
+    "emosi": "sedih"
    },
    {
     "jenis": "jawab",
@@ -298,17 +313,19 @@
      "☀️",
      "🔥"
     ],
-    "kanan": []
+    "kanan": [],
+    "emosi": "bisik"
    },
    {
     "jenis": "jawab2",
     "cuaca": "kemarau",
-    "teks": "Cahaya dari langit biru membelok naik ke mata kita. Jadi yang kelihatan di jalan sebenarnya bayangan langit, mengkilap kayak permukaan air.",
+    "teks": "Cahaya dari langit biru membelok naik ke mata kita. Jadi yang kelihatan di jalan itu bayangan langit, mengkilap kayak air. Langit lagi ngaca!",
     "kiri": [
      "💧",
      "🛵"
     ],
-    "kanan": []
+    "kanan": [],
+    "emosi": "heboh"
    },
    {
     "jenis": "hasil",
@@ -319,7 +336,8 @@
     ],
     "kanan": [
      "😮"
-    ]
+    ],
+    "emosi": "nyolot"
    }
   ],
   "mbah": {
@@ -345,32 +363,35 @@
    {
     "jenis": "buka",
     "cuaca": "",
-    "teks": "Nining beli es teh plastik di warung. Lima menit kemudian, tangannya basah semua. Paijo langsung nuduh, plastiknya bocor tuh.",
+    "teks": "Nining beli es teh plastik. Lima menit kemudian, tangannya basah semua! Paijo langsung nuduh, plastiknya bocor tuh. Nining nggak terima.",
     "kiri": [
      "🥤",
      "💦"
     ],
-    "kanan": []
+    "kanan": [],
+    "emosi": "ngamuk"
    },
    {
     "jenis": "tebak",
     "cuaca": "",
-    "teks": "Tebakan Paijo, plastiknya bocor halus. Dicek, isinya nggak berkurang. Plastiknya utuh.",
+    "teks": "Tebakan Paijo, plastiknya bocor halus. Dicek, isinya nggak berkurang. Plastiknya utuh. Paijo, minta maaf sama plastiknya.",
     "kiri": [
      "🥤"
     ],
     "kanan": [],
-    "pesan": "Plastiknya bocor halus?"
+    "pesan": "Plastiknya bocor halus?",
+    "emosi": "nyolot"
    },
    {
     "jenis": "tebak2",
     "cuaca": "",
-    "teks": "Tebakan kedua, es tehnya kepanasan jadi keringetan kayak orang. Lucu, tapi es teh nggak punya keringat.",
+    "teks": "Tebakan kedua, es tehnya kepanasan jadi keringetan kayak orang. Jo. Es teh itu nggak punya ketek.",
     "kiri": [
      "🥵"
     ],
     "kanan": [],
-    "pesan": "Es tehnya keringetan?"
+    "pesan": "Es tehnya keringetan?",
+    "emosi": "nyolot"
    },
    {
     "jenis": "jawab",
@@ -380,22 +401,24 @@
      "💨",
      "🥤"
     ],
-    "kanan": []
+    "kanan": [],
+    "emosi": "bisik"
    },
    {
     "jenis": "jawab2",
     "cuaca": "",
-    "teks": "Saat uap air itu menyentuh plastik yang dingin, dia ikut mendingin lalu berubah jadi titik-titik air. Namanya mengembun.",
+    "teks": "Begitu uap air itu nyentuh plastik yang dingin, dia ikut mendingin lalu berubah jadi titik-titik air. Namanya mengembun.",
     "kiri": [
      "🧊",
      "💧*2"
     ],
-    "kanan": []
+    "kanan": [],
+    "emosi": "heboh"
    },
    {
     "jenis": "hasil",
     "cuaca": "",
-    "teks": "Jadi air di luar plastik itu datang dari udara, bukan dari es tehnya. Makin lembap udaranya, makin basah tangan Nining.",
+    "teks": "Jadi air di luar plastik itu datang dari udara, bukan dari es tehnya. Makin lembap udaranya, makin basah tangan Nining. Plastiknya nggak salah.",
     "kiri": [
      "🥤"
     ],
@@ -427,22 +450,24 @@
    {
     "jenis": "buka",
     "cuaca": "malam",
-    "teks": "Tiap malam Bambang pulang kerja dan parkir motor. Belum lima menit, kucing kampung sudah tidur pulas di atas joknya. Kenapa harus motor Bambang?",
+    "teks": "Tiap malam Bambang pulang kerja dan parkir motor. Belum lima menit, kucing kampung sudah tidur pulas di joknya. Kenapa harus motor Bambang?",
     "kiri": [
      "🐈",
      "🛵"
     ],
-    "kanan": []
+    "kanan": [],
+    "emosi": "sedih"
    },
    {
     "jenis": "tebak",
     "cuaca": "malam",
-    "teks": "Ratna nebak, kucingnya ngefans sama Bambang. Bambang senang, tapi sayangnya bukan.",
+    "teks": "Ratna nebak, kucingnya ngefans sama Bambang. Bambang langsung ge-er. Sayangnya bukan. Kucing nggak ngefans sama siapa-siapa.",
     "kiri": [
      "🐈"
     ],
     "kanan": [],
-    "pesan": "Kucingnya ngefans sama kamu?"
+    "pesan": "Kucingnya ngefans sama kamu?",
+    "emosi": "nyolot"
    },
    {
     "jenis": "tebak2",
@@ -457,17 +482,18 @@
    {
     "jenis": "jawab",
     "cuaca": "malam",
-    "teks": "Jawabannya, motor yang baru dipakai masih hangat karena panas mesinnya. Kucing suka banget tempat hangat, apalagi malam hari yang dingin.",
+    "teks": "Jawabannya, motor yang baru dipakai masih hangat karena panas mesinnya. Kucing doyan banget tempat hangat, apalagi malam yang dingin.",
     "kiri": [
      "🔥",
      "🛵"
     ],
-    "kanan": []
+    "kanan": [],
+    "emosi": "bisik"
    },
    {
     "jenis": "jawab2",
     "cuaca": "malam",
-    "teks": "Suhu tubuh kucing lebih tinggi dari manusia, jadi kucing nyaman di tempat yang buat kita sudah terasa hangat. Dengan begitu kucing hemat tenaga.",
+    "teks": "Suhu tubuh kucing lebih tinggi dari manusia, jadi kucing nyaman di tempat yang buat kita sudah hangat. Hemat tenaga. Kucing itu pelit energi.",
     "kiri": [
      "🐈",
      "😴"
@@ -477,13 +503,14 @@
    {
     "jenis": "hasil",
     "cuaca": "malam",
-    "teks": "Kadang kucing malah nyelip ke dekat mesin. Makanya sebelum menyalakan motor, ketuk dulu joknya atau klakson pelan, kasih kucing waktu pergi.",
+    "teks": "Kadang kucing malah nyelip dekat mesin! Makanya sebelum nyalain motor, ketuk dulu joknya atau klakson pelan. Kasih kucing waktu kabur.",
     "kiri": [
      "🛵"
     ],
     "kanan": [
      "🐈"
-    ]
+    ],
+    "emosi": "heboh"
    }
   ],
   "mbah": {
@@ -509,32 +536,35 @@
    {
     "jenis": "buka",
     "cuaca": "malam",
-    "teks": "Langit masih gelap, matahari belum muncul, tapi ayam jago Darto sudah berkokok keras. Lastri yang masih ngantuk nanya, ayam itu lihat apa sih?",
+    "teks": "Langit masih gelap, matahari belum bangun, tapi ayam jago Darto sudah teriak-teriak. Lastri masih ngantuk dan kesal. Ayam itu lihat apa sih?",
     "kiri": [
      "🐓",
      "🌙"
     ],
-    "kanan": []
+    "kanan": [],
+    "emosi": "ngamuk"
    },
    {
     "jenis": "tebak",
     "cuaca": "malam",
-    "teks": "Lastri nebak, ayamnya lihat cahaya matahari yang mau terbit. Masuk akal, tapi bukan itu.",
+    "teks": "Lastri nebak, ayamnya lihat cahaya matahari yang mau terbit. Masuk akal sih. Tapi salah.",
     "kiri": [
      "🐓"
     ],
     "kanan": [],
-    "pesan": "Ayamnya lihat cahaya pagi?"
+    "pesan": "Ayamnya lihat cahaya pagi?",
+    "emosi": "nyolot"
    },
    {
     "jenis": "tebak2",
     "cuaca": "malam",
-    "teks": "Tebakan kedua, ayamnya kaget dengar suara motor lewat. Bukan juga. Ayam di ruangan yang lampunya redup terus pun tetap berkokok menjelang pagi.",
+    "teks": "Tebakan kedua, ayamnya kaget dengar motor lewat. Salah juga! Ayam di ruangan yang lampunya redup terus pun tetap berkokok menjelang pagi.",
     "kiri": [
      "🐓"
     ],
     "kanan": [],
-    "pesan": "Kaget dengar motor lewat?"
+    "pesan": "Kaget dengar motor lewat?",
+    "emosi": "nyolot"
    },
    {
     "jenis": "jawab",
@@ -544,27 +574,30 @@
      "🐓",
      "⏰"
     ],
-    "kanan": []
+    "kanan": [],
+    "emosi": "bisik"
    },
    {
     "jenis": "jawab2",
     "cuaca": "",
-    "teks": "Ada yang lebih lucu. Di satu kandang, ayam jago paling berkuasa berkokok duluan. Ayam jago lain sopan, nunggu giliran sesudahnya.",
+    "teks": "Ini yang lebih gila. Di satu kandang, ayam jago paling berkuasa berkokok duluan. Ayam jago lain sopan, nunggu giliran. Ada senioritas!",
     "kiri": [
      "🐓*3"
     ],
-    "kanan": []
+    "kanan": [],
+    "emosi": "heboh"
    },
    {
     "jenis": "hasil",
     "cuaca": "",
-    "teks": "Jadi ayam Darto bukan lihat matahari. Dia cuma bangun duluan, karena dialah bos kandang. Lastri pun nggak bisa protes.",
+    "teks": "Jadi ayam Darto bukan lihat matahari. Dia cuma bangun duluan, karena dialah bos kandang. Lastri nggak bisa protes. Kalah sama ayam.",
     "kiri": [
      "🐓"
     ],
     "kanan": [
      "😮"
-    ]
+    ],
+    "emosi": "sedih"
    }
   ],
   "mbah": {
@@ -590,7 +623,7 @@
    {
     "jenis": "buka",
     "cuaca": "",
-    "teks": "Bu Sri membungkus telur bebek dengan adonan tanah dan garam, lalu didiamkan berhari-hari. Nanang heran, cangkangnya utuh, kok dalamnya bisa asin?",
+    "teks": "Bu Sri membungkus telur bebek pakai adonan tanah dan garam, lalu didiamkan berhari-hari. Nanang heran, cangkangnya utuh, kok dalamnya bisa asin?",
     "kiri": [
      "🥚",
      "🧂"
@@ -600,22 +633,24 @@
    {
     "jenis": "tebak",
     "cuaca": "",
-    "teks": "Nanang nebak, garamnya disuntik diam-diam. Bu Sri tersinggung. Nggak ada suntikan.",
+    "teks": "Nanang nebak, garamnya disuntik diam-diam. Bu Sri tersinggung berat! Nggak ada suntikan, Nang. Ini dapur, bukan puskesmas.",
     "kiri": [
      "🥚"
     ],
     "kanan": [],
-    "pesan": "Garamnya disuntik ya Bu?"
+    "pesan": "Garamnya disuntik ya Bu?",
+    "emosi": "ngamuk"
    },
    {
     "jenis": "tebak2",
     "cuaca": "",
-    "teks": "Tebakan kedua, bebeknya yang suka makan asin. Lucu, tapi telur bebek yang baru keluar rasanya biasa saja.",
+    "teks": "Tebakan kedua, bebeknya yang hobi makan asin. Lucu, tapi telur bebek yang baru keluar rasanya biasa saja. Bebeknya nggak salah apa-apa.",
     "kiri": [
      "🦆"
     ],
     "kanan": [],
-    "pesan": "Bebeknya hobi makan asin?"
+    "pesan": "Bebeknya hobi makan asin?",
+    "emosi": "nyolot"
    },
    {
     "jenis": "jawab",
@@ -625,12 +660,13 @@
      "🥚",
      "💨"
     ],
-    "kanan": []
+    "kanan": [],
+    "emosi": "bisik"
    },
    {
     "jenis": "jawab2",
     "cuaca": "",
-    "teks": "Garam dari adonan larut dalam air, lalu masuk pelan-pelan lewat pori itu. Hari demi hari, isi telurnya makin asin.",
+    "teks": "Garam dari adonan larut dalam air, lalu nyusup pelan-pelan lewat pori itu. Hari demi hari, isi telurnya makin asin.",
     "kiri": [
      "🧂",
      "💧"
@@ -640,13 +676,14 @@
    {
     "jenis": "hasil",
     "cuaca": "",
-    "teks": "Garam juga bikin kuning telurnya jadi masir dan berminyak. Itulah yang dicari. Makanya bikin telur asin butuh sabar, nggak bisa sehari jadi.",
+    "teks": "Garam juga bikin kuning telurnya masir dan berminyak. Itu yang dicari! Makanya bikin telur asin butuh sabar. Nggak bisa sehari jadi, Nang.",
     "kiri": [
      "🥚*2"
     ],
     "kanan": [
      "😋"
-    ]
+    ],
+    "emosi": "heboh"
    }
   ],
   "mbah": {
@@ -672,32 +709,35 @@
    {
     "jenis": "buka",
     "cuaca": "",
-    "teks": "Joko sok kuat makan sambal sepiring. Mulutnya terbakar, dia minum air putih tiga gelas. Pedasnya tetap nempel. Kenapa air putih nggak mempan?",
+    "teks": "Joko sok jagoan makan sambal sepiring. Mulutnya kebakaran, dia minum air putih tiga gelas. Pedasnya tetap nempel. Kenapa air putih nggak mempan?",
     "kiri": [
      "🌶️",
      "🥵"
     ],
-    "kanan": []
+    "kanan": [],
+    "emosi": "heboh"
    },
    {
     "jenis": "tebak",
     "cuaca": "",
-    "teks": "Wati nebak, airnya kurang banyak. Joko sudah minum tiga gelas. Masih pedas.",
+    "teks": "Wati nebak, airnya kurang banyak. Joko sudah minum tiga gelas, perutnya kembung. Masih pedas. Mau berapa gelas lagi, Wat?",
     "kiri": [
      "💧"
     ],
     "kanan": [],
-    "pesan": "Airnya kurang banyak kali?"
+    "pesan": "Airnya kurang banyak kali?",
+    "emosi": "nyolot"
    },
    {
     "jenis": "tebak2",
     "cuaca": "",
-    "teks": "Tebakan kedua, airnya kurang dingin. Air dingin memang enak sebentar, tapi begitu hangat lagi, pedasnya balik.",
+    "teks": "Tebakan kedua, airnya kurang dingin. Air dingin memang enak sebentar, tapi begitu hangat lagi, pedasnya balik. Joko menderita.",
     "kiri": [
      "🧊"
     ],
     "kanan": [],
-    "pesan": "Kurang dingin airnya?"
+    "pesan": "Kurang dingin airnya?",
+    "emosi": "sedih"
    },
    {
     "jenis": "jawab",
@@ -707,28 +747,31 @@
      "🌶️",
      "💧"
     ],
-    "kanan": []
+    "kanan": [],
+    "emosi": "bisik"
    },
    {
     "jenis": "jawab2",
     "cuaca": "",
-    "teks": "Yang lebih ampuh justru susu. Ada protein di dalam susu yang bisa menangkap zat pedas itu dan membawanya pergi.",
+    "teks": "Yang lebih ampuh justru susu! Ada protein di dalam susu yang bisa nangkep zat pedas itu dan membawanya pergi.",
     "kiri": [
      "🥛"
     ],
-    "kanan": []
+    "kanan": [],
+    "emosi": "heboh"
    },
    {
     "jenis": "hasil",
     "cuaca": "",
-    "teks": "Nasi juga membantu, karena ikut menyapu zat pedas dari lidah. Jadi kalau kepedasan, ambil susu atau nasi, bukan tiga gelas air.",
+    "teks": "Nasi juga membantu, ikut nyapu zat pedas dari lidah. Jadi kalau kepedasan, ambil susu atau nasi. Bukan tiga gelas air, Joko.",
     "kiri": [
      "🍚",
      "🥛"
     ],
     "kanan": [
      "😮"
-    ]
+    ],
+    "emosi": "nyolot"
    }
   ],
   "mbah": {
@@ -754,32 +797,35 @@
    {
     "jenis": "buka",
     "cuaca": "angin",
-    "teks": "Musim angin, Tarno main layangan di pematang. Anehnya, layangan cuma naik kalau dia lari sambil menarik benangnya. Kalau benangnya dilepas, malah jatuh.",
+    "teks": "Musim angin, Tarno main layangan di pematang. Anehnya, layangan cuma naik kalau dia lari sambil narik benang. Benang dilepas, malah jatuh. Ngeyel!",
     "kiri": [
      "🪁",
      "🌬️"
     ],
-    "kanan": []
+    "kanan": [],
+    "emosi": "heboh"
    },
    {
     "jenis": "tebak",
     "cuaca": "angin",
-    "teks": "Yuni nebak, layangannya senang diajak lari. Layangan nggak punya perasaan, Yun.",
+    "teks": "Yuni nebak, layangannya senang diajak lari. Yun. Layangan itu kertas sama bambu. Nggak punya perasaan.",
     "kiri": [
      "🪁"
     ],
     "kanan": [],
-    "pesan": "Layangannya senang diajak lari?"
+    "pesan": "Layangannya senang diajak lari?",
+    "emosi": "nyolot"
    },
    {
     "jenis": "tebak2",
     "cuaca": "angin",
-    "teks": "Tebakan kedua, benang itu yang mengangkat layangan. Bukan. Benang justru menahan layangan biar nggak kabur.",
+    "teks": "Tebakan kedua, benang itu yang ngangkat layangan. Salah! Benang justru menahan layangan biar nggak kabur.",
     "kiri": [
      "🪁"
     ],
     "kanan": [],
-    "pesan": "Benangnya yang ngangkat?"
+    "pesan": "Benangnya yang ngangkat?",
+    "emosi": "nyolot"
    },
    {
     "jenis": "jawab",
@@ -789,7 +835,8 @@
      "🌬️",
      "🪁"
     ],
-    "kanan": []
+    "kanan": [],
+    "emosi": "bisik"
    },
    {
     "jenis": "jawab2",
@@ -804,13 +851,14 @@
    {
     "jenis": "hasil",
     "cuaca": "angin",
-    "teks": "Makanya waktu angin lemah, Tarno harus lari. Larinya bikin angin yang menabrak layangan makin kencang.",
+    "teks": "Makanya waktu angin lemah, Tarno harus lari. Larinya bikin angin yang nabrak layangan makin kencang. Capek, tapi demi harga diri.",
     "kiri": [
      "🪁*2"
     ],
     "kanan": [
      "😮"
-    ]
+    ],
+    "emosi": "sedih"
    }
   ],
   "mbah": {
@@ -836,32 +884,35 @@
    {
     "jenis": "buka",
     "cuaca": "",
-    "teks": "Pagi-pagi Ratna masak nasi goreng pakai nasi sisa semalam. Slamet protes, kenapa bukan nasi baru yang masih anget?",
+    "teks": "Pagi-pagi Ratna masak nasi goreng pakai nasi sisa semalam. Slamet protes keras. Kenapa bukan nasi baru yang masih anget? Pelit amat.",
     "kiri": [
      "🍚",
      "🍳"
     ],
-    "kanan": []
+    "kanan": [],
+    "emosi": "nyolot"
    },
    {
     "jenis": "tebak",
     "cuaca": "",
-    "teks": "Slamet nebak, biar hemat. Ada benarnya, tapi bukan alasan utamanya.",
+    "teks": "Slamet nebak, biar hemat. Ada benarnya, tapi bukan itu alasan utamanya. Slamet, jangan nuduh dulu.",
     "kiri": [
      "🍚"
     ],
     "kanan": [],
-    "pesan": "Biar hemat aja kan?"
+    "pesan": "Biar hemat aja kan?",
+    "emosi": "nyolot"
    },
    {
     "jenis": "tebak2",
     "cuaca": "",
-    "teks": "Ratna pun nyoba pakai nasi baru biar Slamet percaya. Hasilnya lembek, menggumpal, lengket di wajan. Slamet diam.",
+    "teks": "Ratna pun nyoba pakai nasi baru biar Slamet percaya. Hasilnya lembek, menggumpal, lengket di wajan. Ratna ngamuk. Slamet diam.",
     "kiri": [
      "🍳"
     ],
     "kanan": [],
-    "pesan": "Pakai nasi baru aja deh!"
+    "pesan": "Pakai nasi baru aja deh!",
+    "emosi": "ngamuk"
    },
    {
     "jenis": "jawab",
@@ -871,7 +922,8 @@
      "🍚",
      "💧"
     ],
-    "kanan": []
+    "kanan": [],
+    "emosi": "bisik"
    },
    {
     "jenis": "jawab2",
@@ -885,13 +937,14 @@
    {
     "jenis": "hasil",
     "cuaca": "",
-    "teks": "Hasilnya pulen di dalam, sedikit kering di luar, bumbunya rata. Slamet nambah dua kali dan nggak protes lagi.",
+    "teks": "Hasilnya pulen di dalam, sedikit kering di luar, bumbunya rata. Slamet nambah dua kali. Tadi protes, sekarang nambah. Dasar Slamet.",
     "kiri": [
      "🍳"
     ],
     "kanan": [
      "😋"
-    ]
+    ],
+    "emosi": "heboh"
    }
   ],
   "mbah": {
@@ -917,32 +970,35 @@
    {
     "jenis": "buka",
     "cuaca": "",
-    "teks": "Sore itu Paijo dan Nining duduk bareng di teras. Paijo bentol di mana-mana, Nining aman sentosa. Paijo merasa nggak adil. Kenapa nyamuk pilih-pilih?",
+    "teks": "Sore itu Paijo dan Nining duduk bareng di teras. Paijo bentol di mana-mana, Nining aman sentosa. Paijo merasa dizalimi. Kenapa nyamuk pilih-pilih?",
     "kiri": [
      "🦟",
      "😫"
     ],
-    "kanan": []
+    "kanan": [],
+    "emosi": "sedih"
    },
    {
     "jenis": "tebak",
     "cuaca": "",
-    "teks": "Nining nebak, darah Paijo lebih manis. Paijo sempat bangga, tapi itu cuma mitos.",
+    "teks": "Nining nebak, darah Paijo lebih manis. Paijo sempat bangga. Maaf, Jo, itu cuma mitos.",
     "kiri": [
      "🦟"
     ],
     "kanan": [],
-    "pesan": "Darahmu kemanisan kali Jo?"
+    "pesan": "Darahmu kemanisan kali Jo?",
+    "emosi": "nyolot"
    },
    {
     "jenis": "tebak2",
     "cuaca": "",
-    "teks": "Tebakan kedua, nyamuknya dendam sama Paijo. Nyamuk nggak punya dendam. Mereka punya hidung.",
+    "teks": "Tebakan kedua, nyamuknya dendam sama Paijo. Nyamuk nggak punya dendam. Mereka punya hidung. Dan hidungnya tajam.",
     "kiri": [
      "🦟"
     ],
     "kanan": [],
-    "pesan": "Nyamuknya dendam sama kamu?"
+    "pesan": "Nyamuknya dendam sama kamu?",
+    "emosi": "nyolot"
    },
    {
     "jenis": "jawab",
@@ -952,7 +1008,8 @@
      "🦟",
      "💨"
     ],
-    "kanan": []
+    "kanan": [],
+    "emosi": "bisik"
    },
    {
     "jenis": "jawab2",
@@ -967,13 +1024,14 @@
    {
     "jenis": "hasil",
     "cuaca": "",
-    "teks": "Paijo baru pulang dari sawah, keringatan, napasnya ngos-ngosan. Ya jelas dia jadi menu utama. Mandi dulu, Jo.",
+    "teks": "Paijo baru pulang dari sawah, keringatan, napasnya ngos-ngosan. Ya jelas dia jadi menu utama! Mandi dulu, Jo. Mandi!",
     "kiri": [
      "🦟"
     ],
     "kanan": [
      "😮"
-    ]
+    ],
+    "emosi": "ngamuk"
    }
   ],
   "mbah": {
@@ -982,6 +1040,260 @@
     "keringat"
    ],
    "arti": "Artinya: kalau kamu dicari terus, mungkin bukan karena kamu manis. Mungkin karena kamu belum mandi."
+  }
+ },
+ {
+  "id": "es-batu-mengapung",
+  "judul": "Kenapa es batu mengapung di air?",
+  "a": {
+   "nama": "Budi",
+   "rupa": "warga_b"
+  },
+  "b": {
+   "nama": "Ani",
+   "rupa": "warga_c"
+  },
+  "beats": [
+   {
+    "jenis": "buka",
+    "cuaca": "",
+    "teks": "Siang panas, Budi bikin es sirup. Es batunya dimasukkan, eh malah ngapung. Padahal es itu kan air juga, cuma beku. Kok bisa lebih ringan?",
+    "kiri": [
+     "🧊",
+     "🥤"
+    ],
+    "kanan": [],
+    "emosi": "heboh"
+   },
+   {
+    "jenis": "tebak",
+    "cuaca": "",
+    "teks": "Ani nebak, di dalam es ada gelembung udaranya. Ada sih sedikit, tapi es yang bening tanpa gelembung pun tetap mengapung.",
+    "kiri": [
+     "🫧"
+    ],
+    "kanan": [],
+    "pesan": "Isinya gelembung udara?"
+   },
+   {
+    "jenis": "tebak2",
+    "cuaca": "",
+    "teks": "Tebakan kedua, esnya kedinginan jadi mau naik cari hangat. Ani. Es itu nggak bisa kedinginan. Dia es.",
+    "kiri": [
+     "🥶"
+    ],
+    "kanan": [],
+    "pesan": "Esnya cari hangat?",
+    "emosi": "nyolot"
+   },
+   {
+    "jenis": "jawab",
+    "cuaca": "",
+    "teks": "Jawabannya, waktu air membeku, butir-butir airnya menyusun diri jadi pola segi enam yang renggang. Ada ruang kosong di tengahnya.",
+    "kiri": [
+     "❄️"
+    ],
+    "kanan": [],
+    "emosi": "bisik"
+   },
+   {
+    "jenis": "jawab2",
+    "cuaca": "",
+    "teks": "Karena renggang, es jadi lebih mengembang. Dengan berat yang sama, es butuh tempat lebih luas, jadi lebih ringan dari air yang sama banyaknya. Yang lebih ringan, mengapung.",
+    "kiri": [
+     "🧊"
+    ],
+    "kanan": []
+   },
+   {
+    "jenis": "hasil",
+    "cuaca": "",
+    "teks": "Makanya botol air yang dibekukan penuh bisa menggembung, bahkan retak! Isi botolnya jangan penuh-penuh ya, Bud. Kasihan kulkasnya.",
+    "kiri": [
+     "🍾"
+    ],
+    "kanan": [
+     "😮"
+    ],
+    "emosi": "heboh"
+   }
+  ],
+  "mbah": {
+   "kunci": [
+    "es",
+    "air"
+   ],
+   "arti": "Artinya: yang memberi ruang di dalam hatinya, nggak gampang tenggelam. Mbah ruangnya luas, isinya kangen gorengan."
+  }
+ },
+ {
+  "id": "putri-malu",
+  "judul": "Kenapa daun putri malu menutup kalau disentuh?",
+  "a": {
+   "nama": "Dodi",
+   "rupa": "warga_a"
+  },
+  "b": {
+   "nama": "Rina",
+   "rupa": "warga_d"
+  },
+  "beats": [
+   {
+    "jenis": "buka",
+    "cuaca": "",
+    "teks": "Di pinggir halaman tumbuh putri malu. Dodi nyolek sedikit, daunnya langsung nutup satu per satu. Beberapa menit kemudian, pelan-pelan terbuka lagi. Ngambek?",
+    "kiri": [
+     "🌿"
+    ],
+    "kanan": []
+   },
+   {
+    "jenis": "tebak",
+    "cuaca": "",
+    "teks": "Rina nebak, tanamannya beneran malu. Namanya memang putri malu, Rin. Tapi tanaman nggak punya rasa malu.",
+    "kiri": [
+     "🙈"
+    ],
+    "kanan": [],
+    "pesan": "Dia beneran malu?",
+    "emosi": "nyolot"
+   },
+   {
+    "jenis": "tebak2",
+    "cuaca": "",
+    "teks": "Tebakan kedua, daunnya kesakitan. Bukan juga. Tanaman nggak punya saraf, jadi nggak merasa sakit. Dodi lega, dia bukan penjahat.",
+    "kiri": [
+     "🤕"
+    ],
+    "kanan": [],
+    "pesan": "Daunnya kesakitan?",
+    "emosi": "sedih"
+   },
+   {
+    "jenis": "jawab",
+    "cuaca": "",
+    "teks": "Jawabannya air. Di pangkal tiap daun ada bantalan kecil penuh sel berisi air. Air inilah yang bikin daunnya tegak dan terbuka.",
+    "kiri": [
+     "💧",
+     "🌿"
+    ],
+    "kanan": [],
+    "emosi": "bisik"
+   },
+   {
+    "jenis": "jawab2",
+    "cuaca": "",
+    "teks": "Waktu disentuh, ada sinyal listrik kecil yang merambat. Sel di bantalan itu langsung membuang airnya, jadi lemas, dan daunnya terlipat. Sinyalnya merambat ke daun sebelahnya juga.",
+    "kiri": [
+     "⚡"
+    ],
+    "kanan": [],
+    "emosi": "heboh"
+   },
+   {
+    "jenis": "hasil",
+    "cuaca": "",
+    "teks": "Daun yang tiba-tiba nutup bikin serangga dan hewan pemakan daun kaget, batal makan. Licik juga ya. Setelah airnya terisi lagi, daunnya terbuka.",
+    "kiri": [
+     "🐛"
+    ],
+    "kanan": [
+     "😮"
+    ],
+    "emosi": "nyolot"
+   }
+  ],
+  "mbah": {
+   "kunci": [
+    "daun",
+    "malu"
+   ],
+   "arti": "Artinya: yang kelihatan malu belum tentu lemah, kadang itu caranya jaga diri. Mbah dulu juga pemalu. Dulu sekali."
+  }
+ },
+ {
+  "id": "kipas-adem",
+  "judul": "Kenapa kipas angin bikin adem padahal udaranya sama?",
+  "a": {
+   "nama": "Udin",
+   "rupa": "warga_a"
+  },
+  "b": {
+   "nama": "Euis",
+   "rupa": "warga_d"
+  },
+  "beats": [
+   {
+    "jenis": "buka",
+    "cuaca": "kemarau",
+    "teks": "Siang terik, Udin keringatan habis angkat galon. Duduk depan kipas, langsung adem. Padahal kipas cuma muter-muterin udara kamar yang sama panasnya!",
+    "kiri": [
+     "🌀",
+     "🥵"
+    ],
+    "kanan": [],
+    "emosi": "ngamuk"
+   },
+   {
+    "jenis": "tebak",
+    "cuaca": "kemarau",
+    "teks": "Euis nebak, kipasnya ngeluarin udara dingin kayak AC. Euis. Kipas itu nggak punya pendingin. Isinya cuma baling-baling sama mesin.",
+    "kiri": [
+     "❄️"
+    ],
+    "kanan": [],
+    "pesan": "Kipas ngeluarin udara dingin?",
+    "emosi": "nyolot"
+   },
+   {
+    "jenis": "tebak2",
+    "cuaca": "kemarau",
+    "teks": "Tebakan kedua, udaranya jadi dingin karena diputar-putar. Zonk! Malah sebaliknya, mesin kipas sedikit menghangatkan udara.",
+    "kiri": [
+     "🌀"
+    ],
+    "kanan": [],
+    "pesan": "Udaranya dingin karena diputar?",
+    "emosi": "heboh"
+   },
+   {
+    "jenis": "jawab",
+    "cuaca": "kemarau",
+    "teks": "Jawabannya keringat. Badan kita membuang panas lewat keringat. Waktu keringat menguap, dia membawa pergi panas dari kulit.",
+    "kiri": [
+     "💧"
+    ],
+    "kanan": [],
+    "emosi": "bisik"
+   },
+   {
+    "jenis": "jawab2",
+    "cuaca": "kemarau",
+    "teks": "Tanpa angin, udara di dekat kulit jadi lembap dan keringat susah menguap. Kipas meniup udara lembap itu pergi, jadi keringat lebih cepat menguap dan panasnya lebih cepat hilang.",
+    "kiri": [
+     "🌬️"
+    ],
+    "kanan": []
+   },
+   {
+    "jenis": "hasil",
+    "cuaca": "kemarau",
+    "teks": "Makanya kipas yang nyala di kamar kosong nggak mendinginkan apa-apa. Yang didinginkan itu badan kamu. Keluar kamar, matikan! Listrik mahal.",
+    "kiri": [
+     "🌀"
+    ],
+    "kanan": [
+     "😮"
+    ],
+    "emosi": "nyolot"
+   }
+  ],
+  "mbah": {
+   "kunci": [
+    "kipas",
+    "keringat"
+   ],
+   "arti": "Artinya: yang bikin adem itu bukan anginnya, tapi apa yang kamu lepaskan. Mbah lepaskan sarung, adem."
   }
  }
 ]

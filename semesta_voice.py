@@ -22,12 +22,30 @@ API = "https://generativelanguage.googleapis.com/v1beta"
 # Short English directions: the TTS models follow them and do not read them out (long Indonesian directions
 # were sometimes read aloud along with the line). The line itself stays Indonesian.
 STYLE = {
-    "happy": "Say this in Indonesian like a warm, lively YouTube Shorts storyteller, fairly fast, never flat",
-    "mikir": "Say this in Indonesian like a warm storyteller who makes the listener curious, never flat",
+    "happy": "Say this in Indonesian like a cheeky, sarcastic YouTube Shorts storyteller with attitude, fast, punchy, never flat",
+    "mikir": "Say this in Indonesian like a smug know-it-all teasing the listener, fast, with sly pauses, never flat",
     "mbah": "Say this like a grave, dramatic old sage with a deep raspy voice, slow, with comic pauses",
-    "lucu": "Say this in Indonesian like a funny, relaxed storyteller sharing gossip, fairly fast, expressive",
-    "arti": "Say this in Indonesian like a cheerful young translator sharing a fun fact, fairly fast",
+    "lucu": "Say this in Indonesian like a cheeky, sarcastic comedian gossiping and roasting everyone, fast, very expressive",
+    "arti": "Say this in Indonesian like a cheeky young translator who finds this ridiculous, fast, sarcastic",
+    # emotions a line can ask for (the "emosi" field of a story beat)
+    "nyolot": "Say this in Indonesian like a smug, sarcastic comedian roasting the listener, fast, cocky, punchy",
+    "ngamuk": "Say this in Indonesian like a comedian who is totally fed up and ranting, loud, fast, exasperated, comically over the top",
+    "sedih": "Say this in Indonesian in a comically melodramatic, heartbroken voice, almost sobbing, a little slower",
+    "heboh": "Say this in Indonesian like a shocked, hyped comedian who cannot believe it, loud, fast, high energy",
+    "bisik": "Say this in Indonesian as a sly, gossipy stage whisper, sharing a juicy secret, fast",
 }
+EMOSI = ("nyolot", "ngamuk", "sedih", "heboh", "bisik")
+# edge-tts fallback (rate, pitch) for those emotions
+EDGE_EMOSI = {"nyolot": ("+12%", "+2Hz"), "ngamuk": ("+16%", "+8Hz"), "sedih": ("-4%", "-6Hz"),
+              "heboh": ("+16%", "+12Hz"), "bisik": ("+6%", "-4Hz")}
+
+
+def mood_of(beat, default="lucu"):
+    """The voice mood for a story beat: its "emosi" when it names a known one, else the default."""
+    e = (beat or {}).get("emosi")
+    return e if e in EMOSI else default
+
+
 # a different voice for some moods (Gemini voice, edge-tts voice); other moods use the default voices.
 # 17 Dec 2026, the owner: narrators are male only (the female voice sounded stiff), so the translator
 # ("arti") and the funny narrator ("lucu") use the main male narrator too.
@@ -75,7 +93,7 @@ def _expected(text, mood):
     w = len(text.split())
     stops = len(re.findall(r"[.!?]", text)) + 0.5 * text.count(",") + 0.5 * text.count("...")
     t = w / 2.2 + 0.35 * stops
-    return t * (1.5 if mood == "mbah" else 1.0)
+    return t * (1.5 if mood == "mbah" else 1.2 if mood == "sedih" else 1.0)
 
 
 def _gemini_line(text, mood, out_mp3, key, models):
@@ -159,6 +177,8 @@ def install(kokbeda):
     key = os.environ.get("GEMINI_API_KEY")
     engine = (os.environ.get("SEMESTA_TTS") or ("gemini" if key else "edge")).lower()
     plain = kokbeda.synthesize
+    for k, v in EDGE_EMOSI.items():
+        kokbeda.MOODS.setdefault(k, v)
     default_voice = kokbeda.VOICE
 
     def edge(text, out_mp3, mood):

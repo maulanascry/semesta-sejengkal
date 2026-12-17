@@ -54,7 +54,7 @@ SYL = ["wo", "wa", "klo", "bre", "jeb", "ngo", "pi", "ta", "gom", "bli", "ra", "
        "ndo", "ji", "tre", "kum", "po", "le"]
 OPEN = ["Wowo!", "Ehem... wowo.", "Wowo, wowo!", "Hmm, wowowo!"]
 CLOSE = ["jebrot!", "klowor!", "gendhang-gendhang!", "pletok!", "wowowo!"]
-ARTI = ["Artinya:", "Maksud Mbah:", "Terjemahannya:"]
+ARTI = ["Artinya:", "Kata Mbah, dengar baik-baik:", "Terjemahannya, siap-siap kaget:"]
 
 
 def gib_word(r):
@@ -80,7 +80,7 @@ def gibberish(r, keys):
 def build_script(fset, seed):
     r = random.Random(seed)
     sc = [{"type": "hook", "who": "arti", "mood": "arti",
-           "narration": f"Mbah Wowo mau kasih tiga fakta soal {fset['topik']}. Tenang, aku yang terjemahin.",
+           "narration": f"Mbah Wowo mau ngoceh tiga fakta soal {fset['topik']}. Nggak ada yang ngerti bahasanya. Untung ada aku.",
            "emo": "📜", "card": fset["judul"]}]
     for i, f in enumerate(fset["fakta"]):
         sc.append({"type": "station", "who": "mbah", "mood": "mbah", "narration": gibberish(r, f["kunci"]),
@@ -90,8 +90,8 @@ def build_script(fset, seed):
     sc.append({"type": "station", "who": "mbah", "mood": "mbah", "narration": "Wowo... subsakrep, jebrot!",
                "keys": ["subsakrep"], "n": 4})
     sc.append({"type": "outro", "who": "arti", "mood": "arti", "emo": "🔔", "n": 4,
-               "narration": "Artinya: fakta mana yang bikin kamu kaget? Tulis di komentar, dan ikuti biar besok "
-                            "dapat fakta lagi."})
+               "narration": "Artinya: fakta mana yang bikin kamu kaget? Tulis di komentar. Ikuti juga, kasihan "
+                            "Mbah ngomong sendirian."})
     return sc
 
 

@@ -94,17 +94,22 @@ def pick_story(state, bank, rnd):
     return rnd.choice(left)
 
 
+def _mood(beat):
+    import semesta_voice
+    return semesta_voice.mood_of(beat)
+
+
 def build_script(story, seed):
     r = random.Random(seed)
     sc = []
     for i, bt in enumerate(story["beats"]):
         sc.append({"type": "hook" if i == 0 else ("reveal" if bt["jenis"] == "jawab" else "station"),
-                   "who": "narator", "mood": "lucu", "narration": bt["teks"], "beat": i})
+                   "who": "narator", "mood": _mood(bt), "narration": bt["teks"], "beat": i})
     m = story["mbah"]
     sc.append({"type": "station", "who": "mbah", "mood": "mbah", "narration": mw.gibberish(r, m["kunci"]),
                "keys": m["kunci"], "beat": "mbah"})
     sc.append({"type": "outro", "who": "narator", "mood": "lucu", "keys": m["kunci"], "beat": "outro",
-               "narration": f"{m['arti']} Kamu sudah tahu sebelumnya? Tulis SUDAH atau BELUM di komentar."})
+               "narration": f"{m['arti']} Jujur, kamu sudah tahu belum? Tulis SUDAH atau BELUM di komentar. Jangan gengsi."})
     return sc
 
 

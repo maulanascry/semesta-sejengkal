@@ -572,7 +572,10 @@ def polish(scenes, st, record, api_key):
     lines = [{"i": i, "text": sc["narration"]} for i, sc in enumerate(scenes)]
     prompt = (
         "Kamu narator channel YouTube Shorts 'Semesta Sejengkal', simulasi dunia kecil. Tulis ulang tiap baris narasi "
-        "berikut supaya lebih seru, santai dan bikin penasaran, bahasa Indonesia sehari-hari. ATURAN: jangan menambah "
+        "berikut supaya lebih seru dan bikin penasaran, bahasa Indonesia sehari-hari. Gayamu konyol, nyolot, sarkas "
+        "dan nggak sopan kayak teman nongkrong yang hobi nyinyir: suka nyela warga pulau, heboh berlebihan, kadang "
+        "sedih lebay atau ngamuk sendiri, sering komentar sendiri. Jangan kaku seperti guru. Tanpa kata kasar, "
+        "makian, hinaan fisik atau kata jorok. ATURAN: jangan menambah "
         "kejadian, nama, angka atau hari yang tidak ada di baris aslinya; jangan menghapus nama atau hari; maksimal 24 "
         "kata per baris; baris terakhir tetap mengajak penonton memilih kejadian berikutnya di komentar.\n"
         f"Baris: {json.dumps(lines, ensure_ascii=False)}\n"

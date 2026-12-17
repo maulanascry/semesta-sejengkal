@@ -97,8 +97,10 @@ Latarnya sebuah pulau kecil dengan kampung nelayan dan petani. Formatnya selalu 
 dua tetangga menghadapi satu masalah yang sama, lalu mengambil keputusan yang BERLAWANAN. Tokoh A melakukan hal
 yang kelihatan konyol dan absurd, tokoh B melakukan hal yang kelihatan masuk akal lalu mengejek A lewat pesan
 singkat. Di tengah cerita B kelihatan menang. Lalu "Tapi tunggu dulu..." datang kejutan yang membalik keadaan,
-dengan logika lucu yang tetap masuk akal. Narator bercerita santai, kocak, banyak parodi dan sindiran halus,
-kadang komentar sendiri ("Ayamnya bingung. Kami juga.").
+dengan logika lucu yang tetap masuk akal. Naratornya konyol, nyolot, sarkas dan nggak sopan, kayak teman
+nongkrong yang hobi nyinyir: suka nyela tokohnya ("Yanto. Tolong. Pakai otak."), heboh berlebihan, kadang pura-pura
+sedih lebay atau ngamuk sendiri, dan sering komentar sendiri ("Ayamnya bingung. Kami juga."). Jangan kaku seperti
+guru. Tetap tanpa kata kasar, makian, hinaan fisik, atau kata jorok.
 
 Tulis SATU cerita BARU yang orisinal. Jangan memakai cerita yang sudah ada di bawah ini, jangan memakai sapi,
 dan jangan memakai ide menulis nomor telepon di tubuh hewan.
@@ -112,6 +114,8 @@ Aturan:
   tidak ada hewan yang disakiti. Bencananya kecil dan lucu saja (hujan, angin, kemarau, air pasang).
 - Setiap "teks" 12 sampai 28 kata, bahasa lisan santai, jelas, mudah dibacakan. Babak twist WAJIB diawali
   "Tapi tunggu dulu."
+- "emosi" tiap babak boleh diisi salah satu cara narator membacakan: "nyolot" (menyindir), "ngamuk" (kesal
+  lebay), "sedih" (sedih lebay), "heboh" (kaget dan girang), "bisik" (bocoran rahasia). Variasikan antar babak.
 - "pesan" adalah isi pesan ejekan B ke A, maksimal 12 kata, boleh 1 emoji. Teks babak ejek ikut membacakannya.
 - "cuaca" tiap babak pilih salah satu: "" (cerah), "malam", "angin", "badai", "banjir", "kemarau". Cuaca twist
   boleh berbeda supaya kejutannya terasa.
@@ -123,7 +127,7 @@ Aturan:
 
 Jawab JSON saja dengan bentuk ini:
 {{"id": "kata-kata-pendek", "judul": "...", "a": {{"nama": "...", "rupa": "warga_a"}}, "b": {{"nama": "...", "rupa": "warga_b"}},
- "beats": [{{"jenis": "buka", "cuaca": "", "teks": "...", "kiri": [], "kanan": []}},
+ "beats": [{{"jenis": "buka", "cuaca": "", "teks": "...", "emosi": "heboh", "kiri": [], "kanan": []}},
            {{"jenis": "a", ...}}, {{"jenis": "b", ...}}, {{"jenis": "ejek", ..., "pesan": "..."}},
            {{"jenis": "tengah", ...}}, {{"jenis": "twist", ...}}, {{"jenis": "hasil", ...}}],
  "mbah": {{"kunci": ["...", "..."], "arti": "Artinya: ..."}}}}
@@ -160,18 +164,27 @@ def pick_story(state, bank, rnd):
     return rnd.choice(left)
 
 
+GAYA = {"buka": "heboh", "b": "nyolot", "ejek": "nyolot", "tengah": "sedih", "twist": "heboh", "hasil": "nyolot"}
+
+
+def _mood(beat):
+    """How the narrator reads a beat: the story's own "emosi" if it has one, else a default per beat."""
+    import semesta_voice
+    return semesta_voice.mood_of(beat, GAYA.get(beat.get("jenis"), "lucu"))
+
+
 def build_script(story, seed):
     r = random.Random(seed)
     sc = []
     for i, bt in enumerate(story["beats"]):
         sc.append({"type": "hook" if i == 0 else ("reveal" if bt["jenis"] == "hasil" else "station"),
-                   "who": "narator", "mood": "lucu", "narration": bt["teks"], "beat": i})
+                   "who": "narator", "mood": _mood(bt), "narration": bt["teks"], "beat": i})
     m = story["mbah"]
     sc.append({"type": "station", "who": "mbah", "mood": "mbah", "narration": mw.gibberish(r, m["kunci"]),
                "keys": m["kunci"], "beat": "mbah"})
     a, b = story["a"]["nama"], story["b"]["nama"]
     sc.append({"type": "outro", "who": "narator", "mood": "lucu", "keys": m["kunci"], "beat": "outro",
-               "narration": f"{m['arti']} Kalau kamu, tim {a} atau tim {b}? Tulis di komentar."})
+               "narration": f"{m['arti']} Ngaku deh, kamu tim {a} atau tim {b}? Tulis di komentar, jangan cuma nonton."})
     return sc
 
 
