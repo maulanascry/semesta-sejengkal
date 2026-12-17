@@ -32,6 +32,21 @@ Coba tanpa internet dan tanpa suara: `python pulau.py --no-upload --silent`
 Secret opsional: `GEMINI_API_KEY` (memoles narasi). Variabel opsional (Settings > Variables): `SEMESTA_PRIVACY`
 (`public`/`unlisted`/`private`, bawaan `public`), `SEMESTA_VOICE` (bawaan `id-ID-ArdiNeural`).
 
+## Jadwal tema harian
+
+Mulai Sabtu 19 Desember 2026 channel mengunggah 2 video sehari. Pulau tayang tiap hari, ditambah satu format
+yang bergiliran:
+
+| Hari | Format kedua |
+|---|---|
+| Senin, Kamis | Kenapa Ya 3D |
+| Selasa, Jumat | Mbah Wowo |
+| Rabu, Sabtu | Parodi |
+| Minggu | format yang paling ramai minggu itu (Mbah Wowo sampai datanya cukup) |
+
+Untuk mengubah hari, edit `TEMA` di `jadwal.py` (0 = Senin). `python jadwal.py --show 7` menampilkan rencana
+seminggu.
+
 ## Belajar dari penonton
 
 Tiap malam pukul 23:37 WIB, workflow "belajar dari penonton" membaca jumlah tonton, like dan komentar semua
@@ -40,7 +55,8 @@ video, lalu menulis rencana jam tayang dua hari ke depan di `belajar.json`. Hasi
 
 - Tiap format dapat jam tayang yang paling ramai sejauh ini. Satu dari lima hari, format itu mencoba jam yang
   paling jarang dicoba, supaya channel terus belajar.
-- Kalau Mbah Wowo atau Parodi jelas paling ramai, format itu dapat satu video tambahan pada hari itu.
+- Format untuk hari Minggu dipilih dari skor rata-rata Kenapa Ya, Mbah Wowo dan Parodi. Video tambahan
+  (bonus) dimatikan selama jadwal tema berjalan.
 - Topik Mbah Wowo yang ramai lebih sering dipilih, dan judul Parodi yang paling laris dipakai sebagai contoh
   untuk cerita baru.
 - Butuh minimal 3 video per format sebelum jamnya diatur. Sebelum itu, jam tayang tetap acak seperti biasa.

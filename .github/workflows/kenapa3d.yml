@@ -111,7 +111,7 @@ jobs:
             ISI="Semua cerita 3D sudah dijadwalkan. Slot Kenapa Ya berikutnya akan dilewati sampai ada cerita baru."
           else
             JUDUL="Stok cerita Kenapa Ya 3D tinggal $STOK"
-            ISI="Setelah video hari ini, tinggal $STOK cerita 3D yang belum tayang (sekitar $STOK hari). Tambahkan cerita baru supaya jadwal harian tidak kosong."
+            ISI="Setelah video hari ini, tinggal $STOK cerita 3D yang belum tayang (Kenapa Ya tayang tiap Senin dan Kamis, kadang Minggu). Tambahkan cerita baru supaya jadwalnya tidak kosong."
           fi
           gh api "repos/${{ github.repository }}/issues" -f title="$JUDUL" -f body="$ISI
 

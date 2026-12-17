@@ -13,6 +13,11 @@ unless the run starts after the air time itself, in which case the video goes pu
     python jadwal.py --day "<cron string>"            -> prints the WIB date of the slot this cron wakes for
     python jadwal.py --mark "<cron string>"           -> prints the mark for unggahan.json (kind, or kind+ for a bonus)
 
+Daily themes (from TEMA_FROM): Pulau (episode) airs every day, plus one rotating format a day:
+Monday and Thursday Kenapa Ya, Tuesday and Friday Mbah Wowo (fakta), Wednesday and Saturday Parodi, and on
+Sunday the format that did best with viewers (belajar.json "minggu"; Mbah Wowo until there is data).
+That is 2 videos a day; the bonus video is off while the themes run.
+
 belajar.py, which reads how many people watched each video, writes a plan to belajar.json: the air time of each
 kind for the coming days, and some days one extra (bonus) video of the format that does best. A day with no
 plan uses the old pick below.
@@ -62,6 +67,30 @@ def leads(kind):
 FIXED = {}
 # a kind posts nothing before its first day
 START = {"fakta": "2026-12-16", "parodi": "2026-12-16", "kenapa": "2026-12-18"}
+
+# daily themes, chosen by the owner on 17 Dec 2026: 2 videos a day instead of 4
+TEMA_FROM = "2026-12-19"
+HARIAN = ("episode",)                    # every day
+GILIR = ("kenapa", "fakta", "parodi")    # one of these a day
+TEMA = {0: "kenapa", 1: "fakta", 2: "parodi", 3: "kenapa", 4: "fakta", 5: "parodi"}   # Monday = 0; Sunday: best
+
+
+def tema(day):
+    """The rotating format of that WIB date, or None before the themes start (then every format posts)."""
+    if day.isoformat() < TEMA_FROM:
+        return None
+    if day.weekday() in TEMA:
+        return TEMA[day.weekday()]
+    best = rencana(day).get("minggu")
+    return best if best in GILIR else "fakta"   # until there is data: Saturday is Parodi, Monday Kenapa Ya
+
+
+def tayang(kind, day):
+    """True when this kind posts on that WIB date."""
+    if day.isoformat() < START.get(kind, ""):
+        return False
+    t = tema(day)
+    return t is None or kind in HARIAN or kind == t
 
 
 def cron_of(air, lead=LEAD):
@@ -118,6 +147,8 @@ BONUS_KINDS = ("fakta", "parodi")    # formats that may get a second video a day
 
 
 def _bonus(kind, i, day):
+    if tema(day):
+        return False                      # no bonus video while the daily themes run
     b = rencana(day).get("bonus") or {}
     return (kind in BONUS_KINDS and b.get("kind") == kind and b.get("air") in SLOTS[kind]
             and SLOTS[kind].index(b["air"]) == i and i != pick(kind, day))
@@ -128,7 +159,7 @@ def kind_for(cron, now=None):
     if not s:
         return "none"
     kind, i, day, _ = s
-    if day.isoformat() < START.get(kind, ""):
+    if not tayang(kind, day):
         return "none"
     return kind if i == pick(kind, day) or _bonus(kind, i, day) else "none"
 
@@ -194,9 +225,9 @@ if __name__ == "__main__":
         for k in range(int(sys.argv[2]) if len(sys.argv) > 2 else 7):
             d = today + dt.timedelta(days=k)
             b = rencana(d).get("bonus") or {}
-            print(d.isoformat(), " ".join(f"{kind} {SLOTS[kind][pick(kind, d)]}" for kind in SLOTS
-                                          if d.isoformat() >= START.get(kind, "")),
-                  f"bonus {b['kind']} {b['air']}" if b.get("kind") else "")
+            print(d.isoformat(), d.strftime("%a"), " ".join(f"{kind} {SLOTS[kind][pick(kind, d)]}" for kind in SLOTS
+                                                            if tayang(kind, d)),
+                  f"bonus {b['kind']} {b['air']}" if b.get("kind") and not tema(d) else "")
     elif sys.argv[1:2] == ["--crons"]:
         only = sys.argv[2:3]
         for b, note in ((0, ""), (1, ", cadangan")):

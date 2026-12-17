@@ -4,8 +4,9 @@ Runs once a day (belajar.yml, 23:37 WIB). It reads the views, likes and comments
 posted (the YouTube token the uploads use already allows this), and writes:
 
   belajar.json          the numbers per video, and the plan that jadwal.py and the scripts follow:
-                        "rencana"      air time of each format for the next two days, and some days a bonus
-                                       video of the best format (fakta or parodi only, see jadwal.BONUS_KINDS)
+                        "rencana"      air time of each format for the next two days, and on Sundays ("minggu")
+                                       the rotating format that did best (see jadwal.TEMA); before the daily
+                                       themes some days had a bonus video of the best format
                         "fakta_topik"  how often mbahwowo.py picks each topic
                         "parodi_laris" the parody titles most people watched, shown to Gemini as a hint
   LAPORAN_PENONTON.md   the same in plain words, for the owner
@@ -178,12 +179,20 @@ def plan(data, today):
         if key in ren:
             continue                                # a planned day never changes
         p, why = {}, {}
+        themed = key >= jadwal.TEMA_FROM
+        if themed and day.weekday() == 6:
+            got = [k for k in jadwal.GILIR if k in means]
+            if got:                                 # Sunday: the rotating format viewers liked most
+                p["minggu"] = max(got, key=means.get)
+                why["minggu"] = "format paling ramai minggu ini"
         for kind in jadwal.SLOTS:
             if key < jadwal.START.get(kind, "") or kind not in means:
                 continue
+            if themed and not (kind in jadwal.HARIAN or kind == (p.get("minggu") or jadwal.tema(day))):
+                continue
             rnd = random.Random(f"belajar-{kind}-{key}")
             p[kind], why[kind] = best_slot(kind, per[kind], rnd)
-        if means and total >= 8:
+        if means and total >= 8 and not themed:
             overall = statistics.fmean(L for rows in per.values() for _, L, _ in rows)
             top = max(means, key=means.get)
             ok = top in jadwal.BONUS_KINDS and (top != "fakta" or fakta_left() >= 3)
@@ -253,15 +262,16 @@ def report(data, today):
         why = (data.get("alasan") or {}).get(day.isoformat()) or {}
         parts = []
         for kind in jadwal.SLOTS:
-            if day.isoformat() < jadwal.START.get(kind, ""):
+            if not jadwal.tayang(kind, day):
                 continue
             air = jadwal.SLOTS[kind][jadwal.pick(kind, day)]
             tag = {"terbaik": "jam terbaik", "coba": "coba jam baru"}.get(why.get(kind), "acak, data belum cukup")
             parts.append(f"{NAMA[kind]} {air} ({tag})")
         b = p.get("bonus")
-        if b:
+        if b and not jadwal.tema(day):
             parts.append(f"bonus {NAMA[b['kind']]} {b['air']}")
-        L.append(f"- {day.strftime('%d %b')}: " + ", ".join(parts))
+        HARI = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"]
+        L.append(f"- {HARI[day.weekday()]} {day.strftime('%d %b')}: " + ", ".join(parts))
     if data.get("fakta_topik"):
         L += ["", "## Topik Mbah Wowo", "", "Bobot lebih dari 1 artinya topik itu lebih sering dipilih.", ""]
         for t, w in sorted(data["fakta_topik"].items(), key=lambda x: -x[1]):
