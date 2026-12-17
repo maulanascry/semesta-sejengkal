@@ -59,7 +59,9 @@ def _models(key):
         return (("flash" in n) and ("lite" not in n), float(v[0]) if v else 0.0)
 
     found.sort(key=rank, reverse=True)
-    return list(dict.fromkeys(found + ["gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts"]))
+    # tried on 17 Dec 2026: 2.5 flash reads our lines at a lively pace; the newer 3.x models read them slowly
+    first = [m for m in ("gemini-2.5-flash-preview-tts", "gemini-3.1-flash-tts-preview") if m in found or not found]
+    return list(dict.fromkeys(first + found + ["gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts"]))
 
 
 _HABIS = set()      # models whose quota ran out during this run
