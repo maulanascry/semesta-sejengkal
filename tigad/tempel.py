@@ -257,6 +257,24 @@ def sizzle_track(dur, spans, sr=44100):
     return np.clip(0.11 * hiss * env + 0.16 * crack, -1, 1)
 
 
+def chop_track(dur, spans, sr=44100):
+    """Knife knocks on a wooden board: a short thump with a click, once per chop."""
+    out = np.zeros(int(dur * sr) + sr)
+    rng = np.random.default_rng(7)
+    n = int(0.09 * sr)
+    t = np.arange(n) / sr
+    for t0, t1, every in spans:
+        k = t0 + every / 2
+        while k < t1:
+            env = np.exp(-t * 55)
+            hit = 0.5 * np.sin(2 * np.pi * (170 + 40 * rng.random()) * t) * env
+            hit += 0.25 * rng.standard_normal(n) * np.exp(-t * 160)
+            i = int(k * sr)
+            out[i:i + n] += hit * 0.55
+            k += every
+    return np.clip(out[:int(dur * sr)], -1, 1)
+
+
 def compose(frames, story, timing, words, voice_wav, out):
     segs = {str(s["seg"]): s for s in timing["segs"]}
     judul = story["judul"].upper().rstrip("?") + "?"
@@ -281,8 +299,16 @@ def compose(frames, story, timing, words, voice_wav, out):
         badge(img)
         img.convert("RGB").save(os.path.join(tmp, f"{i:05d}.jpg"), quality=92)
     dur = len(frames) / FPS
-    wok = [(s0["start"] + (s0["end"] - s0["start"]) * 0.36, segs["2"]["end"])]
-    a = sizzle_track(dur, wok)
+    if story["id"] == "kerupuk-mengembang":
+        wok = [(s0["start"] + (s0["end"] - s0["start"]) * 0.36, segs["2"]["end"])]
+        a = sizzle_track(dur, wok)
+    elif story["id"] == "bawang-nangis":
+        s5 = segs["5"]
+        a = chop_track(dur, [(s0["start"] - 0.25 + 10 / FPS, s0["start"] + (s0["end"] - s0["start"]) * 0.62, 7 / FPS),
+                             (s5["start"] + (s5["end"] - s5["start"]) * 0.72,
+                              s5["start"] + (s5["end"] - s5["start"]) * 0.98, 6 / FPS)])
+    else:
+        a = np.zeros(int(dur * 44100))
     wav = out + ".sizzle.wav"
     with wave.open(wav, "wb") as w:
         w.setnchannels(1)

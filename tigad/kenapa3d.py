@@ -20,7 +20,7 @@ import dapur          # noqa: E402
 import dunia as d     # noqa: E402
 import latar          # noqa: E402
 
-CERITA = {"kerupuk-mengembang": "cerita_kerupuk"}
+CERITA = {"kerupuk-mengembang": "cerita_kerupuk", "bawang-nangis": "cerita_bawang"}
 
 
 class Ctx:
