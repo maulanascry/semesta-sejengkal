@@ -108,6 +108,14 @@ def _gemini_line(text, mood, out_mp3, key, models):
                         last = f"{model}/{form}: {dur:.1f} s untuk baris yang cukup {limit / 1.7:.1f} s"
                         log("  suara terlalu panjang, ulang:", last)
                         continue
+                    want = _expected(text, mood) * 1.15
+                    if dur > want:                   # a slow take: speed it up a little, never more than 1.25x
+                        tempo = min(1.25, dur / want)
+                        fast = out_mp3 + ".cepat.mp3"
+                        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", out_mp3, "-af",
+                                        f"atempo={tempo:.3f}", "-b:a", "160k", fast], check=True)
+                        os.replace(fast, out_mp3)
+                        dur = _dur(out_mp3)
                     log(f"  {model}/{form} {dur:.1f} s: {text[:50]}")
                     models[:] = [model] + [m for m in models if m != model]
                     return
