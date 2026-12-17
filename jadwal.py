@@ -8,7 +8,7 @@ unless the run starts after the air time itself, in which case the video goes pu
 
     python jadwal.py "<cron string of the trigger>"   -> prints episode / fakta / parodi / none
     python jadwal.py --publish "<cron string>"        -> prints the air time (UTC, RFC 3339) of that slot
-    python jadwal.py --crons                          -> prints the cron lines for the workflow
+    python jadwal.py --crons [kind]                   -> prints the cron lines for the workflow (kenapa: kenapa3d.yml)
     python jadwal.py --show [days]                    -> prints the plan for the coming days (WIB)
     python jadwal.py --day "<cron string>"            -> prints the WIB date of the slot this cron wakes for
 
@@ -34,11 +34,19 @@ SLOTS = {
     "episode": ["17:21", "18:07", "18:49", "19:15", "19:43", "20:33"],
     "fakta": ["07:11", "09:27", "11:41", "12:23", "15:09", "16:03"],
     "parodi": ["12:51", "13:37", "20:57", "21:29", "21:53", "22:17"],
+    "kenapa": ["10:13", "10:47", "11:19", "14:21", "14:53", "16:37"],   # 3D, in kenapa3d.yml
 }
+# the 3D video takes about 70 minutes on GitHub, so it wakes earlier than the others
+LEADS = {"kenapa": (dt.timedelta(hours=4), dt.timedelta(hours=2))}
+
+
+def leads(kind):
+    """(first wake-up, backup wake-up) before air time for this kind."""
+    return LEADS.get(kind, (LEAD, RETRY))
 # days whose slot was promised in advance (kind, WIB date) -> air time
 FIXED = {}
 # a kind posts nothing before its first day
-START = {"fakta": "2026-12-16", "parodi": "2026-12-16"}
+START = {"fakta": "2026-12-16", "parodi": "2026-12-16", "kenapa": "2026-12-18"}
 
 
 def cron_of(air, lead=LEAD):
@@ -74,14 +82,15 @@ def _slot(cron, now=None):
     now = (now or dt.datetime.now(dt.timezone.utc)).astimezone(WIB)
     for kind, airs in SLOTS.items():
         for i, air in enumerate(airs):
-            for lead in (LEAD, RETRY):
+            first, backup = leads(kind)
+            for lead in (first, backup):
                 if cron_of(air, lead) != cron:
                     continue
                 # the slot's day is the latest one whose wake-up time has come; runs are late, not early
                 day = now.date()
                 if now < _air_dt(day, air) - lead - LATE_OK:
                     day -= dt.timedelta(days=1)
-                if lead == RETRY and day.isoformat() < RETRY_FROM:
+                if lead == backup and day.isoformat() < RETRY_FROM:
                     return None
                 return kind, i, day, _air_dt(day, air)
     return None
@@ -150,10 +159,13 @@ if __name__ == "__main__":
             print(d.isoformat(), " ".join(f"{kind} {SLOTS[kind][pick(kind, d)]}" for kind in SLOTS
                                           if d.isoformat() >= START.get(kind, "")))
     elif sys.argv[1:2] == ["--crons"]:
-        for lead, note in ((LEAD, ""), (RETRY, ", cadangan")):
+        only = sys.argv[2:3]
+        for b, note in ((0, ""), (1, ", cadangan")):
             for kind, airs in SLOTS.items():
+                if only and kind not in only or not only and kind in LEADS:
+                    continue
                 for air in airs:
-                    print(f"    - cron: '{cron_of(air, lead)}'   # {kind} {air} WIB{note}")
+                    print(f"    - cron: '{cron_of(air, leads(kind)[b])}'   # {kind} {air} WIB{note}")
     elif sys.argv[1:2] == ["--day"]:
         print(slot_day(sys.argv[2].strip()))
     elif sys.argv[1:2] == ["--done"]:

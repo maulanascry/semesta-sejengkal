@@ -3,6 +3,21 @@ name: Kenapa Ya 3D
 # The 3D "Kenapa Ya?" video: narrator voice first, then the Blender frames in parallel chunks
 # (one chunk per job, each well under the 6-hour job limit), then captions, sound and upload.
 on:
+  # Each slot wakes 4 hours before air time (backup 2 hours before) and uploads private with publishAt;
+  # jadwal.py says which slot is today's, unggahan.json says whether today's video is already up.
+  schedule:
+    - cron: '13 23 * * *'   # kenapa 10:13 WIB
+    - cron: '47 23 * * *'   # kenapa 10:47 WIB
+    - cron: '19 0 * * *'   # kenapa 11:19 WIB
+    - cron: '21 3 * * *'   # kenapa 14:21 WIB
+    - cron: '53 3 * * *'   # kenapa 14:53 WIB
+    - cron: '37 5 * * *'   # kenapa 16:37 WIB
+    - cron: '13 1 * * *'   # kenapa 10:13 WIB, cadangan
+    - cron: '47 1 * * *'   # kenapa 10:47 WIB, cadangan
+    - cron: '19 2 * * *'   # kenapa 11:19 WIB, cadangan
+    - cron: '21 5 * * *'   # kenapa 14:21 WIB, cadangan
+    - cron: '53 5 * * *'   # kenapa 14:53 WIB, cadangan
+    - cron: '37 7 * * *'   # kenapa 16:37 WIB, cadangan
   workflow_dispatch:
     inputs:
       story:
@@ -35,17 +50,42 @@ jobs:
     outputs:
       frames: ${{ steps.v.outputs.frames }}
       story: ${{ steps.v.outputs.story }}
+      go: ${{ steps.plan.outputs.go == '1' && steps.v.outputs.skip == '0' && '1' || '0' }}
+      publish_at: ${{ steps.plan.outputs.publish_at }}
+      slot_day: ${{ steps.plan.outputs.slot_day }}
     steps:
       - uses: actions/checkout@v4
+      - name: Today's slot?
+        id: plan
+        run: |
+          GO=1; PUBLISH_AT=""; SLOT_DAY=""
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            # work from the newest commit: a backup run must see what the first run already uploaded
+            git fetch -q origin "${GITHUB_REF_NAME}" && git reset -q --hard FETCH_HEAD
+            KIND=$(python3 jadwal.py "${{ github.event.schedule }}")
+            PUBLISH_AT=$(python3 jadwal.py --publish "${{ github.event.schedule }}")
+            SLOT_DAY=$(python3 jadwal.py --day "${{ github.event.schedule }}")
+            if [ "$KIND" != "kenapa" ]; then GO=0; echo "Bukan slot hari ini."; fi
+            if [ "$GO" = "1" ] && [ "$(python3 jadwal.py --done kenapa "$SLOT_DAY")" = "1" ]; then
+              GO=0; echo "Video kenapa untuk $SLOT_DAY sudah diunggah, lewati."
+            fi
+          fi
+          echo "go=$GO" >> "$GITHUB_OUTPUT"
+          echo "publish_at=$PUBLISH_AT" >> "$GITHUB_OUTPUT"
+          echo "slot_day=$SLOT_DAY" >> "$GITHUB_OUTPUT"
+          echo "Tayang: ${PUBLISH_AT:-langsung}"
       - uses: actions/setup-python@v5
+        if: steps.plan.outputs.go == '1'
         with:
           python-version: '3.11'
-      - run: |
+      - if: steps.plan.outputs.go == '1'
+        run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg
           pip install requests pillow numpy edge-tts
       - name: Narrator voice and timings
         id: v
+        if: steps.plan.outputs.go == '1'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           KOKBEDA_VOICE: ${{ vars.SEMESTA_VOICE }}
@@ -53,8 +93,10 @@ jobs:
         run: |
           ARGS=""
           if [ -n "${{ inputs.story }}" ]; then ARGS="--story ${{ inputs.story }}"; fi
+          if [ "${{ github.event_name }}" = "schedule" ]; then ARGS="--auto"; fi
           python tigad/kenapa3d_run.py suara k3d $ARGS
       - uses: actions/upload-artifact@v4
+        if: steps.plan.outputs.go == '1' && steps.v.outputs.skip == '0'
         with:
           name: suara
           path: k3d
@@ -62,7 +104,7 @@ jobs:
 
   render:
     needs: suara
-    if: ${{ !inputs.suara_saja }}
+    if: ${{ !inputs.suara_saja && needs.suara.outputs.go == '1' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 300
     strategy:
@@ -150,7 +192,12 @@ jobs:
         env:
           YOUTUBE_TOKEN_JSON_SEMESTA: ${{ secrets.YOUTUBE_TOKEN_JSON_SEMESTA }}
           SEMESTA_PRIVACY: ${{ vars.SEMESTA_PRIVACY }}
-        run: python tigad/kenapa3d_run.py unggah k3d k3d/kenapa3d.mp4
+          PUBLISH_AT: ${{ needs.suara.outputs.publish_at }}
+          SLOT_DAY: ${{ needs.suara.outputs.slot_day }}
+        run: |
+          # take the newest state (other videos may have posted during the render) so the commit does not clash
+          git fetch -q origin "${GITHUB_REF_NAME}" && git reset -q --hard FETCH_HEAD
+          python tigad/kenapa3d_run.py unggah k3d k3d/kenapa3d.mp4
       - name: Commit state
         if: ${{ !inputs.no_upload }}
         run: |

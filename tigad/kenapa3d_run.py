@@ -39,6 +39,13 @@ def suara(args):
         story = next(s for s in bank if s["id"] == args.story)
     else:
         left = [s for s in bank if s["id"] in CERITA and s["id"] not in state.get("used", [])]
+        if not left and args.auto:
+            # a scheduled run never reposts a story: no new 3D story means no video today
+            log("(info) Semua cerita 3D sudah tayang, slot ini dilewati.")
+            if os.environ.get("GITHUB_OUTPUT"):
+                with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+                    f.write("skip=1\n")
+            return
         story = random.Random(n * 7919 + 53).choice(left or [s for s in bank if s["id"] in CERITA])
     log("cerita:", story["id"], "|", story["judul"])
     scenes = kn.build_script(story, n * 31 + len(story["id"]))
@@ -67,7 +74,7 @@ def suara(args):
     log(f"total {timing['total']:.1f} s, {nf} frame")
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a") as f:
-            f.write(f"frames={nf}\nstory={story['id']}\n")
+            f.write(f"frames={nf}\nstory={story['id']}\nskip=0\n")
 
 
 def gabung(args):
@@ -131,6 +138,7 @@ def main():
     p.add_argument("dir")
     p.add_argument("--story")
     p.add_argument("--silent", action="store_true")
+    p.add_argument("--auto", action="store_true")
     p = sub.add_parser("gabung")
     p.add_argument("dir")
     p.add_argument("frames")
