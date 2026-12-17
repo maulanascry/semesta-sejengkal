@@ -19,20 +19,14 @@ import time
 import requests
 
 API = "https://generativelanguage.googleapis.com/v1beta"
+# Short English directions: the TTS models follow them and do not read them out (long Indonesian directions
+# were sometimes read aloud along with the line). The line itself stays Indonesian.
 STYLE = {
-    "happy": ("Bacakan seperti pendongeng YouTube Shorts yang santai, hangat dan ekspresif, kayak lagi cerita seru ke "
-              "teman. Tempo agak cepat, intonasi naik turun, jangan datar dan jangan kaku"),
-    "mikir": ("Bacakan seperti pendongeng YouTube Shorts yang santai dan hangat, nadanya bikin penasaran lalu akrab "
-              "waktu mengajak penonton memilih. Jangan datar dan jangan kaku"),
-    # Kata Mbah Wowo (mbahwowo.py): an old sage speaking a made-up language, and his cheerful translator
-    "mbah": ("Ucapkan seperti kakek sakti yang serius, dramatis dan penuh wibawa, suara berat dan agak serak, pelan, "
-             "dengan jeda dan penekanan kocak. Kata-katanya memang bahasa karangan, baca saja bunyinya dengan yakin"),
-    # Parodi Pulau (tetangga.py): the same young narrator, telling a silly story with comic timing
-    "lucu": ("Bacakan seperti pendongeng YouTube Shorts yang kocak dan santai, kayak lagi cerita gosip lucu ke teman. "
-             "Kasih jeda dramatis sebelum 'tapi tunggu dulu' dan sebelum lucunya. Tempo agak cepat, ekspresif, "
-             "jangan datar dan jangan kaku"),
-    "arti": ("Bacakan seperti penerjemah muda yang santai, ceria dan agak geli, kayak lagi ngasih tahu fakta seru ke "
-             "teman. Tempo agak cepat, jangan datar dan jangan kaku"),
+    "happy": "Say this in Indonesian like a warm, lively YouTube Shorts storyteller, fairly fast, never flat",
+    "mikir": "Say this in Indonesian like a warm storyteller who makes the listener curious, never flat",
+    "mbah": "Say this like a grave, dramatic old sage with a deep raspy voice, slow, with comic pauses",
+    "lucu": "Say this in Indonesian like a funny, relaxed storyteller sharing gossip, fairly fast, expressive",
+    "arti": "Say this in Indonesian like a cheerful young translator sharing a fun fact, fairly fast",
 }
 # a different voice for some moods (Gemini voice, edge-tts voice); other moods use the default voices
 MOOD_VOICE = {
@@ -68,34 +62,26 @@ def _models(key):
     return list(dict.fromkeys(found + ["gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts"]))
 
 
-_FORM = {"first": "sistem"}     # the request form that last worked
-
-
 def _expected(text, mood):
     """About how long a lively narrator takes for this line, in seconds."""
     w = len(text.split())
     stops = len(re.findall(r"[.!?]", text)) + 0.5 * text.count(",") + 0.5 * text.count("...")
-    t = w / 2.6 + 0.35 * stops
+    t = w / 2.2 + 0.35 * stops
     return t * (1.5 if mood == "mbah" else 1.0)
 
 
 def _gemini_line(text, mood, out_mp3, key, models):
-    """One line of Gemini speech. The style goes in as a system instruction where the model takes one, so it
-    is never read out; a take far longer than the line needs (the instruction read aloud, or a sleepy reading)
-    is thrown away and tried again another way."""
+    """One line of Gemini speech. A take far longer than the line needs (the direction read aloud, or a sleepy
+    reading) is thrown away and tried again; after a few bad takes the caller falls back to edge-tts."""
     voice = MOOD_VOICE.get(mood, (os.environ.get("SEMESTA_TTS_VOICE") or "Achird",))[0]
     style = STYLE.get(mood, STYLE["happy"])
     cfg = {"responseModalities": ["AUDIO"],
            "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}
-    forms = [("sistem", {"systemInstruction": {"parts": [{"text": style + "."}]},
-                         "contents": [{"parts": [{"text": text}]}], "generationConfig": cfg}),
-             ("gabung", {"contents": [{"parts": [{"text": f"{style}:\n{text}"}]}], "generationConfig": cfg})]
-    if _FORM["first"] != forms[0][0]:
-        forms.reverse()
-    limit = max(3.0, _expected(text, mood) * 1.7)
+    forms = [("arah", {"contents": [{"parts": [{"text": f"{style}: {text}"}]}], "generationConfig": cfg})]
+    limit = max(3.0, _expected(text, mood) * 1.6)
     last = None
-    for attempt in range(3):
-        for model in list(models):
+    for attempt in range(2):
+        for model in list(models)[:2]:
             for form, body in forms:
                 try:
                     res = requests.post(f"{API}/models/{model}:generateContent?key={key}", json=body, timeout=180)
@@ -124,7 +110,6 @@ def _gemini_line(text, mood, out_mp3, key, models):
                         continue
                     log(f"  {model}/{form} {dur:.1f} s: {text[:50]}")
                     models[:] = [model] + [m for m in models if m != model]
-                    _FORM["first"] = form
                     return
                 except Exception as ex:
                     last = f"{model}/{form}: {ex}"
