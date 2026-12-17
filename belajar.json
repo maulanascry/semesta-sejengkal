@@ -7,8 +7,8 @@
    "publik": true,
    "terbit": "2026-12-16T20:33",
    "jam": "20:33",
-   "umur": 23.6,
-   "tonton": 336,
+   "umur": 27.7,
+   "tonton": 346,
    "suka": 2,
    "komentar": 3
   },
@@ -19,9 +19,9 @@
    "publik": true,
    "terbit": "2026-12-17T18:07",
    "jam": "18:07",
-   "umur": 2.1,
-   "tonton": 293,
-   "suka": 3,
+   "umur": 6.1,
+   "tonton": 1024,
+   "suka": 6,
    "komentar": 4
   },
   "QjIZkARwuBE": {
@@ -31,8 +31,8 @@
    "publik": true,
    "terbit": "2026-12-17T16:03",
    "jam": "16:03",
-   "umur": 4.1,
-   "tonton": 424,
+   "umur": 8.2,
+   "tonton": 554,
    "suka": 7,
    "komentar": 1
   },
@@ -43,8 +43,8 @@
    "publik": true,
    "terbit": "2026-12-17T13:37",
    "jam": "13:37",
-   "umur": 6.6,
-   "tonton": 32,
+   "umur": 10.6,
+   "tonton": 37,
    "suka": 1,
    "komentar": 1
   }
@@ -52,5 +52,5 @@
  "rencana": {},
  "alasan": {},
  "parodi_laris": [],
- "diperbarui": "2026-12-17T20:11"
+ "diperbarui": "2026-12-18T00:12"
 }
