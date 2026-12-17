@@ -62,6 +62,9 @@ def _models(key):
     return list(dict.fromkeys(found + ["gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts"]))
 
 
+_HABIS = set()      # models whose quota ran out during this run
+
+
 def _expected(text, mood):
     """About how long a lively narrator takes for this line, in seconds."""
     w = len(text.split())
@@ -81,14 +84,16 @@ def _gemini_line(text, mood, out_mp3, key, models):
     limit = max(3.0, _expected(text, mood) * 1.6)
     last = None
     for attempt in range(2):
-        for model in list(models)[:2]:
+        for model in [m for m in models if m not in _HABIS]:
             for form, body in forms:
                 try:
                     res = requests.post(f"{API}/models/{model}:generateContent?key={key}", json=body, timeout=180)
                     if res.status_code != 200:
                         last = f"{model}/{form}: HTTP {res.status_code} {res.text[:160]}"
-                        if res.status_code == 429:
-                            time.sleep(20 + attempt * 15)
+                        if res.status_code == 429 and "quota" in res.text.lower():
+                            _HABIS.add(model)        # this model's quota is used up today: try the next model
+                        elif res.status_code == 429:
+                            time.sleep(15)
                         continue
                     part = res.json()["candidates"][0]["content"]["parts"][0]["inlineData"]
                     pcm = base64.b64decode(part["data"])

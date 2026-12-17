@@ -30,7 +30,7 @@ env:
 
 jobs:
   suara:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     outputs:
       frames: ${{ steps.v.outputs.frames }}
@@ -63,7 +63,7 @@ jobs:
   render:
     needs: suara
     if: ${{ !inputs.suara_saja }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 300
     strategy:
       fail-fast: true
@@ -79,6 +79,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq blender xvfb
+          blender --version | head -1
       - name: Render this part of the frames
         run: |
           N=${{ needs.suara.outputs.frames }}
@@ -90,10 +91,13 @@ jobs:
           echo "frame $A-$B dari $N"
           if [ $A -le $N ]; then
             xvfb-run -a -s "-screen 0 1280x1024x24" blender -b --factory-startup -P tigad/kenapa3d.py -- \
-              k3d/waktu.json frames 720 1280 dari$A-$B | grep -E "^Saved|Error|Traceback" || true
+              k3d/waktu.json frames 720 1280 dari$A-$B > blender.log 2>&1 || { tail -40 blender.log; exit 1; }
+            grep -E "Error|Traceback" blender.log | head -20 || true
           fi
           mkdir -p frames
-          ls frames | wc -l
+          GOT=$(ls frames | wc -l)
+          echo "jadi $GOT frame"
+          if [ $A -le $N ] && [ "$GOT" -lt $(( B - A + 1 )) ]; then tail -40 blender.log; exit 1; fi
       - uses: actions/upload-artifact@v4
         with:
           name: frame-${{ matrix.part }}
@@ -103,7 +107,7 @@ jobs:
 
   gabung:
     needs: [suara, render]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
