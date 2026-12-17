@@ -300,17 +300,8 @@ def person(name, look, loc=(0, 0, 0), facing=0.0, size=1.22):
     elif hat == "kerudung":
         col = (60, 150, 100)
         # a hood around the face, open at the front, falling over the shoulders
-        hood = ball(name + ".kerudung", 0.34, (0, 0.04, 1.17), col, (1.0, 0.95, 1.05), neck, rough=0.85, seg=48)
-        cut = _new(bpy.ops.mesh.primitive_uv_sphere_add, segments=48, ring_count=24, radius=0.27,
-                   location=(0, -0.2, 1.13))
-        cut.scale = (0.95, 0.8, 1.02)
-        cut.display_type = "WIRE"
-        cut.hide_render = True
-        bo = hood.modifiers.new("buka", "BOOLEAN")
-        bo.object = cut
-        bo.operation = "DIFFERENCE"
-        hood.modifiers.move(len(hood.modifiers) - 1, 0)
-        keep(cut, neck)
+        # a hood that sits behind the face: the face pokes out of it, so there is no cut edge to flicker
+        ball(name + ".kerudung", 0.345, (0, 0.13, 1.18), col, (1.0, 0.95, 1.05), neck, rough=0.85, seg=48)
         cyl(name + ".jilbab", 0.36, 0.3, (0, 0.02, 0.83), col, chest, r2=0.2, rough=0.85, bevel=0.03)
     elif hat == "sanggul":
         ball(name + ".rambut", 0.31, (0, 0.03, 1.2), (30, 24, 22), (1.02, 1.0, 0.95), neck)

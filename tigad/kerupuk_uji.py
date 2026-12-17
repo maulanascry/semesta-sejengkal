@@ -189,7 +189,10 @@ sc.frame_start, sc.frame_end = A0, C1
 os.makedirs(OUT, exist_ok=True)
 sc.render.filepath = os.path.join(OUT, "")
 if len(argv) > 3 and argv[3].startswith("dari"):     # carry on a render from this frame
-    sc.frame_start = int(argv[3][4:])
+    a, _, b = argv[3][4:].partition("-")
+    sc.frame_start = int(a)
+    if b:
+        sc.frame_end = int(b)
     bpy.ops.render.render(animation=True)
 elif len(argv) > 3:                       # only some frames, for a quick look
     for f in map(int, argv[3].split(",")):
