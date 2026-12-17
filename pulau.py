@@ -611,6 +611,33 @@ def count_votes(yt, video_id, options):
     return tally
 
 
+PILIHAN = os.path.join(HERE, "kejadian_berikutnya.txt")
+
+
+def pilihan_sendiri():
+    """The owner's own choice for the next episode, written in kejadian_berikutnya.txt on GitHub.
+    Lines starting with # are help text. Returns a VOTE key, or None when the file is empty or unclear."""
+    if not os.path.exists(PILIHAN):
+        return None
+    for line in open(PILIHAN, encoding="utf-8"):
+        t = line.split("#", 1)[0].strip().lower().replace("_", " ")
+        if not t:
+            continue
+        for k, (_, label) in VOTE.items():
+            if t in (k.replace("_", " "), label.lower()) or any(w == t for w in VOTE_WORDS.get(k, [])):
+                return k
+        log(f"(info) isi kejadian_berikutnya.txt tidak dikenal: {t!r}, pakai voting komentar")
+        return None
+    return None
+
+
+PILIHAN_KOSONG = """# Tulis SATU kejadian di baris paling bawah file ini, lalu Commit.
+# Episode pulau berikutnya akan memakai kejadian itu, bukan hasil voting komentar.
+# Sesudah dipakai, file ini kembali kosong dengan sendirinya.
+# Pilihan: banjir, kemarau, pendatang, badai, panen raya
+"""
+
+
 def pick_event(st, yt, rnd):
     last = st.get("last_video") or {}
     options = last.get("vote") or []
@@ -736,6 +763,10 @@ def main():
     else:
         st = old
     event, tally = args.event, {}
+    sendiri = pilihan_sendiri() if event is None and st.get("episode", 0) > 0 else None
+    if sendiri:
+        event, tally = sendiri, {sendiri: 1}
+        log(f"kejadian dipilih sendiri lewat kejadian_berikutnya.txt: {event}")
     if event is None and st.get("episode", 0) > 0:
         event, tally = pick_event(st, yt, random.Random(st["seed"] * 7 + st["episode"]))
         log(f"kejadian dari komentar: {event} {tally}")
@@ -778,6 +809,9 @@ def main():
     st.setdefault("history", []).append({"episode": record["episode"], "video_id": vid, "event": event,
                                          "tally": tally})
     ps.save(st, STATE)
+    if sendiri:
+        with open(PILIHAN, "w", encoding="utf-8") as f:
+            f.write(PILIHAN_KOSONG)
     promosi.episode(yt, vid, out, thumb_hook(scenes, record),
                     vote_text([] if st.get("season_over") else vote_keys), WORK)
     return 0

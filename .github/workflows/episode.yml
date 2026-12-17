@@ -179,7 +179,7 @@ jobs:
         run: |
           git config user.name "Semesta Sejengkal Bot"
           git config user.email "bot@semesta.local"
-          for f in pulau_state.json fakta_state.json tetangga_state.json kenapa_state.json komentar_antre.json unggahan.json; do
+          for f in kejadian_berikutnya.txt pulau_state.json fakta_state.json tetangga_state.json kenapa_state.json komentar_antre.json unggahan.json; do
             if [ -f "$f" ]; then git add "$f"; fi
           done
           if git diff --staged --quiet; then exit 0; fi

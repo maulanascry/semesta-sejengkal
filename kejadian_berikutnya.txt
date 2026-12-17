@@ -1,0 +1,4 @@
+# Tulis SATU kejadian di baris paling bawah file ini, lalu Commit.
+# Episode pulau berikutnya akan memakai kejadian itu, bukan hasil voting komentar.
+# Sesudah dipakai, file ini kembali kosong dengan sendirinya.
+# Pilihan: banjir, kemarau, pendatang, badai, panen raya
