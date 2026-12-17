@@ -28,10 +28,13 @@ STYLE = {
     "lucu": "Say this in Indonesian like a funny, relaxed storyteller sharing gossip, fairly fast, expressive",
     "arti": "Say this in Indonesian like a cheerful young translator sharing a fun fact, fairly fast",
 }
-# a different voice for some moods (Gemini voice, edge-tts voice); other moods use the default voices
+# a different voice for some moods (Gemini voice, edge-tts voice); other moods use the default voices.
+# 17 Dec 2026, the owner: narrators are male only (the female voice sounded stiff), so the translator
+# ("arti") and the funny narrator ("lucu") use the main male narrator too.
+NARRATOR = os.environ.get("SEMESTA_TTS_VOICE") or "Achird"
 MOOD_VOICE = {
     "mbah": (os.environ.get("MBAH_WOWO_VOICE") or "Algenib", "id-ID-ArdiNeural"),
-    "arti": (os.environ.get("MBAH_WOWO_ARTI_VOICE") or "Aoede", "id-ID-GadisNeural"),
+    "arti": (os.environ.get("MBAH_WOWO_ARTI_VOICE") or NARRATOR, "id-ID-ArdiNeural"),
 }
 MOOD_VOICE["lucu"] = MOOD_VOICE["arti"]
 
@@ -78,7 +81,7 @@ def _expected(text, mood):
 def _gemini_line(text, mood, out_mp3, key, models):
     """One line of Gemini speech. A take far longer than the line needs (the direction read aloud, or a sleepy
     reading) is thrown away and tried again; after a few bad takes the caller falls back to edge-tts."""
-    voice = MOOD_VOICE.get(mood, (os.environ.get("SEMESTA_TTS_VOICE") or "Achird",))[0]
+    voice = MOOD_VOICE.get(mood, (NARRATOR,))[0]
     style = STYLE.get(mood, STYLE["happy"])
     cfg = {"responseModalities": ["AUDIO"],
            "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}
