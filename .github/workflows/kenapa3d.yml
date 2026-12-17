@@ -63,7 +63,7 @@ jobs:
   render:
     needs: suara
     if: ${{ !inputs.suara_saja }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 300
     strategy:
       fail-fast: true
@@ -75,21 +75,12 @@ jobs:
         with:
           name: suara
           path: k3d
-      - name: Blender 4.0.2 (the version the scenes are made for)
-        uses: actions/cache@v4
-        with:
-          path: ~/blender
-          key: blender-4.0.2-linux-x64
-      - name: Install Blender
+      - name: Install Blender 4.0 (Ubuntu 24.04's own package, the version the scenes are made for)
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq xvfb libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6
-          if [ ! -x ~/blender/blender ]; then
-            curl -fsSL https://download.blender.org/release/Blender4.0/blender-4.0.2-linux-x64.tar.xz -o /tmp/b.tar.xz
-            mkdir -p ~/blender && tar -xJf /tmp/b.tar.xz -C ~/blender --strip-components=1
-          fi
-          echo "$HOME/blender" >> "$GITHUB_PATH"
-          ~/blender/blender --version | head -1
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft*.sources
+          sudo apt-get update -qq || true
+          sudo apt-get install -y -qq blender xvfb
+          blender --version | head -1
       - name: Render this part of the frames
         run: |
           N=${{ needs.suara.outputs.frames }}
