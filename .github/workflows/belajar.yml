@@ -1,0 +1,43 @@
+name: Semesta Sejengkal (belajar dari penonton)
+
+# Once a day, 23:37 WIB: read the views, likes and comments of every video, plan the air times for the next
+# two days (belajar.json) and write LAPORAN_PENONTON.md. The upload runs read the plan; see belajar.py.
+on:
+  schedule:
+    - cron: '37 16 * * *'   # 23:37 WIB
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: belajar
+  cancel-in-progress: false
+
+jobs:
+  belajar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install Python packages
+        run: pip install -q google-api-python-client google-auth requests
+      - name: Read the numbers and plan
+        env:
+          YOUTUBE_TOKEN_JSON_SEMESTA: ${{ secrets.YOUTUBE_TOKEN_JSON_SEMESTA }}
+        run: python belajar.py
+      - name: Save the plan and the report
+        run: |
+          git config user.name "Semesta Sejengkal Bot"
+          git config user.email "bot@semesta.local"
+          git add belajar.json LAPORAN_PENONTON.md
+          if git diff --staged --quiet; then exit 0; fi
+          git commit -m "chore: belajar dari penonton"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push && exit 0
+            sleep 7
+          done
+          exit 1

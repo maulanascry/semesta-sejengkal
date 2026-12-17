@@ -88,17 +88,24 @@ jobs:
           if [ "$KIND" = "kenapa" ] && [ ! -f kenapa.py ]; then KIND=none; fi
           PUBLISH_AT=""
           SLOT_DAY=""
+          MARK=""
           if [ "${{ github.event_name }}" = "schedule" ]; then
-            # work from the newest commit: a backup run must see what the first run already uploaded
+            # work from the newest commit: a backup run must see what the first run already uploaded,
+            # and every run must see the plan belajar.py wrote (belajar.json)
             git fetch -q origin "${GITHUB_REF_NAME}" && git reset -q --hard FETCH_HEAD
+            KIND=$(python3 jadwal.py "${{ github.event.schedule }}")
+            if [ "$KIND" = "fakta" ] && [ ! -f mbahwowo.py ]; then KIND=none; fi
+            if [ "$KIND" = "parodi" ] && [ ! -f tetangga.py ]; then KIND=none; fi
             PUBLISH_AT=$(python3 jadwal.py --publish "${{ github.event.schedule }}")
             SLOT_DAY=$(python3 jadwal.py --day "${{ github.event.schedule }}")
-            if [ "$KIND" != "none" ] && [ "$(python3 jadwal.py --done "$KIND" "$SLOT_DAY")" = "1" ]; then
-              echo "Video $KIND untuk $SLOT_DAY sudah diunggah, lewati."
+            MARK=$(python3 jadwal.py --mark "${{ github.event.schedule }}")
+            if [ "$KIND" != "none" ] && [ "$(python3 jadwal.py --done "$MARK" "$SLOT_DAY")" = "1" ]; then
+              echo "Video $MARK untuk $SLOT_DAY sudah diunggah, lewati."
               KIND=none
             fi
           fi
           echo "kind=$KIND" >> "$GITHUB_OUTPUT"
+          echo "mark=$MARK" >> "$GITHUB_OUTPUT"
           echo "publish_at=$PUBLISH_AT" >> "$GITHUB_OUTPUT"
           echo "slot_day=$SLOT_DAY" >> "$GITHUB_OUTPUT"
           echo "Tayang: ${PUBLISH_AT:-langsung}"
@@ -128,6 +135,7 @@ jobs:
           SEMESTA_TTS_VOICE: ${{ vars.SEMESTA_TTS_VOICE }}
           PUBLISH_AT: ${{ steps.plan.outputs.publish_at }}
           SLOT_DAY: ${{ steps.plan.outputs.slot_day }}
+          SLOT_MARK: ${{ steps.plan.outputs.mark }}
         shell: bash
         run: |
           ARGS=""

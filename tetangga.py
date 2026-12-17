@@ -145,6 +145,11 @@ def write_story(state, bank, rnd):
     used = [h.get("judul") for h in state.get("history", [])][-40:] + [s["judul"] for s in bank]
     prompt = PROMPT.format(used="; ".join(used), rupa=json.dumps(RUPA, ensure_ascii=False), benda=" ".join(BENDA),
                            contoh=json.dumps(rnd.choice(bank), ensure_ascii=False))
+    laris = _laris()
+    if laris:
+        # belajar.py lists the parodies most people watched; Gemini learns the kind of idea, not the story
+        prompt += ("\nJudul parodi kita yang paling banyak ditonton sejauh ini: " + "; ".join(laris) +
+                   ". Pelajari jenis ide dan kekonyolannya yang disukai penonton, tapi jangan mengulang ceritanya.\n")
     for attempt in range(3):
         try:
             s = check_story(kokbeda.gemini(prompt, key, temperature=1.0))
@@ -154,6 +159,14 @@ def write_story(state, bank, rnd):
         except Exception as e:                      # bad shape or Gemini down: try again, then use the bank
             log(f"(info) cerita Gemini ditolak ({attempt + 1}/3): {e}")
     return None
+
+
+def _laris():
+    try:
+        with open(os.path.join(HERE, "belajar.json"), encoding="utf-8") as f:
+            return [str(j)[:60] for j in (json.load(f).get("parodi_laris") or [])][:3]
+    except (OSError, ValueError):
+        return []
 
 
 def pick_story(state, bank, rnd):

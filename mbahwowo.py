@@ -610,7 +610,20 @@ def pick_set(state, sets, rnd):
     left = [s for s in sets if s["id"] not in used]
     if not left:                                   # bank finished: start the round again
         state["used"], left = [], list(sets)
+    # belajar.py scores each topic by how many people watched it; 4 times in 5 the topic is picked by that
+    # score, the 5th time at random so new topics still get a try
+    bobot = _bobot_topik()
+    if bobot and rnd.random() < 0.8:
+        return rnd.choices(left, weights=[bobot.get(s.get("topik"), 1.0) for s in left])[0]
     return rnd.choice(left)
+
+
+def _bobot_topik():
+    try:
+        with open(os.path.join(HERE, "belajar.json"), encoding="utf-8") as f:
+            return json.load(f).get("fakta_topik") or {}
+    except (OSError, ValueError):
+        return {}
 
 
 def upload(yt, video, fset):

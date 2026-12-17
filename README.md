@@ -31,3 +31,17 @@ Coba tanpa internet dan tanpa suara: `python pulau.py --no-upload --silent`
 
 Secret opsional: `GEMINI_API_KEY` (memoles narasi). Variabel opsional (Settings > Variables): `SEMESTA_PRIVACY`
 (`public`/`unlisted`/`private`, bawaan `public`), `SEMESTA_VOICE` (bawaan `id-ID-ArdiNeural`).
+
+## Belajar dari penonton
+
+Tiap malam pukul 23:37 WIB, workflow "belajar dari penonton" membaca jumlah tonton, like dan komentar semua
+video, lalu menulis rencana jam tayang dua hari ke depan di `belajar.json`. Hasilnya bisa dibaca di
+`LAPORAN_PENONTON.md`.
+
+- Tiap format dapat jam tayang yang paling ramai sejauh ini. Satu dari lima hari, format itu mencoba jam yang
+  paling jarang dicoba, supaya channel terus belajar.
+- Kalau Mbah Wowo atau Parodi jelas paling ramai, format itu dapat satu video tambahan pada hari itu.
+- Topik Mbah Wowo yang ramai lebih sering dipilih, dan judul Parodi yang paling laris dipakai sebagai contoh
+  untuk cerita baru.
+- Butuh minimal 3 video per format sebelum jamnya diatur. Sebelum itu, jam tayang tetap acak seperti biasa.
+- Hari yang sudah direncanakan tidak pernah berubah.

@@ -11,6 +11,11 @@ unless the run starts after the air time itself, in which case the video goes pu
     python jadwal.py --crons [kind]                   -> prints the cron lines for the workflow (kenapa: kenapa3d.yml)
     python jadwal.py --show [days]                    -> prints the plan for the coming days (WIB)
     python jadwal.py --day "<cron string>"            -> prints the WIB date of the slot this cron wakes for
+    python jadwal.py --mark "<cron string>"           -> prints the mark for unggahan.json (kind, or kind+ for a bonus)
+
+belajar.py, which reads how many people watched each video, writes a plan to belajar.json: the air time of each
+kind for the coming days, and some days one extra (bonus) video of the format that does best. A day with no
+plan uses the old pick below.
 
 A second wake-up (RETRY before air time) renders the slot again when the first run failed or never started.
 Each script calls tandai() right after a successful upload, which writes the kind and slot day to
@@ -28,6 +33,16 @@ LATE_OK = dt.timedelta(minutes=15)  # a run may also start slightly early
 RETRY = dt.timedelta(minutes=95)    # the backup wake-up, when the first run failed or GitHub skipped it
 RETRY_FROM = "2026-12-18"           # first day with backup wake-ups (earlier runs did not mark their uploads)
 DONE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "unggahan.json")
+PLAN = os.path.join(os.path.dirname(os.path.abspath(__file__)), "belajar.json")
+
+
+def rencana(day):
+    """The plan belajar.py wrote for that WIB date: {kind: "HH:MM", "bonus": {"kind": k, "air": "HH:MM"}}."""
+    try:
+        with open(PLAN, encoding="utf-8") as f:
+            return (json.load(f).get("rencana") or {}).get(day.isoformat()) or {}
+    except (OSError, ValueError):
+        return {}
 
 # WIB air times. Odd minutes keep the wake-up off GitHub's top-of-hour queue.
 SLOTS = {
@@ -65,6 +80,9 @@ def pick(kind, day):
     fixed = FIXED.get((kind, day.isoformat()))
     if fixed:
         return SLOTS[kind].index(fixed)
+    planned = rencana(day).get(kind)
+    if planned in SLOTS[kind]:
+        return SLOTS[kind].index(planned)
     n, i = len(SLOTS[kind]), _raw(kind, day)
     prev = _raw(kind, day - dt.timedelta(days=1))
     if i == prev:
@@ -96,6 +114,15 @@ def _slot(cron, now=None):
     return None
 
 
+BONUS_KINDS = ("fakta", "parodi")    # formats that may get a second video a day (episode.yml only)
+
+
+def _bonus(kind, i, day):
+    b = rencana(day).get("bonus") or {}
+    return (kind in BONUS_KINDS and b.get("kind") == kind and b.get("air") in SLOTS[kind]
+            and SLOTS[kind].index(b["air"]) == i and i != pick(kind, day))
+
+
 def kind_for(cron, now=None):
     s = _slot(cron, now)
     if not s:
@@ -103,7 +130,16 @@ def kind_for(cron, now=None):
     kind, i, day, _ = s
     if day.isoformat() < START.get(kind, ""):
         return "none"
-    return kind if i == pick(kind, day) else "none"
+    return kind if i == pick(kind, day) or _bonus(kind, i, day) else "none"
+
+
+def mark_for(cron, now=None):
+    """What unggahan.json records for this slot: the kind, or kind+ for the day's bonus video."""
+    s = _slot(cron, now)
+    if not s:
+        return ""
+    kind, i, day, _ = s
+    return kind + "+" if _bonus(kind, i, day) else kind
 
 
 def publish_at(cron, now=None):
@@ -128,6 +164,7 @@ def done(kind, day):
 def tandai(kind):
     """Mark today's slot of this kind as uploaded (SLOT_DAY comes from the workflow; else today in WIB)."""
     day = os.environ.get("SLOT_DAY") or dt.datetime.now(WIB).date().isoformat()
+    kind = os.environ.get("SLOT_MARK") or kind
     try:
         with open(DONE, encoding="utf-8") as f:
             marks = json.load(f)
@@ -156,8 +193,10 @@ if __name__ == "__main__":
         today = dt.datetime.now(WIB).date()
         for k in range(int(sys.argv[2]) if len(sys.argv) > 2 else 7):
             d = today + dt.timedelta(days=k)
+            b = rencana(d).get("bonus") or {}
             print(d.isoformat(), " ".join(f"{kind} {SLOTS[kind][pick(kind, d)]}" for kind in SLOTS
-                                          if d.isoformat() >= START.get(kind, "")))
+                                          if d.isoformat() >= START.get(kind, "")),
+                  f"bonus {b['kind']} {b['air']}" if b.get("kind") else "")
     elif sys.argv[1:2] == ["--crons"]:
         only = sys.argv[2:3]
         for b, note in ((0, ""), (1, ", cadangan")):
@@ -166,6 +205,8 @@ if __name__ == "__main__":
                     continue
                 for air in airs:
                     print(f"    - cron: '{cron_of(air, leads(kind)[b])}'   # {kind} {air} WIB{note}")
+    elif sys.argv[1:2] == ["--mark"]:
+        print(mark_for(sys.argv[2].strip()))
     elif sys.argv[1:2] == ["--day"]:
         print(slot_day(sys.argv[2].strip()))
     elif sys.argv[1:2] == ["--done"]:
