@@ -772,12 +772,14 @@ def main():
         ps.save(st, os.path.join(WORK, "pulau_state_sample.json"))
         return 0
     vid = upload(yt, out, scenes, record, event, tally, [] if st.get("season_over") else vote_keys)
-    promosi.episode(yt, vid, out, thumb_hook(scenes, record),
-                    vote_text([] if st.get("season_over") else vote_keys), WORK)
+    jadwal.tandai("episode")
+    # save the episode before the thumbnail and comment, so a failure there never repeats this episode
     st["last_video"] = {"id": vid, "vote": [] if st.get("season_over") else vote_keys, "episode": record["episode"]}
     st.setdefault("history", []).append({"episode": record["episode"], "video_id": vid, "event": event,
                                          "tally": tally})
     ps.save(st, STATE)
+    promosi.episode(yt, vid, out, thumb_hook(scenes, record),
+                    vote_text([] if st.get("season_over") else vote_keys), WORK)
     return 0
 
 

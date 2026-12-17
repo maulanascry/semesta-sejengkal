@@ -559,6 +559,7 @@ def main():
     from yt_auth import youtube_client
     yt = youtube_client(token, log=log)
     vid_id = upload(yt, out, story)
+    jadwal.tandai("parodi")
     promosi.parodi(yt, vid_id, vid, story, n, WORK)
     if story.get("sumber") != "gemini":
         state.setdefault("used", []).append(story["id"])

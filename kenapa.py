@@ -362,6 +362,7 @@ def main():
     from yt_auth import youtube_client
     yt = youtube_client(token, log=log)
     vid_id = upload(yt, out, story)
+    jadwal.tandai("kenapa")
     promosi.kenapa(yt, vid_id, vid, story, n, WORK)
     state.setdefault("used", []).append(story["id"])
     state["n"] = n + 1

@@ -10,8 +10,14 @@ unless the run starts after the air time itself, in which case the video goes pu
     python jadwal.py --publish "<cron string>"        -> prints the air time (UTC, RFC 3339) of that slot
     python jadwal.py --crons                          -> prints the cron lines for the workflow
     python jadwal.py --show [days]                    -> prints the plan for the coming days (WIB)
+    python jadwal.py --day "<cron string>"            -> prints the WIB date of the slot this cron wakes for
+
+A second wake-up (RETRY before air time) renders the slot again when the first run failed or never started.
+Each script calls tandai() right after a successful upload, which writes the kind and slot day to
+unggahan.json; the workflow skips a wake-up whose slot is already marked there, so nothing posts twice.
 """
 import datetime as dt
+import json
 import os
 import random
 import sys
@@ -19,6 +25,9 @@ import sys
 WIB = dt.timezone(dt.timedelta(hours=7))
 LEAD = dt.timedelta(hours=3)
 LATE_OK = dt.timedelta(minutes=15)  # a run may also start slightly early
+RETRY = dt.timedelta(minutes=95)    # the backup wake-up, when the first run failed or GitHub skipped it
+RETRY_FROM = "2026-12-18"           # first day with backup wake-ups (earlier runs did not mark their uploads)
+DONE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "unggahan.json")
 
 # WIB air times. Odd minutes keep the wake-up off GitHub's top-of-hour queue.
 SLOTS = {
@@ -32,10 +41,10 @@ FIXED = {}
 START = {"fakta": "2026-12-16", "parodi": "2026-12-16"}
 
 
-def cron_of(air):
-    """Cron (UTC) that wakes the workflow LEAD before a WIB air time."""
+def cron_of(air, lead=LEAD):
+    """Cron (UTC) that wakes the workflow `lead` before a WIB air time."""
     hh, mm = map(int, air.split(":"))
-    t = dt.datetime(2000, 1, 2, hh, mm, tzinfo=WIB) - LEAD
+    t = dt.datetime(2000, 1, 2, hh, mm, tzinfo=WIB) - lead
     t = t.astimezone(dt.timezone.utc)
     return f"{t.minute} {t.hour} * * *"
 
@@ -65,13 +74,16 @@ def _slot(cron, now=None):
     now = (now or dt.datetime.now(dt.timezone.utc)).astimezone(WIB)
     for kind, airs in SLOTS.items():
         for i, air in enumerate(airs):
-            if cron_of(air) != cron:
-                continue
-            # the slot's day is the latest one whose wake-up time has come; runs are late, not early
-            day = now.date()
-            if now < _air_dt(day, air) - LEAD - LATE_OK:
-                day -= dt.timedelta(days=1)
-            return kind, i, day, _air_dt(day, air)
+            for lead in (LEAD, RETRY):
+                if cron_of(air, lead) != cron:
+                    continue
+                # the slot's day is the latest one whose wake-up time has come; runs are late, not early
+                day = now.date()
+                if now < _air_dt(day, air) - lead - LATE_OK:
+                    day -= dt.timedelta(days=1)
+                if lead == RETRY and day.isoformat() < RETRY_FROM:
+                    return None
+                return kind, i, day, _air_dt(day, air)
     return None
 
 
@@ -88,6 +100,34 @@ def kind_for(cron, now=None):
 def publish_at(cron, now=None):
     s = _slot(cron, now)
     return s[3].astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") if s else ""
+
+
+def slot_day(cron, now=None):
+    s = _slot(cron, now)
+    return s[2].isoformat() if s else ""
+
+
+def done(kind, day):
+    """True when this kind's video for that WIB day is already uploaded."""
+    try:
+        with open(DONE, encoding="utf-8") as f:
+            return json.load(f).get(kind) == day
+    except (OSError, ValueError):
+        return False
+
+
+def tandai(kind):
+    """Mark today's slot of this kind as uploaded (SLOT_DAY comes from the workflow; else today in WIB)."""
+    day = os.environ.get("SLOT_DAY") or dt.datetime.now(WIB).date().isoformat()
+    try:
+        with open(DONE, encoding="utf-8") as f:
+            marks = json.load(f)
+    except (OSError, ValueError):
+        marks = {}
+    marks[kind] = day
+    with open(DONE, "w", encoding="utf-8") as f:
+        json.dump(marks, f, indent=1)
+    print("tercatat sudah diunggah:", kind, day, flush=True)
 
 
 def status(privacy):
@@ -110,9 +150,14 @@ if __name__ == "__main__":
             print(d.isoformat(), " ".join(f"{kind} {SLOTS[kind][pick(kind, d)]}" for kind in SLOTS
                                           if d.isoformat() >= START.get(kind, "")))
     elif sys.argv[1:2] == ["--crons"]:
-        for kind, airs in SLOTS.items():
-            for air in airs:
-                print(f"    - cron: '{cron_of(air)}'   # {kind} {air} WIB")
+        for lead, note in ((LEAD, ""), (RETRY, ", cadangan")):
+            for kind, airs in SLOTS.items():
+                for air in airs:
+                    print(f"    - cron: '{cron_of(air, lead)}'   # {kind} {air} WIB{note}")
+    elif sys.argv[1:2] == ["--day"]:
+        print(slot_day(sys.argv[2].strip()))
+    elif sys.argv[1:2] == ["--done"]:
+        print("1" if done(sys.argv[2], sys.argv[3]) else "0")
     elif sys.argv[1:2] == ["--publish"]:
         print(publish_at(sys.argv[2].strip()))
     else:

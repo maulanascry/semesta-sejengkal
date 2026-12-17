@@ -687,6 +687,7 @@ def main():
     from yt_auth import youtube_client
     yt = youtube_client(token, log=log)
     vid_id = upload(yt, out, fset)
+    jadwal.tandai("fakta")
     promosi.fakta(yt, vid_id, fset, WORK)
     state.setdefault("used", []).append(fset["id"])
     state["n"] = state.get("n", 0) + 1

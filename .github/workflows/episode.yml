@@ -3,7 +3,8 @@ name: Semesta Sejengkal (episode harian)
 # Every slot below wakes the workflow 3 hours before an air time; jadwal.py says which slot is today's for
 # the island episode (17:21-20:33 WIB), the fakta unik short (07:11-16:03 WIB) and the Parodi Pulau short
 # (12:51-13:37 or 20:57-22:17 WIB). The video is uploaded private with publishAt, so it airs on time
-# even when GitHub starts the run late.
+# even when GitHub starts the run late. A backup wake-up 95 minutes before air time renders the slot again
+# when the first run failed or GitHub skipped it; unggahan.json says which slots are already uploaded.
 on:
   schedule:
     - cron: '21 7 * * *'   # episode 17:21 WIB
@@ -24,6 +25,24 @@ on:
     - cron: '29 11 * * *'   # parodi 21:29 WIB
     - cron: '53 11 * * *'   # parodi 21:53 WIB
     - cron: '17 12 * * *'   # parodi 22:17 WIB
+    - cron: '46 8 * * *'   # episode 17:21 WIB, cadangan bila yang pertama gagal
+    - cron: '32 9 * * *'   # episode 18:07 WIB, cadangan
+    - cron: '14 10 * * *'   # episode 18:49 WIB, cadangan
+    - cron: '40 10 * * *'   # episode 19:15 WIB, cadangan
+    - cron: '8 11 * * *'   # episode 19:43 WIB, cadangan
+    - cron: '58 11 * * *'   # episode 20:33 WIB, cadangan
+    - cron: '36 22 * * *'   # fakta 07:11 WIB, cadangan
+    - cron: '52 0 * * *'   # fakta 09:27 WIB, cadangan
+    - cron: '6 3 * * *'   # fakta 11:41 WIB, cadangan
+    - cron: '48 3 * * *'   # fakta 12:23 WIB, cadangan
+    - cron: '34 6 * * *'   # fakta 15:09 WIB, cadangan
+    - cron: '28 7 * * *'   # fakta 16:03 WIB, cadangan
+    - cron: '16 4 * * *'   # parodi 12:51 WIB, cadangan
+    - cron: '2 5 * * *'   # parodi 13:37 WIB, cadangan
+    - cron: '22 12 * * *'   # parodi 20:57 WIB, cadangan
+    - cron: '54 12 * * *'   # parodi 21:29 WIB, cadangan
+    - cron: '18 13 * * *'   # parodi 21:53 WIB, cadangan
+    - cron: '42 13 * * *'   # parodi 22:17 WIB, cadangan
     - cron: '45 13 * * *'   # komentar pertama untuk video malam (20:45 WIB)
     - cron: '25 15 * * *'   # komentar pertama untuk parodi malam (22:25 WIB)
   workflow_dispatch:
@@ -68,11 +87,20 @@ jobs:
           if [ "$KIND" = "parodi" ] && [ ! -f tetangga.py ]; then KIND=none; fi
           if [ "$KIND" = "kenapa" ] && [ ! -f kenapa.py ]; then KIND=none; fi
           PUBLISH_AT=""
+          SLOT_DAY=""
           if [ "${{ github.event_name }}" = "schedule" ]; then
+            # work from the newest commit: a backup run must see what the first run already uploaded
+            git fetch -q origin "${GITHUB_REF_NAME}" && git reset -q --hard FETCH_HEAD
             PUBLISH_AT=$(python3 jadwal.py --publish "${{ github.event.schedule }}")
+            SLOT_DAY=$(python3 jadwal.py --day "${{ github.event.schedule }}")
+            if [ "$KIND" != "none" ] && [ "$(python3 jadwal.py --done "$KIND" "$SLOT_DAY")" = "1" ]; then
+              echo "Video $KIND untuk $SLOT_DAY sudah diunggah, lewati."
+              KIND=none
+            fi
           fi
           echo "kind=$KIND" >> "$GITHUB_OUTPUT"
           echo "publish_at=$PUBLISH_AT" >> "$GITHUB_OUTPUT"
+          echo "slot_day=$SLOT_DAY" >> "$GITHUB_OUTPUT"
           echo "Tayang: ${PUBLISH_AT:-langsung}"
           echo "Slot ini: $KIND"
 
@@ -99,6 +127,7 @@ jobs:
           KOKBEDA_VOICE: ${{ vars.SEMESTA_VOICE }}
           SEMESTA_TTS_VOICE: ${{ vars.SEMESTA_TTS_VOICE }}
           PUBLISH_AT: ${{ steps.plan.outputs.publish_at }}
+          SLOT_DAY: ${{ steps.plan.outputs.slot_day }}
         shell: bash
         run: |
           ARGS=""
@@ -150,7 +179,7 @@ jobs:
         run: |
           git config user.name "Semesta Sejengkal Bot"
           git config user.email "bot@semesta.local"
-          for f in pulau_state.json fakta_state.json tetangga_state.json kenapa_state.json komentar_antre.json; do
+          for f in pulau_state.json fakta_state.json tetangga_state.json kenapa_state.json komentar_antre.json unggahan.json; do
             if [ -f "$f" ]; then git add "$f"; fi
           done
           if git diff --staged --quiet; then exit 0; fi
