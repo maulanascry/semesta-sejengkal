@@ -22,7 +22,7 @@ sys.path.insert(0, ROOT)
 sys.path.insert(0, HERE)
 
 FPS = 24
-CERITA = {"kerupuk-mengembang", "bawang-nangis"}      # stories that have their 3D choreography written
+CERITA = {"kerupuk-mengembang", "bawang-nangis", "es-teh-berkeringat"}      # stories that have their 3D choreography written
 
 
 def log(*a):
