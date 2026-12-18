@@ -90,7 +90,31 @@ _ARAH_KATA = {"say", "this", "indonesian", "like", "comedian", "storyteller", "s
               "listener", "punchy", "whisper", "melodramatic", "exasperated", "youtube", "shorts", "attitude",
               "smug", "cocky", "teasing", "gossiping", "translator", "sage", "raspy", "voice", "heartbroken",
               "sobbing", "hyped", "energy", "expressive", "ranting", "slower", "pauses", "never", "flat"}
-CEK_MODEL = ("gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash")
+_CEK = {"models": None, "why": ""}
+
+
+def _cek_models(key):
+    """Text models that can listen to audio: the flash models the key can use, newest first."""
+    if _CEK["models"] is None:
+        found = []
+        try:
+            res = requests.get(f"{API}/models?key={key}&pageSize=200", timeout=30)
+            for m in res.json().get("models", []):
+                name = m.get("name", "").split("/")[-1]
+                low = name.lower()
+                if "generateContent" in m.get("supportedGenerationMethods", []) and "flash" in low and not any(
+                        x in low for x in ("tts", "image", "embedding", "computer", "robotics", "live")):
+                    found.append(name)
+        except Exception as ex:
+            _CEK["why"] = f"daftar model: {ex}"
+
+        def rank(n):
+            v = re.search(r"(\d+(?:\.\d+)?)", n)
+            return (-(float(v.group(1)) if v else 0), "lite" in n, "preview" in n or "exp" in n, len(n))
+
+        found.sort(key=rank)
+        _CEK["models"] = list(dict.fromkeys(found + ["gemini-flash-latest", "gemini-2.5-flash", "gemini-2.0-flash"]))
+    return _CEK["models"]
 
 
 def _bocor(text, mp3, key):
@@ -104,14 +128,21 @@ def _bocor(text, mp3, key):
                  "Output only the transcript."}]}],
         "generationConfig": {"temperature": 0}}
     own = set(re.findall(r"[a-z]+", text.lower()))
-    for model in CEK_MODEL:
+    models = _cek_models(key)
+    for model in list(models)[:5]:
         try:
             res = requests.post(f"{API}/models/{model}:generateContent?key={key}", json=body, timeout=90)
             if res.status_code != 200:
+                _CEK["why"] = f"{model}: HTTP {res.status_code} {res.text[:120]}"
+                if res.status_code in (404, 400) or "quota" in res.text.lower():
+                    models.remove(model)         # this model cannot listen with this key: skip it next time
                 continue
-            said = res.json()["candidates"][0]["content"]["parts"][0].get("text", "")
-        except Exception:
+            parts = res.json()["candidates"][0]["content"]["parts"]
+            said = " ".join(p.get("text", "") for p in parts)
+        except Exception as ex:
+            _CEK["why"] = f"{model}: {ex}"
             continue
+        models[:] = [model] + [m for m in models if m != model]
         words = set(re.findall(r"[a-z]+", said.lower()))
         return sorted((words & _ARAH_KATA) - own)
     return None
@@ -163,7 +194,7 @@ def _gemini_line(text, mood, out_mp3, key, models):
                         log("  suara bocor, ulang:", last)
                         continue
                     if leak is None:
-                        log("  (info) cek ucapan tidak bisa jalan, hanya cek panjang")
+                        log("  (info) cek ucapan tidak bisa jalan, hanya cek panjang:", _CEK["why"][:200])
                     want = _expected(text, mood) * 1.15
                     if dur > want:                   # a slow take: speed it up a little, never more than 1.25x
                         tempo = min(1.25, dur / want)
