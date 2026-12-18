@@ -7,9 +7,9 @@
    "publik": true,
    "terbit": "2026-12-16T20:33",
    "jam": "20:33",
-   "umur": 27.7,
-   "tonton": 346,
-   "suka": 2,
+   "umur": 51.6,
+   "tonton": 380,
+   "suka": 3,
    "komentar": 3
   },
   "k5Uqp0zu6N4": {
@@ -19,9 +19,9 @@
    "publik": true,
    "terbit": "2026-12-17T18:07",
    "jam": "18:07",
-   "umur": 6.1,
-   "tonton": 1024,
-   "suka": 6,
+   "umur": 30.0,
+   "tonton": 1041,
+   "suka": 7,
    "komentar": 4
   },
   "QjIZkARwuBE": {
@@ -31,8 +31,8 @@
    "publik": true,
    "terbit": "2026-12-17T16:03",
    "jam": "16:03",
-   "umur": 8.2,
-   "tonton": 554,
+   "umur": 32.1,
+   "tonton": 719,
    "suka": 7,
    "komentar": 1
   },
@@ -43,14 +43,64 @@
    "publik": true,
    "terbit": "2026-12-17T13:37",
    "jam": "13:37",
-   "umur": 10.6,
-   "tonton": 37,
+   "umur": 34.5,
+   "tonton": 49,
    "suka": 1,
+   "komentar": 1
+  },
+  "NV18WdnI_iU": {
+   "jenis": "episode",
+   "ref": 3,
+   "judul": "Heru melawan! Siapa yang salah? | Semesta Sejengkal Ep 3 #Shorts",
+   "publik": true,
+   "terbit": "2026-12-18T19:15",
+   "jam": "19:15",
+   "umur": 4.9,
+   "tonton": 599,
+   "suka": 4,
+   "komentar": 1
+  },
+  "fF7FK2vyfHQ": {
+   "jenis": "fakta",
+   "ref": "indo2",
+   "judul": "Matanya sebesar otaknya sendiri?! Mbah Wowo serius 😳 #Shorts",
+   "publik": true,
+   "terbit": "2026-12-18T12:23",
+   "jam": "12:23",
+   "umur": 11.7,
+   "tonton": 509,
+   "suka": 3,
+   "komentar": 1
+  },
+  "DqxpsXfgsW8": {
+   "jenis": "parodi",
+   "ref": "ai-mangga-balon",
+   "judul": "Paijo vs Bambang: siapa yang paling ngawur? 😂 #Shorts",
+   "publik": true,
+   "terbit": "2026-12-18T20:57",
+   "jam": "20:57",
+   "umur": 3.2,
+   "tonton": 4,
+   "suka": 0,
+   "komentar": 1
+  },
+  "u3pWPLP8iDY": {
+   "jenis": "kenapa",
+   "ref": "nasi-semalam",
+   "judul": "Kenapa nasi goreng enaknya pakai nasi semalam? Ternyata ini alasannya 🤯 #Shorts",
+   "publik": false,
+   "terbit": "2026-12-18T14:53",
+   "jam": "14:53",
+   "umur": 9.2,
+   "tonton": 1190,
+   "suka": 10,
    "komentar": 1
   }
  },
  "rencana": {},
  "alasan": {},
- "parodi_laris": [],
- "diperbarui": "2026-12-18T00:12"
+ "parodi_laris": [
+  "Nanang diketawain satu kampung... sampai ini terjadi 😂 #Shorts"
+ ],
+ "diperbarui": "2026-12-19T00:07"
 }
