@@ -8,7 +8,7 @@ Env:
   GEMINI_API_KEY        enables Gemini TTS
   SEMESTA_TTS           "gemini" (default when a key is set) or "edge"
   SEMESTA_TTS_VOICE     Gemini prebuilt voice, default "Achird" (friendly male storyteller)
-  SEMESTA_TTS_MODEL     force a model id; default: newest flash TTS model the key can use
+  SEMESTA_TTS_MODEL     force a model id; default: the tested models in TESTED (never a model found by listing)
 """
 import base64
 import os
@@ -61,28 +61,17 @@ def log(*a):
     print(*a, flush=True)
 
 
+# Only TTS models we have listened to. 18 Dec 2026: a newer model found by listing (gemini-3.8-flash-tts) read
+# the English style direction aloud ("Say this in Indonesian like ..."), so models are never picked by listing.
+TESTED = ("gemini-2.5-flash-preview-tts", "gemini-3.1-flash-tts-preview")
+
+
 def _models(key):
     forced = os.environ.get("SEMESTA_TTS_MODEL")
     if forced:
         return [forced]
-    found = []
-    try:
-        res = requests.get(f"{API}/models?key={key}&pageSize=200", timeout=30)
-        for m in res.json().get("models", []):
-            name = m.get("name", "").split("/")[-1]
-            if "tts" in name.lower() and "generateContent" in m.get("supportedGenerationMethods", []):
-                found.append(name)
-    except Exception as ex:
-        log("daftar model TTS gagal:", ex)
-
-    def rank(n):
-        v = re.findall(r"(\d+(?:\.\d+)?)", n)
-        return (("flash" in n) and ("lite" not in n), float(v[0]) if v else 0.0)
-
-    found.sort(key=rank, reverse=True)
-    # tried on 17 Dec 2026: 2.5 flash reads our lines at a lively pace; the newer 3.x models read them slowly
-    first = [m for m in ("gemini-2.5-flash-preview-tts", "gemini-3.1-flash-tts-preview") if m in found or not found]
-    return list(dict.fromkeys(first + found + ["gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts"]))
+    # 17 Dec 2026: 2.5 flash reads our lines at a lively pace; 3.1 reads them slower but cleanly
+    return list(TESTED)
 
 
 _HABIS = set()      # models whose quota ran out during this run
@@ -96,6 +85,38 @@ def _expected(text, mood):
     return t * (1.5 if mood == "mbah" else 1.2 if mood == "sedih" else 1.0)
 
 
+# words from the English directions above; a take whose transcript holds two of them read the direction aloud
+_ARAH_KATA = {"say", "this", "indonesian", "like", "comedian", "storyteller", "sarcastic", "cheeky", "roasting",
+              "listener", "punchy", "whisper", "melodramatic", "exasperated", "youtube", "shorts", "attitude",
+              "smug", "cocky", "teasing", "gossiping", "translator", "sage", "raspy", "voice", "heartbroken",
+              "sobbing", "hyped", "energy", "expressive", "ranting", "slower", "pauses", "never", "flat"}
+CEK_MODEL = ("gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash")
+
+
+def _bocor(text, mp3, key):
+    """Is any English direction spoken in this take? Asks a Gemini text model for a transcript. Returns the
+    leaked words, an empty list when clean, or None when no model could listen (the length check still holds)."""
+    with open(mp3, "rb") as f:
+        audio = base64.b64encode(f.read()).decode()
+    body = {"contents": [{"parts": [
+        {"inlineData": {"mimeType": "audio/mp3", "data": audio}},
+        {"text": "Transcribe exactly every word spoken in this audio, in the language it is spoken. "
+                 "Output only the transcript."}]}],
+        "generationConfig": {"temperature": 0}}
+    own = set(re.findall(r"[a-z]+", text.lower()))
+    for model in CEK_MODEL:
+        try:
+            res = requests.post(f"{API}/models/{model}:generateContent?key={key}", json=body, timeout=90)
+            if res.status_code != 200:
+                continue
+            said = res.json()["candidates"][0]["content"]["parts"][0].get("text", "")
+        except Exception:
+            continue
+        words = set(re.findall(r"[a-z]+", said.lower()))
+        return sorted((words & _ARAH_KATA) - own)
+    return None
+
+
 def _gemini_line(text, mood, out_mp3, key, models):
     """One line of Gemini speech. A take far longer than the line needs (the direction read aloud, or a sleepy
     reading) is thrown away and tried again; after a few bad takes the caller falls back to edge-tts."""
@@ -104,9 +125,9 @@ def _gemini_line(text, mood, out_mp3, key, models):
     cfg = {"responseModalities": ["AUDIO"],
            "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}
     forms = [("arah", {"contents": [{"parts": [{"text": f"{style}: {text}"}]}], "generationConfig": cfg})]
-    limit = max(3.0, _expected(text, mood) * 1.6)
+    limit = max(3.0, _expected(text, mood) * 1.45)
     last = None
-    for attempt in range(2):
+    for attempt in range(3):
         for model in [m for m in models if m not in _HABIS]:
             for form, body in forms:
                 try:
@@ -133,9 +154,16 @@ def _gemini_line(text, mood, out_mp3, key, models):
                     os.remove(raw)
                     dur = _dur(out_mp3)
                     if dur > limit:
-                        last = f"{model}/{form}: {dur:.1f} s untuk baris yang cukup {limit / 1.7:.1f} s"
+                        last = f"{model}/{form}: {dur:.1f} s untuk baris yang cukup {limit / 1.45:.1f} s"
                         log("  suara terlalu panjang, ulang:", last)
                         continue
+                    leak = _bocor(text, out_mp3, key)
+                    if leak and len(leak) >= 2:
+                        last = f"{model}/{form}: arahan bahasa Inggris ikut terbaca ({', '.join(leak[:5])})"
+                        log("  suara bocor, ulang:", last)
+                        continue
+                    if leak is None:
+                        log("  (info) cek ucapan tidak bisa jalan, hanya cek panjang")
                     want = _expected(text, mood) * 1.15
                     if dur > want:                   # a slow take: speed it up a little, never more than 1.25x
                         tempo = min(1.25, dur / want)
