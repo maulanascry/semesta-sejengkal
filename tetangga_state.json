@@ -1,6 +1,6 @@
 {
  "used": [],
- "n": 2,
+ "n": 3,
  "history": [
   {
    "id": "ai-kasur-ban-bekas",
@@ -11,6 +11,12 @@
    "id": "ai-mangga-balon",
    "judul": "Mangga Diikat Balon Pas Angin Kencang",
    "video_id": "DqxpsXfgsW8",
+   "gaya": "3d"
+  },
+  {
+   "id": "ai-cabai-jemur",
+   "judul": "Njemur cabai pakai wajan listrik",
+   "video_id": "jU0NPrqp5HY",
    "gaya": "3d"
   }
  ]
