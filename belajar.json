@@ -7,10 +7,11 @@
    "publik": true,
    "terbit": "2026-12-16T20:33",
    "jam": "20:33",
-   "umur": 51.6,
-   "tonton": 380,
+   "umur": 75.5,
+   "tonton": 381,
    "suka": 3,
-   "komentar": 3
+   "komentar": 3,
+   "nilai": 501
   },
   "k5Uqp0zu6N4": {
    "jenis": "episode",
@@ -19,10 +20,10 @@
    "publik": true,
    "terbit": "2026-12-17T18:07",
    "jam": "18:07",
-   "umur": 30.0,
-   "tonton": 1041,
-   "suka": 7,
-   "komentar": 4
+   "umur": 53.9,
+   "tonton": 1267,
+   "suka": 8,
+   "komentar": 5
   },
   "QjIZkARwuBE": {
    "jenis": "fakta",
@@ -31,8 +32,8 @@
    "publik": true,
    "terbit": "2026-12-17T16:03",
    "jam": "16:03",
-   "umur": 32.1,
-   "tonton": 719,
+   "umur": 56.0,
+   "tonton": 853,
    "suka": 7,
    "komentar": 1
   },
@@ -43,8 +44,8 @@
    "publik": true,
    "terbit": "2026-12-17T13:37",
    "jam": "13:37",
-   "umur": 34.5,
-   "tonton": 49,
+   "umur": 58.4,
+   "tonton": 56,
    "suka": 1,
    "komentar": 1
   },
@@ -55,10 +56,10 @@
    "publik": true,
    "terbit": "2026-12-18T19:15",
    "jam": "19:15",
-   "umur": 4.9,
-   "tonton": 599,
+   "umur": 28.8,
+   "tonton": 1006,
    "suka": 4,
-   "komentar": 1
+   "komentar": 2
   },
   "fF7FK2vyfHQ": {
    "jenis": "fakta",
@@ -67,8 +68,8 @@
    "publik": true,
    "terbit": "2026-12-18T12:23",
    "jam": "12:23",
-   "umur": 11.7,
-   "tonton": 509,
+   "umur": 35.7,
+   "tonton": 547,
    "suka": 3,
    "komentar": 1
   },
@@ -79,9 +80,9 @@
    "publik": true,
    "terbit": "2026-12-18T20:57",
    "jam": "20:57",
-   "umur": 3.2,
-   "tonton": 4,
-   "suka": 0,
+   "umur": 27.1,
+   "tonton": 1222,
+   "suka": 11,
    "komentar": 1
   },
   "u3pWPLP8iDY": {
@@ -91,16 +92,55 @@
    "publik": false,
    "terbit": "2026-12-18T14:53",
    "jam": "14:53",
-   "umur": 9.2,
-   "tonton": 1190,
+   "umur": 33.2,
+   "tonton": 1191,
    "suka": 10,
+   "komentar": 1
+  },
+  "5MOpTPGMNRg": {
+   "jenis": "episode",
+   "ref": 4,
+   "judul": "Hari ke-98: Tono melawan! | Semesta Sejengkal Ep 4 #Shorts",
+   "publik": true,
+   "terbit": "2026-12-19T17:21",
+   "jam": "17:21",
+   "umur": 6.7,
+   "tonton": 736,
+   "suka": 4,
+   "komentar": 1
+  },
+  "jU0NPrqp5HY": {
+   "jenis": "parodi",
+   "ref": "ai-cabai-jemur",
+   "judul": "Semua bilang Slamet bodoh. Lihat akhirnya 😂 #Shorts",
+   "publik": true,
+   "terbit": "2026-12-19T21:53",
+   "jam": "21:53",
+   "umur": 2.2,
+   "tonton": 145,
+   "suka": 1,
    "komentar": 1
   }
  },
- "rencana": {},
- "alasan": {},
+ "rencana": {
+  "2026-12-21": {
+   "episode": "19:15"
+  },
+  "2026-12-22": {
+   "episode": "19:15"
+  }
+ },
+ "alasan": {
+  "2026-12-21": {
+   "episode": "terbaik"
+  },
+  "2026-12-22": {
+   "episode": "terbaik"
+  }
+ },
  "parodi_laris": [
+  "Paijo vs Bambang: siapa yang paling ngawur? 😂 #Shorts",
   "Nanang diketawain satu kampung... sampai ini terjadi 😂 #Shorts"
  ],
- "diperbarui": "2026-12-19T00:07"
+ "diperbarui": "2026-12-20T00:03"
 }
