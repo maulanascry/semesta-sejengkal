@@ -7,8 +7,8 @@
    "publik": true,
    "terbit": "2026-12-16T20:33",
    "jam": "20:33",
-   "umur": 75.5,
-   "tonton": 381,
+   "umur": 99.9,
+   "tonton": 385,
    "suka": 3,
    "komentar": 3,
    "nilai": 501
@@ -20,10 +20,11 @@
    "publik": true,
    "terbit": "2026-12-17T18:07",
    "jam": "18:07",
-   "umur": 53.9,
-   "tonton": 1267,
+   "umur": 78.3,
+   "tonton": 1272,
    "suka": 8,
-   "komentar": 5
+   "komentar": 5,
+   "nilai": 1502
   },
   "QjIZkARwuBE": {
    "jenis": "fakta",
@@ -32,10 +33,11 @@
    "publik": true,
    "terbit": "2026-12-17T16:03",
    "jam": "16:03",
-   "umur": 56.0,
-   "tonton": 853,
+   "umur": 80.4,
+   "tonton": 856,
    "suka": 7,
-   "komentar": 1
+   "komentar": 1,
+   "nilai": 956
   },
   "CDJmQO66Xo8": {
    "jenis": "parodi",
@@ -44,10 +46,11 @@
    "publik": true,
    "terbit": "2026-12-17T13:37",
    "jam": "13:37",
-   "umur": 58.4,
-   "tonton": 56,
+   "umur": 82.8,
+   "tonton": 58,
    "suka": 1,
-   "komentar": 1
+   "komentar": 1,
+   "nilai": 98
   },
   "NV18WdnI_iU": {
    "jenis": "episode",
@@ -56,9 +59,9 @@
    "publik": true,
    "terbit": "2026-12-18T19:15",
    "jam": "19:15",
-   "umur": 28.8,
-   "tonton": 1006,
-   "suka": 4,
+   "umur": 53.2,
+   "tonton": 1174,
+   "suka": 5,
    "komentar": 2
   },
   "fF7FK2vyfHQ": {
@@ -68,8 +71,8 @@
    "publik": true,
    "terbit": "2026-12-18T12:23",
    "jam": "12:23",
-   "umur": 35.7,
-   "tonton": 547,
+   "umur": 60.1,
+   "tonton": 566,
    "suka": 3,
    "komentar": 1
   },
@@ -80,8 +83,8 @@
    "publik": true,
    "terbit": "2026-12-18T20:57",
    "jam": "20:57",
-   "umur": 27.1,
-   "tonton": 1222,
+   "umur": 51.5,
+   "tonton": 1237,
    "suka": 11,
    "komentar": 1
   },
@@ -92,8 +95,8 @@
    "publik": false,
    "terbit": "2026-12-18T14:53",
    "jam": "14:53",
-   "umur": 33.2,
-   "tonton": 1191,
+   "umur": 57.6,
+   "tonton": 1188,
    "suka": 10,
    "komentar": 1
   },
@@ -104,10 +107,10 @@
    "publik": true,
    "terbit": "2026-12-19T17:21",
    "jam": "17:21",
-   "umur": 6.7,
-   "tonton": 736,
-   "suka": 4,
-   "komentar": 1
+   "umur": 31.1,
+   "tonton": 1023,
+   "suka": 7,
+   "komentar": 2
   },
   "jU0NPrqp5HY": {
    "jenis": "parodi",
@@ -116,9 +119,33 @@
    "publik": true,
    "terbit": "2026-12-19T21:53",
    "jam": "21:53",
-   "umur": 2.2,
-   "tonton": 145,
+   "umur": 26.6,
+   "tonton": 1194,
+   "suka": 8,
+   "komentar": 1
+  },
+  "8eT3ejEQmPk": {
+   "jenis": "episode",
+   "ref": 5,
+   "judul": "Hari ke-144: Dibongkar lagi! | Semesta Sejengkal Ep 5 #Shorts",
+   "publik": true,
+   "terbit": "2026-12-20T19:43",
+   "jam": "19:43",
+   "umur": 4.7,
+   "tonton": 335,
    "suka": 1,
+   "komentar": 1
+  },
+  "yLS4G5aTdbg": {
+   "jenis": "fakta",
+   "ref": "laut2",
+   "judul": "Tiga perempat jenis karang dunia ada di sini?! (yang ke-3 paling aneh) #Shorts",
+   "publik": true,
+   "terbit": "2026-12-20T15:09",
+   "jam": "15:09",
+   "umur": 9.3,
+   "tonton": 414,
+   "suka": 2,
    "komentar": 1
   }
  },
@@ -128,6 +155,10 @@
   },
   "2026-12-22": {
    "episode": "19:15"
+  },
+  "2026-12-23": {
+   "episode": "17:21",
+   "parodi": "21:53"
   }
  },
  "alasan": {
@@ -136,11 +167,16 @@
   },
   "2026-12-22": {
    "episode": "terbaik"
+  },
+  "2026-12-23": {
+   "episode": "terbaik",
+   "parodi": "terbaik"
   }
  },
  "parodi_laris": [
+  "Semua bilang Slamet bodoh. Lihat akhirnya 😂 #Shorts",
   "Paijo vs Bambang: siapa yang paling ngawur? 😂 #Shorts",
   "Nanang diketawain satu kampung... sampai ini terjadi 😂 #Shorts"
  ],
- "diperbarui": "2026-12-20T00:03"
+ "diperbarui": "2026-12-21T00:27"
 }
