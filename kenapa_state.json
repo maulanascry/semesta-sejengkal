@@ -1,13 +1,20 @@
 {
  "used": [
-  "nasi-semalam"
+  "nasi-semalam",
+  "sambal-air"
  ],
- "n": 1,
+ "n": 2,
  "history": [
   {
    "id": "nasi-semalam",
    "judul": "Kenapa nasi goreng enaknya pakai nasi semalam?",
    "video_id": "u3pWPLP8iDY",
+   "gaya": "3d"
+  },
+  {
+   "id": "sambal-air",
+   "judul": "Kenapa air putih nggak ngilangin pedas?",
+   "video_id": "n_roeJZUui0",
    "gaya": "3d"
   }
  ]
