@@ -7,8 +7,8 @@
    "publik": true,
    "terbit": "2026-12-16T20:33",
    "jam": "20:33",
-   "umur": 99.9,
-   "tonton": 385,
+   "umur": 123.7,
+   "tonton": 386,
    "suka": 3,
    "komentar": 3,
    "nilai": 501
@@ -20,8 +20,8 @@
    "publik": true,
    "terbit": "2026-12-17T18:07",
    "jam": "18:07",
-   "umur": 78.3,
-   "tonton": 1272,
+   "umur": 102.1,
+   "tonton": 1274,
    "suka": 8,
    "komentar": 5,
    "nilai": 1502
@@ -33,8 +33,8 @@
    "publik": true,
    "terbit": "2026-12-17T16:03",
    "jam": "16:03",
-   "umur": 80.4,
-   "tonton": 856,
+   "umur": 104.2,
+   "tonton": 858,
    "suka": 7,
    "komentar": 1,
    "nilai": 956
@@ -46,8 +46,8 @@
    "publik": true,
    "terbit": "2026-12-17T13:37",
    "jam": "13:37",
-   "umur": 82.8,
-   "tonton": 58,
+   "umur": 106.6,
+   "tonton": 59,
    "suka": 1,
    "komentar": 1,
    "nilai": 98
@@ -59,10 +59,11 @@
    "publik": true,
    "terbit": "2026-12-18T19:15",
    "jam": "19:15",
-   "umur": 53.2,
-   "tonton": 1174,
+   "umur": 77.0,
+   "tonton": 1176,
    "suka": 5,
-   "komentar": 2
+   "komentar": 2,
+   "nilai": 1286
   },
   "fF7FK2vyfHQ": {
    "jenis": "fakta",
@@ -71,10 +72,11 @@
    "publik": true,
    "terbit": "2026-12-18T12:23",
    "jam": "12:23",
-   "umur": 60.1,
-   "tonton": 566,
+   "umur": 83.9,
+   "tonton": 568,
    "suka": 3,
-   "komentar": 1
+   "komentar": 1,
+   "nilai": 628
   },
   "DqxpsXfgsW8": {
    "jenis": "parodi",
@@ -83,10 +85,11 @@
    "publik": true,
    "terbit": "2026-12-18T20:57",
    "jam": "20:57",
-   "umur": 51.5,
-   "tonton": 1237,
+   "umur": 75.3,
+   "tonton": 1236,
    "suka": 11,
-   "komentar": 1
+   "komentar": 1,
+   "nilai": 1376
   },
   "u3pWPLP8iDY": {
    "jenis": "kenapa",
@@ -95,7 +98,7 @@
    "publik": false,
    "terbit": "2026-12-18T14:53",
    "jam": "14:53",
-   "umur": 57.6,
+   "umur": 81.4,
    "tonton": 1188,
    "suka": 10,
    "komentar": 1
@@ -107,8 +110,8 @@
    "publik": true,
    "terbit": "2026-12-19T17:21",
    "jam": "17:21",
-   "umur": 31.1,
-   "tonton": 1023,
+   "umur": 54.9,
+   "tonton": 1199,
    "suka": 7,
    "komentar": 2
   },
@@ -119,8 +122,8 @@
    "publik": true,
    "terbit": "2026-12-19T21:53",
    "jam": "21:53",
-   "umur": 26.6,
-   "tonton": 1194,
+   "umur": 50.4,
+   "tonton": 1202,
    "suka": 8,
    "komentar": 1
   },
@@ -131,9 +134,9 @@
    "publik": true,
    "terbit": "2026-12-20T19:43",
    "jam": "19:43",
-   "umur": 4.7,
-   "tonton": 335,
-   "suka": 1,
+   "umur": 28.5,
+   "tonton": 728,
+   "suka": 5,
    "komentar": 1
   },
   "yLS4G5aTdbg": {
@@ -143,9 +146,33 @@
    "publik": true,
    "terbit": "2026-12-20T15:09",
    "jam": "15:09",
-   "umur": 9.3,
-   "tonton": 414,
+   "umur": 33.1,
+   "tonton": 549,
+   "suka": 3,
+   "komentar": 1
+  },
+  "sh7kn15po5g": {
+   "jenis": "episode",
+   "ref": 6,
+   "judul": "Akhir musim: siapa yang menang? | Semesta Sejengkal Ep 6 #Shorts",
+   "publik": true,
+   "terbit": "2026-12-21T19:15",
+   "jam": "19:15",
+   "umur": 5.0,
+   "tonton": 545,
    "suka": 2,
+   "komentar": 0
+  },
+  "n_roeJZUui0": {
+   "jenis": "kenapa",
+   "ref": "sambal-air",
+   "judul": "Kenapa air putih nggak ngilangin pedas? 🤔 Jawabannya bukan yang kamu kira #Shorts",
+   "publik": true,
+   "terbit": "2026-12-21T14:53",
+   "jam": "14:53",
+   "umur": 9.4,
+   "tonton": 6,
+   "suka": 1,
    "komentar": 1
   }
  },
@@ -159,6 +186,9 @@
   "2026-12-23": {
    "episode": "17:21",
    "parodi": "21:53"
+  },
+  "2026-12-24": {
+   "episode": "17:21"
   }
  },
  "alasan": {
@@ -171,6 +201,9 @@
   "2026-12-23": {
    "episode": "terbaik",
    "parodi": "terbaik"
+  },
+  "2026-12-24": {
+   "episode": "terbaik"
   }
  },
  "parodi_laris": [
@@ -178,5 +211,10 @@
   "Paijo vs Bambang: siapa yang paling ngawur? 😂 #Shorts",
   "Nanang diketawain satu kampung... sampai ini terjadi 😂 #Shorts"
  ],
- "diperbarui": "2026-12-21T00:27"
+ "diperbarui": "2026-12-22T00:15",
+ "fakta_topik": {
+  "laut dalam": 1.06,
+  "hewan Indonesia": 0.92,
+  "laut Indonesia": 1.03
+ }
 }
