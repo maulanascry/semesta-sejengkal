@@ -7,7 +7,7 @@
    "publik": true,
    "terbit": "2026-12-16T20:33",
    "jam": "20:33",
-   "umur": 147.8,
+   "umur": 171.8,
    "tonton": 386,
    "suka": 3,
    "komentar": 3,
@@ -20,7 +20,7 @@
    "publik": true,
    "terbit": "2026-12-17T18:07",
    "jam": "18:07",
-   "umur": 126.2,
+   "umur": 150.2,
    "tonton": 1274,
    "suka": 8,
    "komentar": 5,
@@ -33,7 +33,7 @@
    "publik": true,
    "terbit": "2026-12-17T16:03",
    "jam": "16:03",
-   "umur": 128.3,
+   "umur": 152.3,
    "tonton": 858,
    "suka": 7,
    "komentar": 1,
@@ -46,7 +46,7 @@
    "publik": true,
    "terbit": "2026-12-17T13:37",
    "jam": "13:37",
-   "umur": 130.7,
+   "umur": 154.7,
    "tonton": 59,
    "suka": 1,
    "komentar": 1,
@@ -59,8 +59,8 @@
    "publik": true,
    "terbit": "2026-12-18T19:15",
    "jam": "19:15",
-   "umur": 101.1,
-   "tonton": 1176,
+   "umur": 125.1,
+   "tonton": 1177,
    "suka": 5,
    "komentar": 2,
    "nilai": 1286
@@ -72,7 +72,7 @@
    "publik": true,
    "terbit": "2026-12-18T12:23",
    "jam": "12:23",
-   "umur": 107.9,
+   "umur": 132.0,
    "tonton": 568,
    "suka": 3,
    "komentar": 1,
@@ -85,8 +85,8 @@
    "publik": true,
    "terbit": "2026-12-18T20:57",
    "jam": "20:57",
-   "umur": 99.4,
-   "tonton": 1236,
+   "umur": 123.4,
+   "tonton": 1237,
    "suka": 11,
    "komentar": 1,
    "nilai": 1376
@@ -98,7 +98,7 @@
    "publik": false,
    "terbit": "2026-12-18T14:53",
    "jam": "14:53",
-   "umur": 105.4,
+   "umur": 129.5,
    "tonton": 1188,
    "suka": 10,
    "komentar": 1
@@ -110,7 +110,7 @@
    "publik": true,
    "terbit": "2026-12-19T17:21",
    "jam": "17:21",
-   "umur": 79.0,
+   "umur": 103.0,
    "tonton": 1199,
    "suka": 7,
    "komentar": 2,
@@ -123,7 +123,7 @@
    "publik": true,
    "terbit": "2026-12-19T21:53",
    "jam": "21:53",
-   "umur": 74.4,
+   "umur": 98.5,
    "tonton": 1202,
    "suka": 8,
    "komentar": 1,
@@ -136,10 +136,11 @@
    "publik": true,
    "terbit": "2026-12-20T19:43",
    "jam": "19:43",
-   "umur": 52.6,
+   "umur": 76.6,
    "tonton": 744,
    "suka": 5,
-   "komentar": 1
+   "komentar": 1,
+   "nilai": 824
   },
   "yLS4G5aTdbg": {
    "jenis": "fakta",
@@ -148,10 +149,11 @@
    "publik": true,
    "terbit": "2026-12-20T15:09",
    "jam": "15:09",
-   "umur": 57.2,
-   "tonton": 563,
+   "umur": 81.2,
+   "tonton": 564,
    "suka": 3,
-   "komentar": 1
+   "komentar": 1,
+   "nilai": 624
   },
   "sh7kn15po5g": {
    "jenis": "episode",
@@ -160,9 +162,9 @@
    "publik": true,
    "terbit": "2026-12-21T19:15",
    "jam": "19:15",
-   "umur": 29.1,
-   "tonton": 1018,
-   "suka": 3,
+   "umur": 53.1,
+   "tonton": 1042,
+   "suka": 4,
    "komentar": 0
   },
   "n_roeJZUui0": {
@@ -172,7 +174,7 @@
    "publik": true,
    "terbit": "2026-12-21T14:53",
    "jam": "14:53",
-   "umur": 33.4,
+   "umur": 57.5,
    "tonton": 6,
    "suka": 1,
    "komentar": 1
@@ -184,8 +186,8 @@
    "publik": true,
    "terbit": "2026-12-22T19:15",
    "jam": "19:15",
-   "umur": 5.1,
-   "tonton": 79,
+   "umur": 29.1,
+   "tonton": 103,
    "suka": 0,
    "komentar": 1
   },
@@ -196,9 +198,33 @@
    "publik": true,
    "terbit": "2026-12-22T15:09",
    "jam": "15:09",
-   "umur": 9.2,
-   "tonton": 182,
+   "umur": 33.2,
+   "tonton": 208,
    "suka": 2,
+   "komentar": 1
+  },
+  "E3HrnwjbDi8": {
+   "jenis": "episode",
+   "ref": 2,
+   "judul": "Parjo melawan! Kampung mana yang bertahan? | Semesta Sejengkal Ep 2 #Shorts",
+   "publik": true,
+   "terbit": "2026-12-23T17:21",
+   "jam": "17:21",
+   "umur": 7.0,
+   "tonton": 318,
+   "suka": 3,
+   "komentar": 1
+  },
+  "g6ogL0a7vxM": {
+   "jenis": "parodi",
+   "ref": "ai-ikan-pohon-kelapa",
+   "judul": "Paijo vs Bambang: siapa yang paling ngawur? 😂 #Shorts",
+   "publik": true,
+   "terbit": "2026-12-23T21:53",
+   "jam": "21:53",
+   "umur": 2.5,
+   "tonton": 262,
+   "suka": 6,
    "komentar": 1
   }
  },
@@ -219,6 +245,10 @@
   "2026-12-25": {
    "episode": "19:15",
    "fakta": "11:41"
+  },
+  "2026-12-26": {
+   "episode": "18:07",
+   "parodi": "20:57"
   }
  },
  "alasan": {
@@ -238,6 +268,10 @@
   "2026-12-25": {
    "episode": "terbaik",
    "fakta": "coba"
+  },
+  "2026-12-26": {
+   "episode": "terbaik",
+   "parodi": "terbaik"
   }
  },
  "parodi_laris": [
@@ -245,10 +279,11 @@
   "Semua bilang Slamet bodoh. Lihat akhirnya 😂 #Shorts",
   "Nanang diketawain satu kampung... sampai ini terjadi 😂 #Shorts"
  ],
- "diperbarui": "2026-12-23T00:18",
+ "diperbarui": "2026-12-24T00:20",
  "fakta_topik": {
-  "laut dalam": 1.08,
-  "hewan Indonesia": 0.94,
-  "laut Indonesia": 0.98
+  "laut dalam": 1.16,
+  "hewan Indonesia": 1.01,
+  "laut Indonesia": 1.01,
+  "hewan aneh": 0.85
  }
 }
