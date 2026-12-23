@@ -1,6 +1,6 @@
 {
  "used": [],
- "n": 3,
+ "n": 4,
  "history": [
   {
    "id": "ai-kasur-ban-bekas",
@@ -17,6 +17,12 @@
    "id": "ai-cabai-jemur",
    "judul": "Njemur cabai pakai wajan listrik",
    "video_id": "jU0NPrqp5HY",
+   "gaya": "3d"
+  },
+  {
+   "id": "ai-ikan-pohon-kelapa",
+   "judul": "Gantung ikan di pohon kelapa pas panas",
+   "video_id": "g6ogL0a7vxM",
    "gaya": "3d"
   }
  ]
