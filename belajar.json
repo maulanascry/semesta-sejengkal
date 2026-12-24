@@ -7,7 +7,7 @@
    "publik": true,
    "terbit": "2026-12-16T20:33",
    "jam": "20:33",
-   "umur": 171.8,
+   "umur": 195.7,
    "tonton": 386,
    "suka": 3,
    "komentar": 3,
@@ -20,7 +20,7 @@
    "publik": true,
    "terbit": "2026-12-17T18:07",
    "jam": "18:07",
-   "umur": 150.2,
+   "umur": 174.1,
    "tonton": 1274,
    "suka": 8,
    "komentar": 5,
@@ -33,7 +33,7 @@
    "publik": true,
    "terbit": "2026-12-17T16:03",
    "jam": "16:03",
-   "umur": 152.3,
+   "umur": 176.2,
    "tonton": 858,
    "suka": 7,
    "komentar": 1,
@@ -46,7 +46,7 @@
    "publik": true,
    "terbit": "2026-12-17T13:37",
    "jam": "13:37",
-   "umur": 154.7,
+   "umur": 178.6,
    "tonton": 59,
    "suka": 1,
    "komentar": 1,
@@ -59,7 +59,7 @@
    "publik": true,
    "terbit": "2026-12-18T19:15",
    "jam": "19:15",
-   "umur": 125.1,
+   "umur": 149.0,
    "tonton": 1177,
    "suka": 5,
    "komentar": 2,
@@ -72,7 +72,7 @@
    "publik": true,
    "terbit": "2026-12-18T12:23",
    "jam": "12:23",
-   "umur": 132.0,
+   "umur": 155.9,
    "tonton": 568,
    "suka": 3,
    "komentar": 1,
@@ -85,7 +85,7 @@
    "publik": true,
    "terbit": "2026-12-18T20:57",
    "jam": "20:57",
-   "umur": 123.4,
+   "umur": 147.3,
    "tonton": 1237,
    "suka": 11,
    "komentar": 1,
@@ -98,7 +98,7 @@
    "publik": false,
    "terbit": "2026-12-18T14:53",
    "jam": "14:53",
-   "umur": 129.5,
+   "umur": 153.4,
    "tonton": 1188,
    "suka": 10,
    "komentar": 1
@@ -110,7 +110,7 @@
    "publik": true,
    "terbit": "2026-12-19T17:21",
    "jam": "17:21",
-   "umur": 103.0,
+   "umur": 126.9,
    "tonton": 1199,
    "suka": 7,
    "komentar": 2,
@@ -123,7 +123,7 @@
    "publik": true,
    "terbit": "2026-12-19T21:53",
    "jam": "21:53",
-   "umur": 98.5,
+   "umur": 122.4,
    "tonton": 1202,
    "suka": 8,
    "komentar": 1,
@@ -136,7 +136,7 @@
    "publik": true,
    "terbit": "2026-12-20T19:43",
    "jam": "19:43",
-   "umur": 76.6,
+   "umur": 100.5,
    "tonton": 744,
    "suka": 5,
    "komentar": 1,
@@ -149,7 +149,7 @@
    "publik": true,
    "terbit": "2026-12-20T15:09",
    "jam": "15:09",
-   "umur": 81.2,
+   "umur": 105.1,
    "tonton": 564,
    "suka": 3,
    "komentar": 1,
@@ -162,10 +162,11 @@
    "publik": true,
    "terbit": "2026-12-21T19:15",
    "jam": "19:15",
-   "umur": 53.1,
-   "tonton": 1042,
+   "umur": 77.0,
+   "tonton": 1043,
    "suka": 4,
-   "komentar": 0
+   "komentar": 0,
+   "nilai": 1083
   },
   "n_roeJZUui0": {
    "jenis": "kenapa",
@@ -174,10 +175,11 @@
    "publik": true,
    "terbit": "2026-12-21T14:53",
    "jam": "14:53",
-   "umur": 57.5,
+   "umur": 81.4,
    "tonton": 6,
    "suka": 1,
-   "komentar": 1
+   "komentar": 1,
+   "nilai": 46
   },
   "OGQSiPOb8FU": {
    "jenis": "episode",
@@ -186,8 +188,8 @@
    "publik": true,
    "terbit": "2026-12-22T19:15",
    "jam": "19:15",
-   "umur": 29.1,
-   "tonton": 103,
+   "umur": 53.0,
+   "tonton": 110,
    "suka": 0,
    "komentar": 1
   },
@@ -198,8 +200,8 @@
    "publik": true,
    "terbit": "2026-12-22T15:09",
    "jam": "15:09",
-   "umur": 33.2,
-   "tonton": 208,
+   "umur": 57.1,
+   "tonton": 214,
    "suka": 2,
    "komentar": 1
   },
@@ -210,10 +212,10 @@
    "publik": true,
    "terbit": "2026-12-23T17:21",
    "jam": "17:21",
-   "umur": 7.0,
-   "tonton": 318,
-   "suka": 3,
-   "komentar": 1
+   "umur": 30.9,
+   "tonton": 360,
+   "suka": 4,
+   "komentar": 2
   },
   "g6ogL0a7vxM": {
    "jenis": "parodi",
@@ -222,9 +224,33 @@
    "publik": true,
    "terbit": "2026-12-23T21:53",
    "jam": "21:53",
-   "umur": 2.5,
-   "tonton": 262,
-   "suka": 6,
+   "umur": 26.4,
+   "tonton": 1413,
+   "suka": 17,
+   "komentar": 2
+  },
+  "JRDm4dLqGB8": {
+   "jenis": "episode",
+   "ref": 3,
+   "judul": "Dibongkar lagi! Siapa yang salah? | Semesta Sejengkal Ep 3 #Shorts",
+   "publik": true,
+   "terbit": "2026-12-24T17:21",
+   "jam": "17:21",
+   "umur": 6.9,
+   "tonton": 479,
+   "suka": 2,
+   "komentar": 1
+  },
+  "p_OLELV0vBY": {
+   "jenis": "kenapa",
+   "ref": "ayam-kokok",
+   "judul": "Kenapa ayam berkokok sebelum subuh? Kebanyakan orang salah nebak 🤔 #Shorts",
+   "publik": true,
+   "terbit": "2026-12-24T10:13",
+   "jam": "10:13",
+   "umur": 14.0,
+   "tonton": 1335,
+   "suka": 13,
    "komentar": 1
   }
  },
@@ -249,6 +275,11 @@
   "2026-12-26": {
    "episode": "18:07",
    "parodi": "20:57"
+  },
+  "2026-12-27": {
+   "minggu": "parodi",
+   "episode": "18:07",
+   "parodi": "21:29"
   }
  },
  "alasan": {
@@ -272,18 +303,23 @@
   "2026-12-26": {
    "episode": "terbaik",
    "parodi": "terbaik"
+  },
+  "2026-12-27": {
+   "minggu": "format paling ramai minggu ini",
+   "episode": "terbaik",
+   "parodi": "coba"
   }
  },
  "parodi_laris": [
   "Paijo vs Bambang: siapa yang paling ngawur? 😂 #Shorts",
-  "Semua bilang Slamet bodoh. Lihat akhirnya 😂 #Shorts",
-  "Nanang diketawain satu kampung... sampai ini terjadi 😂 #Shorts"
+  "Paijo vs Bambang: siapa yang paling ngawur? 😂 #Shorts",
+  "Semua bilang Slamet bodoh. Lihat akhirnya 😂 #Shorts"
  ],
- "diperbarui": "2026-12-24T00:20",
+ "diperbarui": "2026-12-25T00:15",
  "fakta_topik": {
-  "laut dalam": 1.16,
-  "hewan Indonesia": 1.01,
-  "laut Indonesia": 1.01,
-  "hewan aneh": 0.85
+  "laut dalam": 1.18,
+  "hewan Indonesia": 1.03,
+  "laut Indonesia": 1.03,
+  "hewan aneh": 0.8
  }
 }
