@@ -1,9 +1,10 @@
 {
  "used": [
   "nasi-semalam",
-  "sambal-air"
+  "sambal-air",
+  "ayam-kokok"
  ],
- "n": 2,
+ "n": 3,
  "history": [
   {
    "id": "nasi-semalam",
@@ -15,6 +16,12 @@
    "id": "sambal-air",
    "judul": "Kenapa air putih nggak ngilangin pedas?",
    "video_id": "n_roeJZUui0",
+   "gaya": "3d"
+  },
+  {
+   "id": "ayam-kokok",
+   "judul": "Kenapa ayam berkokok sebelum subuh?",
+   "video_id": "p_OLELV0vBY",
    "gaya": "3d"
   }
  ]
