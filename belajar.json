@@ -7,7 +7,7 @@
    "publik": true,
    "terbit": "2026-12-16T20:33",
    "jam": "20:33",
-   "umur": 243.5,
+   "umur": 267.5,
    "tonton": 386,
    "suka": 3,
    "komentar": 3,
@@ -20,7 +20,7 @@
    "publik": true,
    "terbit": "2026-12-17T18:07",
    "jam": "18:07",
-   "umur": 221.9,
+   "umur": 246.0,
    "tonton": 1277,
    "suka": 8,
    "komentar": 5,
@@ -33,7 +33,7 @@
    "publik": true,
    "terbit": "2026-12-17T16:03",
    "jam": "16:03",
-   "umur": 224.0,
+   "umur": 248.0,
    "tonton": 858,
    "suka": 7,
    "komentar": 1,
@@ -46,7 +46,7 @@
    "publik": true,
    "terbit": "2026-12-17T13:37",
    "jam": "13:37",
-   "umur": 226.4,
+   "umur": 250.5,
    "tonton": 59,
    "suka": 1,
    "komentar": 1,
@@ -59,7 +59,7 @@
    "publik": true,
    "terbit": "2026-12-18T19:15",
    "jam": "19:15",
-   "umur": 196.8,
+   "umur": 220.8,
    "tonton": 1177,
    "suka": 5,
    "komentar": 2,
@@ -72,7 +72,7 @@
    "publik": true,
    "terbit": "2026-12-18T12:23",
    "jam": "12:23",
-   "umur": 203.7,
+   "umur": 227.7,
    "tonton": 568,
    "suka": 3,
    "komentar": 1,
@@ -85,7 +85,7 @@
    "publik": true,
    "terbit": "2026-12-18T20:57",
    "jam": "20:57",
-   "umur": 195.1,
+   "umur": 219.1,
    "tonton": 1239,
    "suka": 11,
    "komentar": 1,
@@ -98,7 +98,7 @@
    "publik": false,
    "terbit": "2026-12-18T14:53",
    "jam": "14:53",
-   "umur": 201.2,
+   "umur": 225.2,
    "tonton": 1188,
    "suka": 10,
    "komentar": 1
@@ -110,7 +110,7 @@
    "publik": true,
    "terbit": "2026-12-19T17:21",
    "jam": "17:21",
-   "umur": 174.7,
+   "umur": 198.7,
    "tonton": 1199,
    "suka": 7,
    "komentar": 2,
@@ -123,8 +123,8 @@
    "publik": true,
    "terbit": "2026-12-19T21:53",
    "jam": "21:53",
-   "umur": 170.2,
-   "tonton": 1203,
+   "umur": 194.2,
+   "tonton": 1205,
    "suka": 8,
    "komentar": 1,
    "nilai": 1312
@@ -136,7 +136,7 @@
    "publik": true,
    "terbit": "2026-12-20T19:43",
    "jam": "19:43",
-   "umur": 148.3,
+   "umur": 172.4,
    "tonton": 744,
    "suka": 5,
    "komentar": 1,
@@ -149,7 +149,7 @@
    "publik": true,
    "terbit": "2026-12-20T15:09",
    "jam": "15:09",
-   "umur": 152.9,
+   "umur": 176.9,
    "tonton": 564,
    "suka": 3,
    "komentar": 1,
@@ -162,7 +162,7 @@
    "publik": true,
    "terbit": "2026-12-21T19:15",
    "jam": "19:15",
-   "umur": 124.8,
+   "umur": 148.8,
    "tonton": 1045,
    "suka": 4,
    "komentar": 0,
@@ -175,7 +175,7 @@
    "publik": true,
    "terbit": "2026-12-21T14:53",
    "jam": "14:53",
-   "umur": 129.2,
+   "umur": 153.2,
    "tonton": 6,
    "suka": 1,
    "komentar": 1,
@@ -188,7 +188,7 @@
    "publik": true,
    "terbit": "2026-12-22T19:15",
    "jam": "19:15",
-   "umur": 100.8,
+   "umur": 124.8,
    "tonton": 113,
    "suka": 0,
    "komentar": 1,
@@ -201,7 +201,7 @@
    "publik": true,
    "terbit": "2026-12-22T15:09",
    "jam": "15:09",
-   "umur": 104.9,
+   "umur": 128.9,
    "tonton": 216,
    "suka": 2,
    "komentar": 1,
@@ -214,7 +214,7 @@
    "publik": true,
    "terbit": "2026-12-23T17:21",
    "jam": "17:21",
-   "umur": 78.7,
+   "umur": 102.7,
    "tonton": 380,
    "suka": 4,
    "komentar": 2,
@@ -227,7 +227,7 @@
    "publik": true,
    "terbit": "2026-12-23T21:53",
    "jam": "21:53",
-   "umur": 74.2,
+   "umur": 98.2,
    "tonton": 1436,
    "suka": 18,
    "komentar": 2,
@@ -240,10 +240,11 @@
    "publik": true,
    "terbit": "2026-12-24T17:21",
    "jam": "17:21",
-   "umur": 54.7,
+   "umur": 78.7,
    "tonton": 646,
    "suka": 4,
-   "komentar": 1
+   "komentar": 1,
+   "nilai": 716
   },
   "p_OLELV0vBY": {
    "jenis": "kenapa",
@@ -252,10 +253,11 @@
    "publik": true,
    "terbit": "2026-12-24T10:13",
    "jam": "10:13",
-   "umur": 61.8,
-   "tonton": 1343,
+   "umur": 85.9,
+   "tonton": 1347,
    "suka": 13,
-   "komentar": 1
+   "komentar": 1,
+   "nilai": 1507
   },
   "Gs02BHPbB20": {
    "jenis": "episode",
@@ -264,8 +266,8 @@
    "publik": true,
    "terbit": "2026-12-25T19:15",
    "jam": "19:15",
-   "umur": 28.8,
-   "tonton": 539,
+   "umur": 52.8,
+   "tonton": 551,
    "suka": 1,
    "komentar": 2
   },
@@ -276,7 +278,7 @@
    "publik": true,
    "terbit": "2026-12-25T11:41",
    "jam": "11:41",
-   "umur": 36.4,
+   "umur": 60.4,
    "tonton": 202,
    "suka": 2,
    "komentar": 0
@@ -288,8 +290,8 @@
    "publik": true,
    "terbit": "2026-12-26T18:07",
    "jam": "18:07",
-   "umur": 5.9,
-   "tonton": 287,
+   "umur": 30.0,
+   "tonton": 347,
    "suka": 2,
    "komentar": 1
   },
@@ -300,9 +302,33 @@
    "publik": true,
    "terbit": "2026-12-26T20:57",
    "jam": "20:57",
-   "umur": 3.1,
-   "tonton": 0,
+   "umur": 27.1,
+   "tonton": 155,
    "suka": 0,
+   "komentar": 1
+  },
+  "T6wCQCbWi9o": {
+   "jenis": "episode",
+   "ref": 6,
+   "judul": "Akhir musim: siapa yang menang? | Semesta Sejengkal Ep 6 #Shorts",
+   "publik": true,
+   "terbit": "2026-12-27T18:07",
+   "jam": "18:07",
+   "umur": 6.0,
+   "tonton": 209,
+   "suka": 1,
+   "komentar": 0
+  },
+  "uAuewL_X8rY": {
+   "jenis": "parodi",
+   "ref": "ai-bantal-batu-sungai",
+   "judul": "Semua bilang Paijo bodoh. Lihat akhirnya 😂 #Shorts",
+   "publik": true,
+   "terbit": "2026-12-27T21:29",
+   "jam": "21:29",
+   "umur": 2.6,
+   "tonton": 301,
+   "suka": 3,
    "komentar": 1
   }
  },
@@ -339,6 +365,10 @@
   "2026-12-29": {
    "episode": "18:07",
    "fakta": "16:03"
+  },
+  "2026-12-30": {
+   "episode": "18:07",
+   "parodi": "21:53"
   }
  },
  "alasan": {
@@ -374,6 +404,10 @@
   "2026-12-29": {
    "episode": "terbaik",
    "fakta": "terbaik"
+  },
+  "2026-12-30": {
+   "episode": "terbaik",
+   "parodi": "terbaik"
   }
  },
  "parodi_laris": [
@@ -381,12 +415,12 @@
   "Paijo vs Bambang: siapa yang paling ngawur? 😂 #Shorts",
   "Semua bilang Slamet bodoh. Lihat akhirnya 😂 #Shorts"
  ],
- "diperbarui": "2026-12-27T00:03",
+ "diperbarui": "2026-12-28T00:04",
  "fakta_topik": {
-  "laut dalam": 1.24,
-  "hewan Indonesia": 1.08,
-  "laut Indonesia": 1.08,
-  "hewan aneh": 0.81,
-  "alam dan cuaca": 0.86
+  "laut dalam": 1.26,
+  "hewan Indonesia": 1.1,
+  "laut Indonesia": 1.09,
+  "hewan aneh": 0.82,
+  "alam dan cuaca": 0.8
  }
 }
