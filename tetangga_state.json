@@ -1,6 +1,6 @@
 {
  "used": [],
- "n": 5,
+ "n": 6,
  "history": [
   {
    "id": "ai-kasur-ban-bekas",
@@ -29,6 +29,12 @@
    "id": "ai-kepiting-jagung",
    "judul": "Kepiting diserbu jagung bakar Yanto",
    "video_id": "_isTzEgqu88",
+   "gaya": "3d"
+  },
+  {
+   "id": "ai-bantal-batu-sungai",
+   "judul": "Bantal tidur dari batu sungai",
+   "video_id": "uAuewL_X8rY",
    "gaya": "3d"
   }
  ]
