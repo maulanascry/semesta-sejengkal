@@ -7,7 +7,7 @@
    "publik": true,
    "terbit": "2026-12-16T20:33",
    "jam": "20:33",
-   "umur": 267.5,
+   "umur": 291.8,
    "tonton": 386,
    "suka": 3,
    "komentar": 3,
@@ -20,7 +20,7 @@
    "publik": true,
    "terbit": "2026-12-17T18:07",
    "jam": "18:07",
-   "umur": 246.0,
+   "umur": 270.2,
    "tonton": 1277,
    "suka": 8,
    "komentar": 5,
@@ -33,7 +33,7 @@
    "publik": true,
    "terbit": "2026-12-17T16:03",
    "jam": "16:03",
-   "umur": 248.0,
+   "umur": 272.3,
    "tonton": 858,
    "suka": 7,
    "komentar": 1,
@@ -46,7 +46,7 @@
    "publik": true,
    "terbit": "2026-12-17T13:37",
    "jam": "13:37",
-   "umur": 250.5,
+   "umur": 274.7,
    "tonton": 59,
    "suka": 1,
    "komentar": 1,
@@ -59,7 +59,7 @@
    "publik": true,
    "terbit": "2026-12-18T19:15",
    "jam": "19:15",
-   "umur": 220.8,
+   "umur": 245.1,
    "tonton": 1177,
    "suka": 5,
    "komentar": 2,
@@ -72,7 +72,7 @@
    "publik": true,
    "terbit": "2026-12-18T12:23",
    "jam": "12:23",
-   "umur": 227.7,
+   "umur": 251.9,
    "tonton": 568,
    "suka": 3,
    "komentar": 1,
@@ -85,7 +85,7 @@
    "publik": true,
    "terbit": "2026-12-18T20:57",
    "jam": "20:57",
-   "umur": 219.1,
+   "umur": 243.4,
    "tonton": 1239,
    "suka": 11,
    "komentar": 1,
@@ -98,7 +98,7 @@
    "publik": false,
    "terbit": "2026-12-18T14:53",
    "jam": "14:53",
-   "umur": 225.2,
+   "umur": 249.5,
    "tonton": 1188,
    "suka": 10,
    "komentar": 1
@@ -110,7 +110,7 @@
    "publik": true,
    "terbit": "2026-12-19T17:21",
    "jam": "17:21",
-   "umur": 198.7,
+   "umur": 223.0,
    "tonton": 1199,
    "suka": 7,
    "komentar": 2,
@@ -123,7 +123,7 @@
    "publik": true,
    "terbit": "2026-12-19T21:53",
    "jam": "21:53",
-   "umur": 194.2,
+   "umur": 218.4,
    "tonton": 1205,
    "suka": 8,
    "komentar": 1,
@@ -136,7 +136,7 @@
    "publik": true,
    "terbit": "2026-12-20T19:43",
    "jam": "19:43",
-   "umur": 172.4,
+   "umur": 196.6,
    "tonton": 744,
    "suka": 5,
    "komentar": 1,
@@ -149,7 +149,7 @@
    "publik": true,
    "terbit": "2026-12-20T15:09",
    "jam": "15:09",
-   "umur": 176.9,
+   "umur": 201.2,
    "tonton": 564,
    "suka": 3,
    "komentar": 1,
@@ -162,7 +162,7 @@
    "publik": true,
    "terbit": "2026-12-21T19:15",
    "jam": "19:15",
-   "umur": 148.8,
+   "umur": 173.1,
    "tonton": 1045,
    "suka": 4,
    "komentar": 0,
@@ -175,7 +175,7 @@
    "publik": true,
    "terbit": "2026-12-21T14:53",
    "jam": "14:53",
-   "umur": 153.2,
+   "umur": 177.5,
    "tonton": 6,
    "suka": 1,
    "komentar": 1,
@@ -188,7 +188,7 @@
    "publik": true,
    "terbit": "2026-12-22T19:15",
    "jam": "19:15",
-   "umur": 124.8,
+   "umur": 149.1,
    "tonton": 113,
    "suka": 0,
    "komentar": 1,
@@ -201,7 +201,7 @@
    "publik": true,
    "terbit": "2026-12-22T15:09",
    "jam": "15:09",
-   "umur": 128.9,
+   "umur": 153.2,
    "tonton": 216,
    "suka": 2,
    "komentar": 1,
@@ -214,7 +214,7 @@
    "publik": true,
    "terbit": "2026-12-23T17:21",
    "jam": "17:21",
-   "umur": 102.7,
+   "umur": 127.0,
    "tonton": 380,
    "suka": 4,
    "komentar": 2,
@@ -227,8 +227,8 @@
    "publik": true,
    "terbit": "2026-12-23T21:53",
    "jam": "21:53",
-   "umur": 98.2,
-   "tonton": 1436,
+   "umur": 122.4,
+   "tonton": 1437,
    "suka": 18,
    "komentar": 2,
    "nilai": 1676
@@ -240,7 +240,7 @@
    "publik": true,
    "terbit": "2026-12-24T17:21",
    "jam": "17:21",
-   "umur": 78.7,
+   "umur": 103.0,
    "tonton": 646,
    "suka": 4,
    "komentar": 1,
@@ -253,8 +253,8 @@
    "publik": true,
    "terbit": "2026-12-24T10:13",
    "jam": "10:13",
-   "umur": 85.9,
-   "tonton": 1347,
+   "umur": 110.1,
+   "tonton": 1348,
    "suka": 13,
    "komentar": 1,
    "nilai": 1507
@@ -266,10 +266,11 @@
    "publik": true,
    "terbit": "2026-12-25T19:15",
    "jam": "19:15",
-   "umur": 52.8,
+   "umur": 77.1,
    "tonton": 551,
    "suka": 1,
-   "komentar": 2
+   "komentar": 2,
+   "nilai": 621
   },
   "krQ7r8q7Pgw": {
    "jenis": "fakta",
@@ -278,10 +279,11 @@
    "publik": true,
    "terbit": "2026-12-25T11:41",
    "jam": "11:41",
-   "umur": 60.4,
+   "umur": 84.6,
    "tonton": 202,
    "suka": 2,
-   "komentar": 0
+   "komentar": 0,
+   "nilai": 222
   },
   "J3qy8AhHpWU": {
    "jenis": "episode",
@@ -290,8 +292,8 @@
    "publik": true,
    "terbit": "2026-12-26T18:07",
    "jam": "18:07",
-   "umur": 30.0,
-   "tonton": 347,
+   "umur": 54.2,
+   "tonton": 372,
    "suka": 2,
    "komentar": 1
   },
@@ -302,8 +304,8 @@
    "publik": true,
    "terbit": "2026-12-26T20:57",
    "jam": "20:57",
-   "umur": 27.1,
-   "tonton": 155,
+   "umur": 51.4,
+   "tonton": 163,
    "suka": 0,
    "komentar": 1
   },
@@ -314,9 +316,9 @@
    "publik": true,
    "terbit": "2026-12-27T18:07",
    "jam": "18:07",
-   "umur": 6.0,
-   "tonton": 209,
-   "suka": 1,
+   "umur": 30.2,
+   "tonton": 398,
+   "suka": 2,
    "komentar": 0
   },
   "uAuewL_X8rY": {
@@ -326,9 +328,33 @@
    "publik": true,
    "terbit": "2026-12-27T21:29",
    "jam": "21:29",
-   "umur": 2.6,
-   "tonton": 301,
-   "suka": 3,
+   "umur": 26.9,
+   "tonton": 1352,
+   "suka": 14,
+   "komentar": 2
+  },
+  "G3KuxyGzWu8": {
+   "jenis": "episode",
+   "ref": 1,
+   "judul": "Kami taruh 40 orang di 1 pulau, cuma ada 1 mata air | Semesta Sejengkal Ep 1 #Shorts",
+   "publik": true,
+   "terbit": "2026-12-28T18:07",
+   "jam": "18:07",
+   "umur": 6.2,
+   "tonton": 158,
+   "suka": 1,
+   "komentar": 1
+  },
+  "CmXEqI_zJHg": {
+   "jenis": "kenapa",
+   "ref": "putri-malu",
+   "judul": "Baru tahu! Kenapa daun putri malu menutup kalau disentuh? 🤔 #Shorts",
+   "publik": true,
+   "terbit": "2026-12-28T16:37",
+   "jam": "16:37",
+   "umur": 7.7,
+   "tonton": 447,
+   "suka": 5,
    "komentar": 1
   }
  },
@@ -369,6 +395,9 @@
   "2026-12-30": {
    "episode": "18:07",
    "parodi": "21:53"
+  },
+  "2026-12-31": {
+   "episode": "18:07"
   }
  },
  "alasan": {
@@ -408,19 +437,22 @@
   "2026-12-30": {
    "episode": "terbaik",
    "parodi": "terbaik"
+  },
+  "2026-12-31": {
+   "episode": "terbaik"
   }
  },
  "parodi_laris": [
+  "Semua bilang Paijo bodoh. Lihat akhirnya 😂 #Shorts",
   "Paijo vs Bambang: siapa yang paling ngawur? 😂 #Shorts",
-  "Paijo vs Bambang: siapa yang paling ngawur? 😂 #Shorts",
-  "Semua bilang Slamet bodoh. Lihat akhirnya 😂 #Shorts"
+  "Paijo vs Bambang: siapa yang paling ngawur? 😂 #Shorts"
  ],
- "diperbarui": "2026-12-28T00:04",
+ "diperbarui": "2026-12-29T00:20",
  "fakta_topik": {
-  "laut dalam": 1.26,
+  "laut dalam": 1.27,
   "hewan Indonesia": 1.1,
-  "laut Indonesia": 1.09,
-  "hewan aneh": 0.82,
-  "alam dan cuaca": 0.8
+  "laut Indonesia": 1.1,
+  "hewan aneh": 0.83,
+  "alam dan cuaca": 0.78
  }
 }
