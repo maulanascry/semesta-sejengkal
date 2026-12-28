@@ -2,9 +2,10 @@
  "used": [
   "nasi-semalam",
   "sambal-air",
-  "ayam-kokok"
+  "ayam-kokok",
+  "putri-malu"
  ],
- "n": 3,
+ "n": 4,
  "history": [
   {
    "id": "nasi-semalam",
@@ -22,6 +23,12 @@
    "id": "ayam-kokok",
    "judul": "Kenapa ayam berkokok sebelum subuh?",
    "video_id": "p_OLELV0vBY",
+   "gaya": "3d"
+  },
+  {
+   "id": "putri-malu",
+   "judul": "Kenapa daun putri malu menutup kalau disentuh?",
+   "video_id": "CmXEqI_zJHg",
    "gaya": "3d"
   }
  ]
