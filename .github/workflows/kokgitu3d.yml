@@ -31,6 +31,12 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg
           pip install requests pillow numpy edge-tts
+      - name: Earlier voice takes (the free voice allows few a day)
+        uses: actions/cache/restore@v4
+        with:
+          path: rekaman
+          key: rekaman-kokgitu-${{ github.run_id }}
+          restore-keys: rekaman-kokgitu-
       - name: Voice and word timings
         id: v
         env:
@@ -59,6 +65,12 @@ jobs:
           open("p3d/daftar.txt", "w").write(" ".join(map(str, pilih)))
           open(os.environ["GITHUB_OUTPUT"], "a").write(f"frames={n}\nmode={u['mode']}\n")
           P
+      - name: Keep the takes, even when a later step fails
+        if: always() && hashFiles('rekaman/*') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: rekaman
+          key: rekaman-kokgitu-${{ github.run_id }}
       - uses: actions/upload-artifact@v4
         with:
           name: suara

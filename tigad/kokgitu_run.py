@@ -9,6 +9,7 @@ The pictures cut on spoken words, so the word times travel with the timing file 
 """
 import argparse
 import glob
+import hashlib
 import json
 import math
 import os
@@ -25,6 +26,7 @@ sys.path.insert(0, HERE)
 FPS = 24
 SR = 44100
 BANK = os.path.join(ROOT, "data", "kokgitu.json")
+SIMPAN = os.environ.get("SEMESTA_REKAMAN") or os.path.join(ROOT, "rekaman")      # finished Gemini takes
 STATE = os.path.join(ROOT, "kokgitu_state.json")
 
 
@@ -129,7 +131,16 @@ def rekam(st, kerja, diam=False):
                     tulis_wav(wav, [0.0] * int(dur * SR))
                 else:
                     mp3 = os.path.join(kerja, f"v{k}.mp3")
-                    rough = kokbeda.synthesize(teks, mp3, mood)
+                    jadi = os.path.join(SIMPAN, hashlib.md5((mood + teks).encode()).hexdigest()[:12] + ".mp3")
+                    if gemini["ok"] and os.path.exists(jadi):      # recorded by an earlier run: spend no quota
+                        log("  pakai rekaman yang sudah ada:", teks[:50])
+                        shutil.copy(jadi, mp3)
+                        rough = []
+                    else:
+                        rough = kokbeda.synthesize(teks, mp3, mood)
+                        if gemini["ok"]:
+                            os.makedirs(SIMPAN, exist_ok=True)
+                            shutil.copy(mp3, jadi)
                     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", mp3, "-ar", str(SR), "-ac", "1", wav], check=True)
                     dur = kokbeda.duration(wav)
                 if not diam and gemini["ok"]:

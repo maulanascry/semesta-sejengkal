@@ -433,7 +433,8 @@ def synthesize(text, out_mp3, mood):
     last = None
     for attempt in range(3):
         try:
-            words = asyncio.run(_tts(text, out_mp3, rate, pitch))
+            # the free voice service sometimes never answers: 60 seconds, then try again
+            words = asyncio.run(asyncio.wait_for(_tts(text, out_mp3, rate, pitch), 60))
             if os.path.getsize(out_mp3) > 1000:
                 return words
         except Exception as e:
