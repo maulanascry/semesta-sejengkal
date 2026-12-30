@@ -46,7 +46,8 @@ jobs:
             git show FETCH_HEAD:suara.mp3 > p3d/suara.mp3
             ffmpeg -loglevel error -y -i p3d/suara.mp3 p3d/suara.wav && rm p3d/suara.mp3
           else
-            SEMESTA_TTS="$SUARA" python tigad/kokgitu_run.py suara p3d --story "$CERITA"
+            SENYAP=""; if [ "$SUARA" = "diam" ]; then SENYAP="--silent"; fi
+            SEMESTA_TTS="$SUARA" timeout 900 python tigad/kokgitu_run.py suara p3d --story "$CERITA" $SENYAP
           fi
           python - <<'P'
           import json, os

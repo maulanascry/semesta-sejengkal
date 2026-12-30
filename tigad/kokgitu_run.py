@@ -130,9 +130,9 @@ def _muat(d, text, besar, lebar):
 
 
 def pop(t, lama=0.16):
-    """0.6 -> 1.12 -> 1 in `lama` seconds."""
+    """A quick overshoot from 0.82 to 1 in `lama` seconds."""
     x = max(0.0, min(1.0, t / lama))
-    return 0.6 + 0.52 * math.sin(x * math.pi * 0.62) / math.sin(math.pi * 0.62 * 0.8) if x < 1 else 1.0
+    return 1.0 if x >= 1 else 0.82 + 0.18 * x + 0.16 * math.sin(x * math.pi)
 
 
 def gambar_judul(img, baris, t):
@@ -146,7 +146,7 @@ def gambar_judul(img, baris, t):
 
 
 def teks_kata(img, t, groups, kunci):
-    """Two or three words at a time, big, the key word in yellow and popping."""
+    """Two or three words at a time, big; each word bumps as it is said and the key words turn yellow."""
     from PIL import ImageDraw
     import tempel
     d = ImageDraw.Draw(img)
@@ -157,10 +157,9 @@ def teks_kata(img, t, groups, kunci):
         x = tempel.W / 2 - d.textlength(" ".join(w for w, _, _ in g["w"]), font=f) / 2
         for w, s, _ in g["w"]:
             lw = d.textlength(w, font=f)
-            if t >= s - 0.04:
-                hot = bersih(w) in kunci
-                k = pop(t - s + 0.04, 0.14) if hot else 1.0
-                _tempel_teks(img, (x + lw / 2, 1395), w, f, tempel.YEL if hot else (255, 255, 255), 11, skala=k * (1.08 if hot else 1))
+            hot, kini = bersih(w) in kunci, t >= s - 0.04
+            k = pop(t - s + 0.04, 0.14) * (1.1 if hot else 1.0) if kini else 1.0
+            _tempel_teks(img, (x + lw / 2, 1395), w, f, tempel.YEL if hot and kini else (255, 255, 255), 11, skala=k)
             x += lw + d.textlength(" ", font=f)
         return
 
