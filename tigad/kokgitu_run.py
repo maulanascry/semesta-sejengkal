@@ -141,7 +141,9 @@ def rekam(st, kerja, diam=False):
                         if gemini["ok"]:
                             os.makedirs(SIMPAN, exist_ok=True)
                             shutil.copy(mp3, jadi)
-                    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", mp3, "-ar", str(SR), "-ac", "1", wav], check=True)
+                    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", mp3, "-af", f"atempo={st.get('tempo', 1.0)}",
+                                    "-ar", str(SR), "-ac", "1", wav], check=True)
+                    rough = [(w, a / st.get("tempo", 1.0), b / st.get("tempo", 1.0)) for w, a, b in rough]
                     dur = kokbeda.duration(wav)
                 if not diam and gemini["ok"]:
                     kata = paskan(teks.split(), celah(wav), dur)
