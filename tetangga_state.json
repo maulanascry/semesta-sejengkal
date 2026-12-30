@@ -1,6 +1,6 @@
 {
  "used": [],
- "n": 6,
+ "n": 7,
  "history": [
   {
    "id": "ai-kasur-ban-bekas",
@@ -35,6 +35,12 @@
    "id": "ai-bantal-batu-sungai",
    "judul": "Bantal tidur dari batu sungai",
    "video_id": "uAuewL_X8rY",
+   "gaya": "3d"
+  },
+  {
+   "id": "ai-usir-belalang-radio",
+   "judul": "Mengusir belalang pakai radio dangdut",
+   "video_id": "ouvhS7H8jC8",
    "gaya": "3d"
   }
  ]
