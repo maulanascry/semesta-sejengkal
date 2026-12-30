@@ -370,7 +370,8 @@ def tulis_wav(path, a):
 
 def campur(st, timing, voice, dur, out, kerja):
     """Voice up front, music that changes with the story underneath, and a sound on every surprise."""
-    inputs, filt, mix = ["-i", voice], ["[0:a]volume=1.25,apad[v]"], ["[v]"]
+    # dynaudnorm: whispered lines stay audible on a phone
+    inputs, filt, mix = ["-i", voice], ["[0:a]dynaudnorm=f=250:g=9:m=6:p=0.62,volume=1.15,apad[v]"], ["[v]"]
     n = 1
 
     def tambah(path, at, extra):
