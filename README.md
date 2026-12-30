@@ -34,15 +34,21 @@ Secret opsional: `GEMINI_API_KEY` (memoles narasi). Variabel opsional (Settings 
 
 ## Jadwal tema harian
 
-Mulai Sabtu 19 Desember 2026 channel mengunggah 2 video sehari. Pulau tayang tiap hari, ditambah satu format
-yang bergiliran:
+Satu video sehari, bergiliran:
 
-| Hari | Format kedua |
+| Hari | Format |
 |---|---|
-| Senin, Kamis | Kenapa Ya 3D |
-| Selasa, Jumat | Mbah Wowo |
-| Rabu, Sabtu | Parodi 3D |
+| Senin, Rabu, Jumat | Kok Gitu 3D (kalau tidak ada cerita baru yang siap, Parodi 3D) |
+| Selasa, Sabtu | Kenapa Ya 3D |
+| Kamis | Mbah Wowo |
 | Minggu | format yang paling ramai minggu itu (Mbah Wowo sampai datanya cukup) |
+
+Pulau harian dijeda karena rata-rata tontonannya turun dari 971 ke 410. Untuk melanjutkannya, isi `HARIAN` di
+`jadwal.py` dengan `"episode"`.
+
+Kok Gitu: ceritanya di `data/kokgitu.json` (yang boleh tayang diberi `"siap": true`), adegannya satu berkas per
+cerita di `tigad/kg_*.py`, panggung bersamanya di `tigad/kokgitu3d.py`. Workflow "Kok Gitu 3D tayang" yang
+mengunggah; workflow "Kok Gitu 3D" hanya membuat contoh ke branch `contoh-kokgitu`.
 
 Parodi Pulau dibuat 3D di Blender (workflow "Parodi Pulau 3D", `tigad/parodi3d.py`), dengan cerita baru dari
 Gemini tiap tayang. Kalau langkah 3D gagal, workflow itu langsung mengunggah versi 2,5D (`tetangga.py`) untuk
@@ -59,7 +65,7 @@ video, lalu menulis rencana jam tayang dua hari ke depan di `belajar.json`. Hasi
 
 - Tiap format dapat jam tayang yang paling ramai sejauh ini. Satu dari lima hari, format itu mencoba jam yang
   paling jarang dicoba, supaya channel terus belajar.
-- Format untuk hari Minggu dipilih dari skor rata-rata Kenapa Ya, Mbah Wowo dan Parodi. Video tambahan
+- Format untuk hari Minggu dipilih dari skor rata-rata Kok Gitu, Kenapa Ya, Mbah Wowo dan Parodi. Video tambahan
   (bonus) dimatikan selama jadwal tema berjalan.
 - Topik Mbah Wowo yang ramai lebih sering dipilih, dan judul Parodi yang paling laris dipakai sebagai contoh
   untuk cerita baru.
