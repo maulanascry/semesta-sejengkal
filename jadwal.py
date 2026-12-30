@@ -8,15 +8,15 @@ unless the run starts after the air time itself, in which case the video goes pu
 
     python jadwal.py "<cron string of the trigger>"   -> prints episode / fakta / parodi / none
     python jadwal.py --publish "<cron string>"        -> prints the air time (UTC, RFC 3339) of that slot
-    python jadwal.py --crons [kind]                   -> prints the cron lines for the workflow (kenapa: kenapa3d.yml, parodi: parodi3d.yml)
+    python jadwal.py --crons [kind]                   -> prints the cron lines for the workflow (kenapa: kenapa3d.yml, parodi: parodi3d.yml, kokgitu: kokgitu3d.yml)
     python jadwal.py --show [days]                    -> prints the plan for the coming days (WIB)
     python jadwal.py --day "<cron string>"            -> prints the WIB date of the slot this cron wakes for
     python jadwal.py --mark "<cron string>"           -> prints the mark for unggahan.json (kind, or kind+ for a bonus)
 
-Daily themes (from TEMA_FROM): Pulau (episode) airs every day, plus one rotating format a day:
-Monday and Thursday Kenapa Ya, Tuesday and Friday Mbah Wowo (fakta), Wednesday and Saturday Parodi, and on
-Sunday the format that did best with viewers (belajar.json "minggu"; Mbah Wowo until there is data).
-That is 2 videos a day; the bonus video is off while the themes run.
+Daily themes (from TEMA_FROM): one video a day. Monday, Wednesday and Friday Kok Gitu, Tuesday and Saturday Kenapa Ya,
+Thursday Mbah Wowo (fakta), and on Sunday the format that did best with viewers (belajar.json "minggu").
+When every finished Kok Gitu story has aired, its days go to Parodi, so no day stays empty. Pulau (episode) is
+paused: two seasons fell from 971 to 410 views an episode. The bonus video is off while the themes run.
 
 belajar.py, which reads how many people watched each video, writes a plan to belajar.json: the air time of each
 kind for the coming days, and some days one extra (bonus) video of the format that does best. A day with no
@@ -55,10 +55,12 @@ SLOTS = {
     "fakta": ["07:11", "09:27", "11:41", "12:23", "15:09", "16:03"],
     "parodi": ["12:51", "13:37", "20:57", "21:29", "21:53", "22:17"],   # 3D, in parodi3d.yml
     "kenapa": ["10:13", "10:47", "11:19", "14:21", "14:53", "16:37"],   # 3D, in kenapa3d.yml
+    "kokgitu": ["17:33", "18:23", "19:11", "20:07", "21:13", "21:41"],  # 3D, in kokgitu3d.yml
 }
 # the 3D videos take over an hour on GitHub, so they wake earlier than the others (Parodi: parodi3d.yml)
 LEADS = {"kenapa": (dt.timedelta(hours=4), dt.timedelta(hours=2)),
-         "parodi": (dt.timedelta(hours=4), dt.timedelta(hours=2))}
+         "parodi": (dt.timedelta(hours=4), dt.timedelta(hours=2)),
+         "kokgitu": (dt.timedelta(hours=4), dt.timedelta(hours=2))}
 
 
 def leads(kind):
@@ -69,21 +71,37 @@ FIXED = {}
 # a kind posts nothing before its first day
 START = {"fakta": "2026-12-16", "parodi": "2026-12-16", "kenapa": "2026-12-18"}
 
-# daily themes, chosen by the owner on 17 Dec 2026: 2 videos a day instead of 4
+# daily themes: fewer, better videos (proposed 30 Dec 2026, live once the owner merges this)
 TEMA_FROM = "2026-12-19"
-HARIAN = ("episode",)                    # every day
-GILIR = ("kenapa", "fakta", "parodi")    # one of these a day
-TEMA = {0: "kenapa", 1: "fakta", 2: "parodi", 3: "kenapa", 4: "fakta", 5: "parodi"}   # Monday = 0; Sunday: best
+HARIAN = ()                              # Pulau used to air every day; put "episode" back to resume it
+GILIR = ("kokgitu", "kenapa", "fakta", "parodi")    # one of these a day
+TEMA = {0: "kokgitu", 1: "kenapa", 2: "kokgitu", 3: "fakta", 4: "kokgitu", 5: "kenapa"}   # Monday = 0; Sunday: best
+
+
+def _json(nama, kosong):
+    try:
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), nama), encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return kosong
+
+
+def stok_kokgitu():
+    """Finished Kok Gitu stories ("siap" in data/kokgitu.json) that have not aired yet."""
+    used = set(_json("kokgitu_state.json", {}).get("used", []))
+    return sum(1 for c in _json(os.path.join("data", "kokgitu.json"), []) if c.get("siap") and c["id"] not in used)
 
 
 def tema(day):
     """The rotating format of that WIB date, or None before the themes start (then every format posts)."""
     if day.isoformat() < TEMA_FROM:
         return None
-    if day.weekday() in TEMA:
-        return TEMA[day.weekday()]
-    best = rencana(day).get("minggu")
-    return best if best in GILIR else "fakta"   # until there is data: Saturday is Parodi, Monday Kenapa Ya
+    t = TEMA.get(day.weekday()) or rencana(day).get("minggu")
+    if t not in GILIR:
+        t = "fakta"
+    if t == "kokgitu" and not stok_kokgitu() and not done("kokgitu", day.isoformat()):
+        t = "parodi"                            # no new story ready (a day already posted keeps its theme)
+    return t
 
 
 def tayang(kind, day):

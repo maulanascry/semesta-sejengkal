@@ -33,9 +33,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "belajar.json")
 REPORT = os.path.join(HERE, "LAPORAN_PENONTON.md")
 WIB = jadwal.WIB
-NAMA = {"episode": "Pulau", "fakta": "Mbah Wowo", "parodi": "Parodi", "kenapa": "Kenapa Ya"}
+NAMA = {"episode": "Pulau", "fakta": "Mbah Wowo", "parodi": "Parodi", "kenapa": "Kenapa Ya",
+        "kokgitu": "Kok Gitu"}
 SUMBER = {"episode": "pulau_state.json", "fakta": "fakta_state.json", "parodi": "tetangga_state.json",
-          "kenapa": "kenapa_state.json"}
+          "kenapa": "kenapa_state.json", "kokgitu": "kokgitu_state.json"}
 UMUR = 72          # hours: a video's numbers at this age are its score
 MUDA = 18          # hours: younger videos are not counted yet
 COBA = 0.2         # share of days a format tries a less-tried air time

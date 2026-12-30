@@ -46,10 +46,10 @@ LOOK = {
 }
 
 SUASANA = {   # sky colour and glow, sun energy and colour, world colour and strength, front fill
-    "malam": dict(sky=(26, 34, 84), sky_s=1.0, sun=1.5, sun_c=(150, 172, 255), bg=(40, 52, 100), bg_s=0.42,
-                  fill=520),
-    "siang": dict(sky=(118, 190, 250), sky_s=0.95, sun=4.6, sun_c=(255, 236, 205), bg=(160, 186, 215), bg_s=0.45,
-                  fill=190),
+    "malam": dict(sky=(30, 42, 104), sky_s=1.0, sun=1.7, sun_c=(158, 180, 255), bg=(54, 68, 124), bg_s=0.55,
+                  fill=620),
+    "siang": dict(sky=(118, 190, 250), sky_s=0.95, sun=4.4, sun_c=(255, 236, 205), bg=(176, 200, 226), bg_s=0.6,
+                  fill=380),
 }
 
 
@@ -217,6 +217,10 @@ def desa(c, seed=3):
     for i, (x, rr) in enumerate(((-13, 8), (0, 6.5), (13, 9))):
         d.ball(f"bukit{i}", rr, (x, 32, -rr * 0.4), (84, 132, 104), (1.5, 0.6, 0.7), line=0, rough=0.95)
     pd.langit(c)
+    # Eevee ignores visible_shadow: without this the sky dome keeps the sun and the moonlight out
+    for m in bpy.data.materials:
+        if m.name.startswith(("langit_p", "matahari_bulat", "bulan_p", "bintang")):
+            m.shadow_method = "NONE"
 
 
 def suasana(c, spans):
@@ -278,17 +282,21 @@ def obor(c, nm, spans, s=1):
     h = tangan(nm, s)
     rt = d.empty(nm + ".obor", tuple(h), P["arm_r" if s > 0 else "arm_l"])
     d.cyl(nm + ".obor.batang", 0.035, 0.62, (h.x, h.y - 0.02, h.z - 0.2), (150, 112, 60), rt, verts=12, line=0.005)
-    api = d.ball(nm + ".obor.api", 0.13, (h.x, h.y - 0.02, h.z - 0.62), (255, 150, 40), (0.85, 0.85, 1.35), rt,
-                 line=0, seg=16)
-    api.data.materials[0] = pd._glow_mat("api_luar", (255, 120, 24), 5.0)
-    inti = d.ball(nm + ".obor.inti", 0.075, (h.x, h.y - 0.07, h.z - 0.58), (255, 240, 170), (0.8, 0.8, 1.3), rt,
-                  line=0, seg=12)
-    inti.data.materials[0] = pd._glow_mat("api_dalam", (255, 226, 130), 7.0)
+    api = d.empty(nm + ".obor.api", (h.x, h.y - 0.02, h.z - 0.5), rt)       # it flickers as one, from the wick up
+    luar, dalam = pd._glow_mat("api_luar", (255, 106, 10), 1.7), pd._glow_mat("api_dalam", (255, 214, 70), 2.2)
+    x, y, z = h.x, h.y - 0.02, h.z - 0.6
+    for bag, m, ob in (("bola", luar, d.ball(nm + ".api.bola", 0.12, (x, y, z), (255, 150, 40), (1, 1, 1.05), api, line=0, seg=16)),
+                       ("lidah", luar, d.cyl(nm + ".api.lidah", 0.113, 0.26, (x, y, z - 0.16), (255, 150, 40), api, rot=(R(180), 0, 0), r2=0.004,
+                                             verts=16, line=0)),
+                       ("inti1", dalam, d.ball(nm + ".api.inti1", 0.072, (x, y - 0.07, z + 0.01), (255, 240, 170), (0.9, 0.9, 1.3), api, line=0, seg=12)),
+                       ("inti2", dalam, d.ball(nm + ".api.inti2", 0.072, (x, y + 0.07, z + 0.01), (255, 240, 170), (0.9, 0.9, 1.3), api, line=0, seg=12))):
+        ob.data.materials[0] = m
+        m.shadow_method = "NONE"
     full = tuple(api.scale)
     r = random.Random(nm)
     for a, b in spans:
         for f in range(a, b + 1, 3):
-            k = r.uniform(0.85, 1.2)
+            k = r.uniform(0.8, 1.25)
             d.key(api, f, scale=(full[0] * r.uniform(0.9, 1.1), full[1], full[2] * k))
     tampil(c, rt, spans)
     return rt

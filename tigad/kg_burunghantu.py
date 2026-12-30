@@ -42,10 +42,12 @@ def kotak(name, x, y, z, papan=True):
                      bevel=0.012, rot=(0, R(a), 0))
         d.restyle(atap, d.stripe_mat("atap_kotak", (196, 72, 54), (158, 52, 42), 9.0, along="Y", width=0.2))
     d.box(name + ".teras", (0.66, 0.2, 0.04), (x, y - 0.43, z - 0.36), tua, rt, bevel=0.01, line=0.006)
-    if papan:
-        d.box(name + ".papan", (0.44, 0.03, 0.17), (x, y - 0.4, z + 0.33), (250, 240, 214), rt, bevel=0.01, line=0.006,
+    if papan:                                        # the sign hangs under the box, clear of the bird's face
+        for s_ in (-1, 1):
+            d.cyl(f"{name}.tali{s_}", 0.008, 0.12, (x + 0.2 * s_, y - 0.46, z - 0.42), (120, 90, 56), rt, verts=8, line=0)
+        d.box(name + ".papan", (0.62, 0.035, 0.24), (x, y - 0.46, z - 0.56), (250, 240, 214), rt, bevel=0.012, line=0.007,
               rot=(0, R(-4), 0))
-        t = pk.text(name + ".tulisan", "KOS", (x, y - 0.425, z + 0.325), 0.15, (190, 40, 40), emit=0.3,
+        t = pk.text(name + ".tulisan", "KOS", (x, y - 0.49, z - 0.565), 0.21, (190, 40, 40), emit=0.3,
                     rot=(R(90), R(-4), 0))
         d.keep(t, rt)
     return rt
@@ -213,6 +215,7 @@ def tulang(c, f0, f1):
         a = f0 + int(i * 0.9)
         x0, x1, y1 = r.uniform(-0.2, 0.2), r.uniform(-0.5, 0.6), r.uniform(0.0, 0.7)
         d.key(b, 0, scale=(0, 0, 0), location=(x0, MUKA - 0.1, KZ - 0.2))
+        d.key(b, a - 1, scale=(0, 0, 0))
         d.key(b, a, scale=(1, 1, 1), location=(x0, MUKA - 0.1, KZ - 0.2), rotation_euler=(r.uniform(0, 3), 0, 0))
         d.key(b, a + 9, location=((x0 + x1) / 2, (MUKA + y1) / 2, 1.3), rotation_euler=(r.uniform(3, 6), 2, 1))
         d.key(b, a + 15, location=(x1, y1, 0.1), scale=(1, 1, 1), rotation_euler=(r.uniform(6, 9), 3, 2))
@@ -313,7 +316,7 @@ def build(c):
     fs = K(2, "Katanya")
     noleh(B, [(f0, (0, 0, 0)), (fs, (0, 0, 0)), (fs + 9, (0, 0, 120)), (fs + 18, (0, 0, 240)), (fs + 27, (0, 0, 360)),
               (f1, (0, 0, 360))])
-    c.lensa("senyum", f0, f1, ((0.1, -2.7, 1.55), (-0.28, 0.6, 2.0)), ((-0.05, -2.25, 1.65), (-0.3, 0.6, 2.05)), 30)
+    c.lensa("senyum", f0, f1, ((-0.1, -2.7, 1.5), (-0.46, 0.6, 1.95)), ((-0.2, -2.25, 1.6), (-0.47, 0.6, 2.0)), 30)
 
     # --- 3. Night after night they throw things; the bird keeps them.
     f0, fk, fz, f1 = A(3), K(3, "Malam", 2), K(3, "Burungnya"), Z(3)
@@ -332,8 +335,8 @@ def build(c):
         kg.tampil(c, rt, [(kena - 10, kena + 7)])
         # duck, then pop back up
         sar = SARANG
-        for f, dz in ((kena - 4, 0), (kena, -0.36), (kena + 9, -0.36), (kena + 13, 0.02), (kena + 16, 0)):
-            d.key(B["root"], f, location=(sar[0], sar[1], sar[2] + dz))
+        for f, q in ((kena - 4, 1), (kena, 0.5), (kena + 9, 0.5), (kena + 13, 1.1), (kena + 16, 1)):
+            d.key(B["root"], f, location=sar, scale=(1.12 * (1.5 - 0.5 * q), 1.12, 1.12 * q))
         kot = bpy.data.objects["kotak"]
         for j, a_ in enumerate((0, 5, -4, 3, -2, 0)):
             d.key(kot, kena + j * 2, rotation_euler=(0, R(a_ * s), 0))
@@ -351,7 +354,7 @@ def build(c):
     # --- 4. Pak RT climbs up himself, and opens the door.
     f0, f1, fo, fdan = A(4), Z(4), K(4, "Dia"), K(4, "dan")
     T = O["Rt"]
-    pindah(B, f0, (KX, KY + 0.12, KZ - 0.7))
+    pindah(B, f0, (0, -60, 0))                      # only the dark hole to look at
     noleh(B, [(f0, (0, 0, 0))])
     r_ = T["root"]
     kg.taruh(c, T, f0, (TANGGA[0], TANGGA[1], 0.1), 62)
@@ -412,7 +415,7 @@ def build(c):
     for i, (x, y) in enumerate(pos):
         rt = benda3d.tikus(f"tikus{i}")
         rt.location = (x, y, 0.09 if x > -2.1 else 0.02)
-        rt.rotation_euler = (0, 0, R(r.uniform(150, 260)))
+        rt.rotation_euler = (0, 0, R(r.uniform(-120, -30)))
         rt.scale = (2.5, 2.5, 2.5)
         merah = pd._glow_mat("mata_tikus", (255, 60, 40), 4.0)
         for ob in list(bpy.data.objects):
@@ -513,7 +516,7 @@ def build(c):
     g.frown(M, fp, f1 - 4)
     kg.lengan(M, "arm_l", [(f0, (-48, 0, 52)), (f1, (-48, 0, 52)), (f1 + 1, (0, 0, 0))])
     kg.lengan(M, "arm_r", [(f0, (-58, 0, -52)), (f1, (-58, 0, -52)), (f1 + 1, (0, 0, 0))])
-    c.lensa("antre", f0, fp - 1, ((3.2, -4.0, 1.75), (1.9, 0.3, 1.15)), ((1.2, -3.9, 1.7), (1.0, 0.2, 1.2)), 28, 6)
+    c.lensa("antre", f0, fp - 1, ((-0.2, -3.4, 1.8), (3.0, 0.45, 1.15)), ((-0.5, -3.3, 1.75), (1.35, 0.1, 1.25)), 28, 6)
     c.lensa("paling_depan", fp, f1, ((-0.05, -2.9, 1.6), (-0.15, 0.0, 1.5)), ((-0.1, -2.35, 1.65), (-0.12, 0.0, 1.58)), 29, 6)
 
     # --- 10. Somewhere else it starts all over: the last picture is the first one.

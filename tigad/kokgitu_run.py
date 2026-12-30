@@ -26,7 +26,6 @@ FPS = 24
 SR = 44100
 BANK = os.path.join(ROOT, "data", "kokgitu.json")
 STATE = os.path.join(ROOT, "kokgitu_state.json")
-SIAP = {"burung-hantu"}          # stories whose 3D choreography is written (kokgitu3d.CERITA)
 
 
 def log(*a):
@@ -54,11 +53,122 @@ def _keluar(**kv):
             f.write("".join(f"{k}={v}\n" for k, v in kv.items()))
 
 
+# --- the narrator --------------------------------------------------------------------------------------
+JEDA = 0.12              # air between two takes
+
+
+def celah(path):
+    """Silent gaps in a take: [(start, end), ...] in seconds."""
+    import numpy as np
+    with wave.open(path, "rb") as w:
+        a = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32).reshape(-1, w.getnchannels())[:, 0]
+        sr = w.getframerate()
+    hop = int(sr * 0.01)
+    a = a[:len(a) // hop * hop].reshape(-1, hop)
+    rms = np.sqrt((a ** 2).mean(1) + 1)
+    sunyi = rms < max(60.0, np.percentile(rms, 95) * 0.045)
+    out, i = [], 0
+    while i < len(sunyi):
+        if sunyi[i]:
+            j = i
+            while j < len(sunyi) and sunyi[j]:
+                j += 1
+            if j - i >= 7 and i > 0:
+                out.append((i * 0.01, j * 0.01))
+            i = j
+        i += 1
+    return out
+
+
+def paskan(kata, gaps, dur):
+    """Gemini gives no word times. Spread the words by length, then pin every full stop and comma to a real
+    pause in the take, so cuts and captions land on the word."""
+    bobot = [len(bersih(w)) + 2.0 for w in kata]
+    out, t0, i0 = [], 0.0, 0
+    henti = [i for i, w in enumerate(kata) if w[-1] in ".,!?" and i < len(kata) - 1]
+    for i in henti + [len(kata) - 1]:
+        sisa = sum(bobot[i0:]) + 1.5 * sum(1 for h in henti if h >= i0)
+        kira = t0 + (dur - t0) * (sum(bobot[i0:i + 1]) + 0.7) / sisa
+        t1 = nxt = dur
+        if i < len(kata) - 1:
+            dekat = [(abs((a + b) / 2 - kira) - 0.6 * (b - a), a, b) for a, b in gaps if a > t0 + 0.12 * (i - i0 + 1)]
+            if dekat and min(dekat)[0] < max(0.45, 0.35 * (kira - t0)):
+                _, t1, nxt = min(dekat)
+            else:
+                t1 = nxt = kira
+        tot, t = sum(bobot[i0:i + 1]), t0
+        for w, b in zip(kata[i0:i + 1], bobot[i0:i + 1]):
+            d = (t1 - t0) * b / tot
+            out.append((w, t, t + d * 0.95))
+            t += d
+        t0, i0 = nxt, i + 1
+    return out
+
+
+def rekam(st, kerja, diam=False):
+    """Record the story in a few takes (story["rekam"]: [[beat, beat], mood]) and join them.
+    Few takes, because the free Gemini voice allows only about ten a day per model; and a take of two or
+    three lines keeps its flow, where single lines each start cold."""
+    import kokbeda
+    import semesta_voice
+    semesta_voice.STYLE["jebak"] = ("Say this in Indonesian like a sly storyteller: a tense, juicy whisper at first, "
+                                    "then a sudden loud, shocked shout from the word Brak, fast, very expressive")
+    kokbeda.MOODS.setdefault("jebak", ("+6%", "+0Hz"))
+    kokbeda.MOODS.setdefault("lucu", ("+10%", "+2Hz"))
+    semesta_voice.install(kokbeda)
+    gemini = getattr(kokbeda, "_semesta_state", {"ok": False})
+    ambil = st.get("rekam") or [[[i], semesta_voice.mood_of(b)] for i, b in enumerate(st["beats"])]
+    for coba in range(2):
+        try:
+            hasil, bagian, t = {}, [], 0.0
+            for k, (beats, mood) in enumerate(ambil):
+                teks = " ".join(st["beats"][i]["teks"] for i in beats)
+                wav = os.path.join(kerja, f"v{k}.wav")
+                if diam:
+                    rough, dur = kokbeda.silent_timing(teks)
+                    tulis_wav(wav, [0.0] * int(dur * SR))
+                else:
+                    mp3 = os.path.join(kerja, f"v{k}.mp3")
+                    rough = kokbeda.synthesize(teks, mp3, mood)
+                    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", mp3, "-ar", str(SR), "-ac", "1", wav], check=True)
+                    dur = kokbeda.duration(wav)
+                if not diam and gemini["ok"]:
+                    kata = paskan(teks.split(), celah(wav), dur)
+                elif not diam:
+                    kata = kokbeda.align(teks, rough, dur)
+                else:
+                    kata = rough
+                j = 0
+                for i in beats:
+                    n = len(st["beats"][i]["teks"].split())
+                    hasil[i] = [(w, t + a, t + b) for w, a, b in kata[j:j + n]]
+                    j += n
+                bagian.append(wav)
+                t += dur + JEDA
+            break
+        except semesta_voice._Restart:
+            log("ulang semua baris dengan suara cadangan")
+    segs, kata = [], []
+    for i in range(len(st["beats"])):
+        a = 0.0 if i == 0 else hasil[i][0][1] - 0.03
+        b = t if i + 1 == len(st["beats"]) else hasil[i + 1][0][1] - 0.03
+        segs.append({"seg": i, "text": st["beats"][i]["teks"], "start": round(a, 3), "end": round(b, 3)})
+        kata += [[w, round(x, 3), round(y, 3)] for w, x, y in hasil[i]]
+    voice = os.path.join(kerja, "voice.wav")
+    inp = [x for p in bagian for x in ("-i", p)]
+    f = "".join(f"[{k}:a]apad=pad_dur={JEDA}[a{k}];" for k in range(len(bagian)))
+    f += "".join(f"[a{k}]" for k in range(len(bagian))) + f"concat=n={len(bagian)}:v=0:a=1[o]"
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *inp, "-filter_complex", f, "-map", "[o]", "-ar", str(SR), "-ac", "2",
+                    voice], check=True)
+    dari = "diam" if diam else "gemini" if gemini["ok"] else "cadangan"
+    return segs, kata, voice, t, dari
+
+
 def suara(args):
     state = baca(STATE, {"used": []})
     sid = args.story
     if not sid:
-        sisa = [s["id"] for s in baca(BANK, []) if s["id"] in SIAP and s["id"] not in state["used"]]
+        sisa = [s["id"] for s in baca(BANK, []) if s.get("siap") and s["id"] not in state["used"]]
         if not sisa:                                 # a scheduled run never reposts a story
             log("(info) Semua cerita Kok Gitu sudah tayang, slot ini dilewati.")
             _keluar(skip=1)
@@ -66,20 +176,11 @@ def suara(args):
         sid = sisa[0]
     st = cerita(sid)
     log("cerita:", st["id"], "|", st["judul"])
-    import kokbeda
-    import semesta_voice
-    kokbeda.TAIL = 0.1                               # hardly any air between lines
-    semesta_voice.install(kokbeda)
     kerja = os.path.join(args.dir, "kerja")
     os.makedirs(kerja, exist_ok=True)
-    scenes = [{"narration": b["teks"], "mood": semesta_voice.mood_of(b), "type": "cerita", "beat": i}
-              for i, b in enumerate(st["beats"])]
-    timeline, voice, _, total = semesta_voice.build_audio(kokbeda, {"object": "kokgitu", "scenes": scenes}, kerja,
-                                                          silent=args.silent)
-    segs = [{"seg": i, "text": sc["narration"], "start": round(tl["start"], 3),
-             "end": round(tl["start"] + tl["dur"], 3)} for i, (sc, tl) in enumerate(zip(scenes, timeline))]
-    kata = [[w, round(s, 3), round(e, 3)] for tl in timeline for w, s, e in tl["words"]]
-    timing = {"fps": FPS, "story": sid, "segs": segs, "total": round(total + 0.05, 3), "kata": kata}
+    segs, kata, voice, total, dari = rekam(st, kerja, args.silent)
+    log("suara:", dari)
+    timing = {"fps": FPS, "story": sid, "segs": segs, "total": round(total + 0.05, 3), "kata": kata, "suara": dari}
     with open(os.path.join(args.dir, "waktu.json"), "w", encoding="utf-8") as f:
         json.dump(timing, f, ensure_ascii=False, indent=1)
     shutil.copy(voice, os.path.join(args.dir, "suara.wav"))

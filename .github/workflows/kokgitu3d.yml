@@ -82,8 +82,13 @@ jobs:
       - name: Install Blender 4.0
         run: |
           sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft*.sources
-          sudo apt-get update -qq || true
-          sudo apt-get install -y -qq blender xvfb
+          # the Ubuntu mirror sometimes hangs on one machine: give up after 5 minutes and try again
+          for i in 1 2 3; do
+            sudo timeout 60 apt-get update -qq || true
+            sudo timeout 300 apt-get install -y -qq blender xvfb && break
+            sudo dpkg --configure -a || true
+          done
+          blender --version | head -1
       - name: Render
         run: |
           mkdir -p frames

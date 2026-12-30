@@ -1,6 +1,7 @@
 [
  {
   "id": "burung-hantu",
+  "siap": true,
   "judul": "Satu Kampung Takut Burung Hantu, Mbah Ini Malah Bikinin Rumah",
   "sampul": ["DITAKUTI WARGA", "KOK DIKASIH RUMAH?!"],
   "beats": [
@@ -16,6 +17,7 @@
    {"teks": "Besoknya satu kampung antre minta dibikinin kotak. Paling depan, Pak RT. Linggisnya dijual.", "emosi": "nyolot", "kunci": ["antre", "dijual"]},
    {"teks": "Sekarang cuma kampung sebelah yang belum tahu. Di sana...", "emosi": "bisik", "kunci": ["sebelah"]}
   ],
+  "rekam": [[[0, 1], "nyolot"], [[2, 3], "nyolot"], [[4, 5], "jebak"], [[6, 7], "nyolot"], [[8, 9, 10], "lucu"]],
   "tempel": [
    {"seg": 1, "kata": "bunyi", "tampil": 1.1, "jenis": "teriak", "teks": "KREEEK!!"},
    {"seg": 3, "kata": "Malam", "ke": 1, "tampil": 1.8, "jenis": "pil", "teks": "MALAM 1"},
