@@ -8,7 +8,7 @@ unless the run starts after the air time itself, in which case the video goes pu
 
     python jadwal.py "<cron string of the trigger>"   -> prints episode / fakta / parodi / none
     python jadwal.py --publish "<cron string>"        -> prints the air time (UTC, RFC 3339) of that slot
-    python jadwal.py --crons [kind]                   -> prints the cron lines for the workflow (kenapa: kenapa3d.yml, parodi: parodi3d.yml, kokgitu: kokgitu3d.yml)
+    python jadwal.py --crons [kind]                   -> prints the cron lines for the workflow (kenapa: kenapa3d.yml, parodi: parodi3d.yml, kokgitu: kokgitu3d_tayang.yml)
     python jadwal.py --show [days]                    -> prints the plan for the coming days (WIB)
     python jadwal.py --day "<cron string>"            -> prints the WIB date of the slot this cron wakes for
     python jadwal.py --mark "<cron string>"           -> prints the mark for unggahan.json (kind, or kind+ for a bonus)
@@ -55,7 +55,7 @@ SLOTS = {
     "fakta": ["07:11", "09:27", "11:41", "12:23", "15:09", "16:03"],
     "parodi": ["12:51", "13:37", "20:57", "21:29", "21:53", "22:17"],   # 3D, in parodi3d.yml
     "kenapa": ["10:13", "10:47", "11:19", "14:21", "14:53", "16:37"],   # 3D, in kenapa3d.yml
-    "kokgitu": ["17:33", "18:23", "19:11", "20:07", "21:13", "21:41"],  # 3D, in kokgitu3d.yml
+    "kokgitu": ["17:33", "18:23", "19:11", "20:07", "21:13", "21:41"],  # 3D, in kokgitu3d_tayang.yml
 }
 # the 3D videos take over an hour on GitHub, so they wake earlier than the others (Parodi: parodi3d.yml)
 LEADS = {"kenapa": (dt.timedelta(hours=4), dt.timedelta(hours=2)),
