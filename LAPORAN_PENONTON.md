@@ -1,6 +1,6 @@
 # Laporan penonton Semesta Sejengkal
 
-Diperbarui 30 Dec 2026 00:19 WIB. Dibuat otomatis oleh belajar.py.
+Diperbarui 31 Dec 2026 00:16 WIB. Dibuat otomatis oleh belajar.py.
 
 Angka 3 hari = skor video saat umurnya 3 hari (tonton + 10 per like + 30 per komentar). Video yang lebih muda pakai perkiraan.
 
@@ -8,10 +8,10 @@ Angka 3 hari = skor video saat umurnya 3 hari (tonton + 10 per like + 30 per kom
 
 | Format | Video dihitung | Skor tengah 3 hari | Jam tayang terbaik |
 |---|---|---|---|
-| Pulau | 13 | 621 | 19:43 WIB |
-| Mbah Wowo | 5 | 624 | 16:03 WIB |
+| Pulau | 14 | 667 | 19:43 WIB |
+| Mbah Wowo | 6 | 408 | 12:23 WIB |
 | Parodi | 6 | 1344 | 21:29 WIB |
-| Kenapa Ya | 3 | 1266 | 10:13 WIB |
+| Kenapa Ya | 3 | 1110 | 10:13 WIB |
 
 ## 10 video teratas
 
@@ -26,20 +26,21 @@ Angka 3 hari = skor video saat umurnya 3 hari (tonton + 10 per like + 30 per kom
 | Semua bilang Slamet bodoh. Lihat akhirnya 😂 #Shorts | Parodi | 1205 | 8 | 1 |
 | Heru melawan! Siapa yang salah? / Semesta Sejengkal Ep 3 #Shorts | Pulau | 1177 | 5 | 2 |
 | Akhir musim: siapa yang menang? / Semesta Sejengkal Ep 6 #Shorts | Pulau | 1045 | 4 | 0 |
-| Hiu lebih tua daripada pohon?! Mbah Wowo serius 😳 #Shorts | Mbah Wowo | 858 | 7 | 1 |
+| Baru tahu! Kenapa daun putri malu menutup kalau disentuh? 🤔 #Shorts | Kenapa Ya | 856 | 9 | 1 |
 
 ## Rencana jam tayang
 
-- Rabu 30 Dec: Pulau 18:07 (jam terbaik), Parodi 21:53 (jam terbaik)
 - Kamis 31 Dec: Pulau 18:07 (jam terbaik), Kenapa Ya 16:37 (acak, data belum cukup)
 - Jumat 01 Jan: Pulau 17:21 (jam terbaik), Mbah Wowo 16:03 (jam terbaik)
+- Sabtu 02 Jan: Pulau 17:21 (jam terbaik), Parodi 21:53 (jam terbaik)
 
 ## Topik Mbah Wowo
 
 Bobot lebih dari 1 artinya topik itu lebih sering dipilih.
 
-- laut dalam: 1.27
-- hewan Indonesia: 1.1
-- laut Indonesia: 1.1
-- hewan aneh: 0.83
-- alam dan cuaca: 0.78
+- laut dalam: 1.34
+- hewan Indonesia: 1.17
+- laut Indonesia: 1.16
+- hewan aneh: 0.88
+- alam dan cuaca: 0.83
+- hewan darat: 0.76
