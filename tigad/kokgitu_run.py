@@ -438,7 +438,7 @@ def gabung(args):
     mix = os.path.join(kerja, "mix.wav")
     campur(st, timing, os.path.join(args.dir, "suara.wav"), dur, mix, kerja)
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-framerate", str(FPS), "-i", os.path.join(kerja, "%05d.jpg"),
-                    "-i", mix, "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "19",
+                    "-i", mix, "-map", "0:v", "-map", "1:a", "-vf", "eq=gamma=1.18:saturation=1.06", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "21",
                     "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", args.out], check=True)
     shutil.rmtree(kerja, ignore_errors=True)
     log("video:", args.out)
