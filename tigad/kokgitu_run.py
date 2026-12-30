@@ -1,0 +1,389 @@
+"""The 3D "Kok Gitu?" video, step by step (each step is its own GitHub Actions job).
+
+    python tigad/kokgitu_run.py suara  DIR [--story ID] [--silent] [--auto]             narrator + word timings -> DIR
+    blender ... -P tigad/kokgitu3d.py -- DIR/waktu.json FRAMES 720 1280 dariA-B         (render, in chunks)
+    python tigad/kokgitu_run.py gabung DIR FRAMES OUT.mp4                               captions + sound -> mp4
+    python tigad/kokgitu_run.py unggah DIR OUT.mp4                                      YouTube (private + publishAt)
+
+The pictures cut on spoken words, so the word times travel with the timing file ("kata").
+"""
+import argparse
+import glob
+import json
+import math
+import os
+import shutil
+import subprocess
+import sys
+import wave
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, ROOT)
+sys.path.insert(0, HERE)
+
+FPS = 24
+SR = 44100
+BANK = os.path.join(ROOT, "data", "kokgitu.json")
+STATE = os.path.join(ROOT, "kokgitu_state.json")
+SIAP = {"burung-hantu"}          # stories whose 3D choreography is written (kokgitu3d.CERITA)
+
+
+def log(*a):
+    print(*a, flush=True)
+
+
+def bersih(w):
+    return "".join(ch for ch in w.lower() if ch.isalnum())
+
+
+def baca(path, kosong):
+    if not os.path.exists(path):
+        return kosong
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def cerita(sid):
+    return next(s for s in baca(BANK, []) if s["id"] == sid)
+
+
+def _keluar(**kv):
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+            f.write("".join(f"{k}={v}\n" for k, v in kv.items()))
+
+
+def suara(args):
+    state = baca(STATE, {"used": []})
+    sid = args.story
+    if not sid:
+        sisa = [s["id"] for s in baca(BANK, []) if s["id"] in SIAP and s["id"] not in state["used"]]
+        if not sisa:                                 # a scheduled run never reposts a story
+            log("(info) Semua cerita Kok Gitu sudah tayang, slot ini dilewati.")
+            _keluar(skip=1)
+            return
+        sid = sisa[0]
+    st = cerita(sid)
+    log("cerita:", st["id"], "|", st["judul"])
+    import kokbeda
+    import semesta_voice
+    kokbeda.TAIL = 0.1                               # hardly any air between lines
+    semesta_voice.install(kokbeda)
+    kerja = os.path.join(args.dir, "kerja")
+    os.makedirs(kerja, exist_ok=True)
+    scenes = [{"narration": b["teks"], "mood": semesta_voice.mood_of(b), "type": "cerita", "beat": i}
+              for i, b in enumerate(st["beats"])]
+    timeline, voice, _, total = semesta_voice.build_audio(kokbeda, {"object": "kokgitu", "scenes": scenes}, kerja,
+                                                          silent=args.silent)
+    segs = [{"seg": i, "text": sc["narration"], "start": round(tl["start"], 3),
+             "end": round(tl["start"] + tl["dur"], 3)} for i, (sc, tl) in enumerate(zip(scenes, timeline))]
+    kata = [[w, round(s, 3), round(e, 3)] for tl in timeline for w, s, e in tl["words"]]
+    timing = {"fps": FPS, "story": sid, "segs": segs, "total": round(total + 0.05, 3), "kata": kata}
+    with open(os.path.join(args.dir, "waktu.json"), "w", encoding="utf-8") as f:
+        json.dump(timing, f, ensure_ascii=False, indent=1)
+    shutil.copy(voice, os.path.join(args.dir, "suara.wav"))
+    shutil.rmtree(kerja, ignore_errors=True)
+    n = 1 + round(timing["total"] * FPS)
+    for s in segs:
+        log(f"  {s['seg']}: {s['start']:.2f}-{s['end']:.2f}  {s['text'][:60]}")
+    log(f"total {timing['total']:.1f} s, {n} frame")
+    _keluar(frames=n, story=sid, skip=0)
+
+
+# --- when things happen ------------------------------------------------------------------------------
+def saat(timing, cue):
+    """Seconds of a cue: a word in a line ("kata", its "ke"-th time) or a fraction of the line ("u")."""
+    s = timing["segs"][cue["seg"]]
+    if "kata" in cue:
+        n = 0
+        for w, a, _ in timing["kata"]:
+            if s["start"] - 0.05 <= a < s["end"] and bersih(w) == bersih(cue["kata"]):
+                n += 1
+                if n == cue.get("ke", 1):
+                    return a + cue.get("geser", 0)
+        raise KeyError(cue)
+    return s["start"] + (s["end"] - s["start"]) * cue.get("u", 0) + cue.get("geser", 0)
+
+
+# --- pictures over the 3D ----------------------------------------------------------------------------
+def _tempel_teks(img, xy, text, f, fill, sw, rot=0, skala=1.0):
+    """Stroked text centred on xy, optionally tilted."""
+    from PIL import Image, ImageDraw
+    import tempel
+    w = int(ImageDraw.Draw(img).textlength(text, font=f)) + sw * 4
+    h = int(f.size * 1.6)
+    t = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    tempel.stroke_text(ImageDraw.Draw(t), (sw * 2, h * 0.18), text, f, fill, sw)
+    if skala != 1.0:
+        t = t.resize((max(1, int(w * skala)), max(1, int(h * skala))), Image.LANCZOS)
+    if rot:
+        t = t.rotate(rot, expand=True, resample=Image.BICUBIC)
+    img.alpha_composite(t, (max(0, int(xy[0] - t.width / 2)), max(0, int(xy[1] - t.height / 2))))
+
+
+def _muat(d, text, besar, lebar):
+    import tempel
+    while d.textlength(text, font=tempel.font(besar)) > lebar:
+        besar -= 4
+    return tempel.font(besar)
+
+
+def pop(t, lama=0.16):
+    """0.6 -> 1.12 -> 1 in `lama` seconds."""
+    x = max(0.0, min(1.0, t / lama))
+    return 0.6 + 0.52 * math.sin(x * math.pi * 0.62) / math.sin(math.pi * 0.62 * 0.8) if x < 1 else 1.0
+
+
+def gambar_judul(img, baris, t):
+    """The hook, readable in the first frame: no fade-in, gone after 2.6 s."""
+    from PIL import ImageDraw
+    import tempel
+    d = ImageDraw.Draw(img)
+    y = 250 if t < 2.4 else 250 - 1600 * (t - 2.4)
+    for i, (b, besar, col) in enumerate(((baris[0], 104, (255, 255, 255)), (baris[1], 128, tempel.YEL))):
+        _tempel_teks(img, (tempel.W / 2, y + 122 * i), b, _muat(d, b, besar, 940), col, 13, rot=2 if i else -1)
+
+
+def teks_kata(img, t, groups, kunci):
+    """Two or three words at a time, big, the key word in yellow and popping."""
+    from PIL import ImageDraw
+    import tempel
+    d = ImageDraw.Draw(img)
+    for g in groups:
+        if not g["a"] <= t < g["b"]:
+            continue
+        f = _muat(d, " ".join(w for w, _, _ in g["w"]), 92, 960)
+        x = tempel.W / 2 - d.textlength(" ".join(w for w, _, _ in g["w"]), font=f) / 2
+        for w, s, _ in g["w"]:
+            lw = d.textlength(w, font=f)
+            if t >= s - 0.04:
+                hot = bersih(w) in kunci
+                k = pop(t - s + 0.04, 0.14) if hot else 1.0
+                _tempel_teks(img, (x + lw / 2, 1395), w, f, tempel.YEL if hot else (255, 255, 255), 11, skala=k * (1.08 if hot else 1))
+            x += lw + d.textlength(" ", font=f)
+        return
+
+
+def kelompok(kata):
+    out, cur = [], []
+    for w in kata:
+        cur.append(w)
+        if len(cur) >= 3 or w[0][-1:] in ".!?," or sum(len(x[0]) for x in cur) > 14:
+            out.append(cur)
+            cur = []
+    if cur:
+        out.append(cur)
+    gr = [{"w": g, "a": g[0][1] - 0.05, "b": g[-1][2] + 0.35} for g in out]
+    for a, b in zip(gr, gr[1:]):
+        a["b"] = min(a["b"], b["a"])
+    return gr
+
+
+def gambar_tempel(img, cues, t):
+    from PIL import ImageDraw
+    import tempel
+    d = ImageDraw.Draw(img)
+    for c in cues:
+        lt = t - c["t"]
+        if not 0 <= lt < c["tampil"]:
+            continue
+        k = pop(lt + 0.04)
+        if c["jenis"] == "teriak":
+            jx, jy = 9 * math.sin(lt * 71), 7 * math.cos(lt * 57)
+            _tempel_teks(img, (tempel.W / 2 + jx, 420 + jy), c["teks"], _muat(d, c["teks"], 190, 940), (255, 84, 60), 18,
+                         rot=-7, skala=k)
+        elif c["jenis"] == "pil":
+            f = tempel.font(int(66 * k))
+            w = d.textlength(c["teks"], font=f)
+            x, y = tempel.W / 2, 290
+            d.rounded_rectangle((x - w / 2 - 44, y - 54 * k, x + w / 2 + 44, y + 54 * k), radius=54, fill=(24, 22, 48, 235),
+                                outline=(255, 214, 40), width=6)
+            d.text((x - w / 2, y - f.size * 0.6), c["teks"], font=f, fill=(255, 255, 255))
+        elif c["jenis"] == "sumber":
+            f = tempel.font(38)
+            w = d.textlength(c["teks"], font=f)
+            x, y = tempel.W / 2, 262
+            d.rounded_rectangle((x - w / 2 - 30, y - 34, x + w / 2 + 30, y + 34), radius=34, fill=(250, 246, 232, 235))
+            d.text((x - w / 2, y - 24), c["teks"], font=f, fill=(34, 60, 44))
+
+
+# --- sounds the asset folder lacks -------------------------------------------------------------------
+def bunyi(nama):
+    import numpy as np
+    r = np.random.default_rng(5)
+
+    def t_(s):
+        return np.arange(int(s * SR)) / SR
+
+    if nama == "ketok":                              # hammer on a wooden box
+        out = np.zeros(int(3.2 * SR))
+        t = t_(0.09)
+        hit = np.sin(2 * np.pi * 410 * t) * np.exp(-t * 60) + 0.5 * r.normal(0, 1, len(t)) * np.exp(-t * 170)
+        for k in range(8):
+            i = int((0.16 + k * 0.375) * SR)
+            out[i:i + len(t)] += hit * 0.55
+        return out
+    if nama == "kreek":                              # a barn owl's hoarse, rising screech
+        t = t_(0.95)
+        f = 1500 + 900 * np.minimum(1, t / 0.5) + 130 * np.sin(2 * np.pi * 31 * t)
+        ph = 2 * np.pi * np.cumsum(f) / SR
+        n = np.convolve(r.normal(0, 1, len(t)), np.ones(3) / 3, "same")
+        env = np.minimum(1, t / 0.05) * np.minimum(1, (0.95 - t) / 0.16)
+        return 0.42 * env * (0.55 * np.sin(ph + 1.8 * n) + 0.3 * np.sin(2.02 * ph) + 0.5 * n)
+    if nama == "bleng":                              # a pan on a wooden box
+        t = t_(1.1)
+        return 0.36 * sum(a * np.sin(2 * np.pi * f * t) * np.exp(-t * d) for f, a, d in
+                          ((520, 1, 5), (1310, 0.7, 6), (2170, 0.5, 8), (3390, 0.35, 11)))
+    if nama == "tulang":                             # dry bones rattling down
+        out = np.zeros(int(1.5 * SR))
+        t = t_(0.05)
+        for _ in range(46):
+            i = int(r.uniform(0, 1.35) ** 1.15 * SR)
+            i = min(i, len(out) - len(t) - 1)
+            out[i:i + len(t)] += r.uniform(0.15, 0.5) * np.sin(2 * np.pi * r.uniform(900, 2300) * t) * np.exp(-t * 110)
+        return out
+    raise KeyError(nama)
+
+
+def tulis_wav(path, a):
+    import numpy as np
+    with wave.open(path, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(SR)
+        w.writeframes((np.clip(a, -1, 1) * 32000).astype(np.int16).tobytes())
+
+
+def campur(st, timing, voice, dur, out, kerja):
+    """Voice up front, music that changes with the story underneath, and a sound on every surprise."""
+    inputs, filt, mix = ["-i", voice], ["[0:a]volume=1.25,apad[v]"], ["[v]"]
+    n = 1
+
+    def tambah(path, at, extra):
+        nonlocal n
+        inputs.extend(["-i", path])
+        ms = max(0, int(at * 1000))
+        filt.append(f"[{n}:a]aformat=channel_layouts=stereo,{extra},adelay={ms}|{ms}[s{n}]")
+        mix.append(f"[s{n}]")
+        n += 1
+
+    awal = [timing["segs"][i]["start"] if i else 0.0 for _, i in st["musik"]] + [dur]
+    for (berkas, _), a, b in zip(st["musik"], awal, awal[1:]):
+        lama = b - a
+        tambah(os.path.join(ROOT, "assets", "music", berkas), a,
+               f"atrim=0:{lama:.3f},afade=t=in:d=0.08,afade=t=out:st={max(0, lama - 0.12):.3f}:d=0.12,volume=0.15")
+    for c in st["suara"]:
+        p = os.path.join(ROOT, "assets", "sfx", c["berkas"])
+        if not c["berkas"].endswith(".wav"):
+            p = os.path.join(kerja, c["berkas"] + ".wav")
+            if not os.path.exists(p):
+                tulis_wav(p, bunyi(c["berkas"]))
+        tambah(p, saat(timing, c), f"volume={c['vol']}")
+    filt.append("".join(mix) + f"amix=inputs={len(mix)}:duration=longest:normalize=0,atrim=0:{dur:.3f},"
+                "loudnorm=I=-14:TP=-1.2:LRA=9[a]")
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *inputs, "-filter_complex", ";".join(filt), "-map", "[a]",
+                    "-ar", str(SR), "-ac", "2", out], check=True)
+
+
+def lukis(img, st, timing, groups, cues, t):
+    import tempel
+    seg = next((s["seg"] for s in reversed(timing["segs"]) if t >= s["start"] - 0.05), 0)
+    img = tempel.vignette_top(img).convert("RGBA")
+    if t < 2.6:
+        gambar_judul(img, st["sampul"], t)
+    gambar_tempel(img, cues, t)
+    teks_kata(img, t, groups, {k.lower() for k in st["beats"][seg].get("kunci", [])})
+    tempel.badge(img)
+    return img.convert("RGB")
+
+
+def siapkan(dirname):
+    timing = baca(os.path.join(dirname, "waktu.json"), None)
+    st = cerita(timing["story"])
+    cues = [dict(c, t=saat(timing, c)) for c in st["tempel"]]
+    for c in cues:                                   # nothing outlives its own line
+        c["tampil"] = min(c["tampil"], timing["segs"][c["seg"]]["end"] - c["t"])
+    return timing, st, cues, kelompok(timing["kata"])
+
+
+def gabung(args):
+    from PIL import Image
+    import tempel
+    timing, st, cues, groups = siapkan(args.dir)
+    frames = sorted(glob.glob(os.path.join(args.frames, "**", "*.png"), recursive=True),
+                    key=lambda p: int(os.path.splitext(os.path.basename(p))[0]))
+    log(len(frames), "frame")
+    kerja = args.out + ".kerja"
+    os.makedirs(kerja, exist_ok=True)
+    for i, fp in enumerate(frames):
+        t = (int(os.path.splitext(os.path.basename(fp))[0]) - 1) / FPS
+        img = Image.open(fp).convert("RGB").resize((tempel.W, tempel.H), Image.LANCZOS)
+        lukis(img, st, timing, groups, cues, t).save(os.path.join(kerja, f"{i:05d}.jpg"), quality=92)
+    dur = len(frames) / FPS
+    mix = os.path.join(kerja, "mix.wav")
+    campur(st, timing, os.path.join(args.dir, "suara.wav"), dur, mix, kerja)
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-framerate", str(FPS), "-i", os.path.join(kerja, "%05d.jpg"),
+                    "-i", mix, "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "19",
+                    "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", args.out], check=True)
+    shutil.rmtree(kerja, ignore_errors=True)
+    log("video:", args.out)
+
+
+def unggah(args):
+    """Upload private with publishAt (jadwal.status), like the other formats. Never posts a story twice."""
+    import jadwal
+    import promosi
+    token = os.environ.get("YOUTUBE_TOKEN_JSON_SEMESTA", "").strip()
+    if not token:
+        log("(info) Secret YOUTUBE_TOKEN_JSON_SEMESTA belum diisi, upload dilewati.")
+        return
+    from googleapiclient.http import MediaFileUpload
+    from yt_auth import youtube_client
+    timing = baca(os.path.join(args.dir, "waktu.json"), None)
+    st = cerita(timing["story"])
+    state = baca(STATE, {"used": [], "history": []})
+    if st["id"] in state["used"]:
+        log("(info) cerita ini sudah pernah tayang, tidak diunggah lagi:", st["id"])
+        return
+    yt = youtube_client(token, log=log)
+    body = {"snippet": {"title": (st["judul"] + " #Shorts")[:100],
+                        "description": st["deskripsi"] + "\n\n" + st["tanya"] + "\n\nSuara: AI (text-to-speech). "
+                        "Animasi dibuat sendiri di Blender.\n\n#Shorts #KokGitu #AnimasiIndonesia #CeritaKampung",
+                        "tags": ["animasi indonesia", "cerita kampung", "kok gitu", "animasi 3d", "fakta unik"],
+                        "categoryId": "24", "defaultLanguage": "id", "defaultAudioLanguage": "id"},
+            "status": jadwal.status(os.environ.get("SEMESTA_PRIVACY") or "public")}
+    vid = yt.videos().insert(part="snippet,status", body=body,
+                             media_body=MediaFileUpload(args.video, chunksize=-1, resumable=True)).execute()["id"]
+    log("terunggah:", vid)
+    jadwal.tandai("kokgitu")
+    state["used"].append(st["id"])
+    state.setdefault("history", []).append({"id": st["id"], "judul": st["judul"], "video_id": vid, "gaya": "3d"})
+    with open(STATE, "w", encoding="utf-8") as f:
+        json.dump(state, f, ensure_ascii=False, indent=1)
+    try:
+        promosi.komentar(yt, vid, st["tanya"] + " 👇")
+    except Exception as e:      # noqa: BLE001
+        log("(peringatan) komentar gagal:", e)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    p = sub.add_parser("suara")
+    p.add_argument("dir")
+    p.add_argument("--story")
+    p.add_argument("--silent", action="store_true")
+    p = sub.add_parser("gabung")
+    p.add_argument("dir")
+    p.add_argument("frames")
+    p.add_argument("out")
+    p = sub.add_parser("unggah")
+    p.add_argument("dir")
+    p.add_argument("video")
+    args = ap.parse_args()
+    {"suara": suara, "gabung": gabung, "unggah": unggah}[args.cmd](args)
+
+
+if __name__ == "__main__":
+    main()

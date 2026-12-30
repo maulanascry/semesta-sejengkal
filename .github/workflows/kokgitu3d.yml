@@ -1,0 +1,148 @@
+name: Kok Gitu 3D
+
+# The 3D "Kok Gitu?" video. This version only makes samples: it runs when uji.json changes on the kok-gitu
+# branch (or by hand) and puts the result on the contoh-kokgitu branch. It never uploads to YouTube.
+on:
+  push:
+    branches: [kok-gitu]
+    paths: [uji.json]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: semesta3d-kokgitu
+  cancel-in-progress: true
+
+jobs:
+  suara:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      frames: ${{ steps.v.outputs.frames }}
+      mode: ${{ steps.v.outputs.mode }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install requests pillow numpy edge-tts
+      - name: Voice and word timings
+        id: v
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          KOKBEDA_VOICE: ${{ vars.SEMESTA_VOICE }}
+          SEMESTA_TTS_VOICE: ${{ vars.SEMESTA_TTS_VOICE }}
+        run: |
+          MODE=$(jq -r .mode uji.json); SUARA=$(jq -r .suara uji.json); CERITA=$(jq -r .cerita uji.json)
+          mkdir -p p3d
+          if [ "$SUARA" = "lama" ]; then
+            git fetch -q origin contoh-kokgitu
+            git show FETCH_HEAD:waktu.json > p3d/waktu.json
+            git show FETCH_HEAD:suara.mp3 > p3d/suara.mp3
+            ffmpeg -loglevel error -y -i p3d/suara.mp3 p3d/suara.wav && rm p3d/suara.mp3
+          else
+            SEMESTA_TTS="$SUARA" python tigad/kokgitu_run.py suara p3d --story "$CERITA"
+          fi
+          python - <<'P'
+          import json, os
+          u = json.load(open("uji.json")); t = json.load(open("p3d/waktu.json"))
+          n = 1 + round(t["total"] * t["fps"])
+          pilih = [1] + [1 + round((s["start"] + (s["end"] - s["start"]) * k) * t["fps"]) for s in t["segs"]
+                         for k in u.get("titik", [0.05, 0.3, 0.55, 0.8, 0.97])]
+          pilih = u.get("frame") or sorted(set(min(n, f) for f in pilih))
+          open("p3d/daftar.txt", "w").write(" ".join(map(str, pilih)))
+          open(os.environ["GITHUB_OUTPUT"], "a").write(f"frames={n}\nmode={u['mode']}\n")
+          P
+      - uses: actions/upload-artifact@v4
+        with:
+          name: suara
+          path: p3d
+          retention-days: 3
+
+  render:
+    needs: suara
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: suara
+          path: p3d
+      - name: Install Blender 4.0
+        run: |
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft*.sources
+          sudo apt-get update -qq || true
+          sudo apt-get install -y -qq blender xvfb
+      - name: Render
+        run: |
+          mkdir -p frames
+          P=${{ matrix.part }}; N=${{ needs.suara.outputs.frames }}
+          if [ "${{ needs.suara.outputs.mode }}" = "diam" ]; then
+            PICK=$(tr ' ' '\n' < p3d/daftar.txt | awk -v p=$P 'NR % 16 == p' | paste -sd, -); W=432; H=768
+          else
+            STEP=$(( (N + 15) / 16 )); A=$(( P * STEP + 1 )); B=$(( A + STEP - 1 )); W=720; H=1280
+            if [ $B -gt $N ]; then B=$N; fi
+            if [ $A -le $N ]; then PICK="dari$A-$B"; else PICK=""; fi
+          fi
+          echo "bagian $P: $PICK"
+          if [ -n "$PICK" ]; then
+            xvfb-run -a -s "-screen 0 1280x1024x24" blender -b --factory-startup -P tigad/kokgitu3d.py -- \
+              p3d/waktu.json frames $W $H "$PICK" > frames/log$P.txt 2>&1 || true
+            grep -vE "^Fra:|^Saved|^ Time" frames/log$P.txt | tail -40
+            grep -vE "^Fra:|^Saved|^ Time" frames/log$P.txt | tail -60 > frames/l && mv frames/l frames/log$P.txt
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frame-${{ matrix.part }}
+          path: frames
+          retention-days: 2
+          if-no-files-found: ignore
+
+  kumpul:
+    needs: [suara, render]
+    if: always() && needs.suara.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji
+          pip install pillow numpy
+      - uses: actions/download-artifact@v4
+        with:
+          name: suara
+          path: p3d
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frame-*
+          path: frames
+      - name: Put the result on the contoh-kokgitu branch
+        run: |
+          mkdir -p /tmp/c && cp p3d/waktu.json /tmp/c/
+          ffmpeg -loglevel error -y -i p3d/suara.wav -b:a 128k /tmp/c/suara.mp3
+          cat $(find frames -name 'log*.txt' | sort | head -16) > /tmp/c/log.txt || true
+          if [ "${{ needs.suara.outputs.mode }}" = "diam" ]; then
+            mkdir -p /tmp/c/diam
+            for f in $(find frames -name '*.png'); do ffmpeg -loglevel error -y -i $f -q:v 3 /tmp/c/diam/$(basename $f .png).jpg; done
+          else
+            python tigad/kokgitu_run.py gabung p3d frames /tmp/c/kokgitu.mp4 2>&1 | tee -a /tmp/c/log.txt || true
+          fi
+          git config user.name "Semesta Sejengkal Bot"
+          git config user.email "bot@semesta.local"
+          git checkout -q --orphan hasil && git rm -rqf . && git clean -qfd
+          cp -r /tmp/c/* . && git add -A && git commit -qm "contoh kok gitu ${{ needs.suara.outputs.mode }}"
+          git push -f origin HEAD:contoh-kokgitu
