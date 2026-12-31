@@ -107,6 +107,10 @@ jobs:
           P=${{ matrix.part }}; N=${{ needs.suara.outputs.frames }}
           if [ "${{ needs.suara.outputs.mode }}" = "diam" ]; then
             PICK=$(tr ' ' '\n' < p3d/daftar.txt | awk -v p=$P 'NR % 16 == p' | paste -sd, -); W=432; H=768
+            if [ "$(jq '.sudut | length' uji.json)" -gt 0 ]; then
+              PICK=""; if [ "$P" -lt "$(jq '.sudut | length' uji.json)" ]; then PICK="sudut$P"; fi
+              W=$(jq '.ukuran[0]' uji.json); H=$(jq '.ukuran[1]' uji.json)
+            fi
           else
             STEP=$(( (N + 15) / 16 )); A=$(( P * STEP + 1 )); B=$(( A + STEP - 1 )); W=720; H=1280
             if [ $B -gt $N ]; then B=$N; fi

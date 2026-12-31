@@ -22,7 +22,7 @@ import sys
 
 import bmesh
 import bpy
-from mathutils import Matrix
+from mathutils import Matrix, Vector
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import dunia as d          # noqa: E402
@@ -404,6 +404,21 @@ def main():
     sc.render.resolution_x, sc.render.resolution_y = w, h
     os.makedirs(out, exist_ok=True)
     pick = argv[4] if len(argv) > 4 else ""
+    if pick.startswith("sudut"):                    # a picture from its own camera: uji.json "sudut" [frame, place, look, lens]
+        with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "uji.json"), encoding="utf-8") as f:
+            fr, at, look, lens = json.load(f)["sudut"][int(pick[5:])]
+        cam = bpy.data.cameras.new("sudut")
+        cam.lens = lens
+        ob = bpy.data.objects.new("sudut", cam)
+        sc.collection.objects.link(ob)
+        ob.location = at
+        ob.rotation_euler = (Vector(look) - Vector(at)).to_track_quat("-Z", "Y").to_euler()
+        sc.timeline_markers.clear()                 # or the story's own cuts take the camera back
+        sc.frame_set(fr)
+        sc.camera = ob
+        sc.render.filepath = os.path.join(out, f"{9000 + int(pick[5:]):04d}.png")
+        bpy.ops.render.render(write_still=True)
+        return
     if pick and not pick.startswith("dari"):
         for fr in map(int, pick.split(",")):
             sc.frame_set(min(fr, c.last))
