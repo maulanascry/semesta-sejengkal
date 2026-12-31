@@ -1,0 +1,40 @@
+name: Sampul channel
+
+# Puts the approved banner on the channel on 4 Jan 2027, after the Nek Ipah video goes public (21:13 WIB).
+# By hand without "pasang" it only tests the upload and changes nothing.
+on:
+  schedule:
+    - cron: '35 14 4 1 *'   # 21:35 WIB, 4 January
+    - cron: '20 16 4 1 *'   # 23:20 WIB, 4 January, in case the first one comes too early or fails
+  workflow_dispatch:
+    inputs:
+      pasang:
+        description: 'Benar-benar ganti sampul channel'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  sampul:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install google-api-python-client google-auth google-auth-oauthlib
+      - name: Banner
+        env:
+          YOUTUBE_TOKEN_JSON_SEMESTA: ${{ secrets.YOUTUBE_TOKEN_JSON_SEMESTA }}
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            if [ "$(TZ=Asia/Jakarta date +%Y)" != "2027" ]; then echo "Hanya untuk 2027."; exit 0; fi
+            python sampul.py --pasang
+          elif [ "${{ inputs.pasang }}" = "true" ]; then
+            python sampul.py --pasang
+          else
+            python sampul.py
+          fi
