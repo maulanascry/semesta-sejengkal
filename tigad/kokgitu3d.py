@@ -400,7 +400,7 @@ AKAR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def depan(isi, no, out, w, h):
     """A cut-out for a front picture (thumbnail), on a transparent ground. isi: cerita, frame, kamera, lihat, lensa,
-    hanya [name prefixes to keep, children included], geser {name: [dx, dy, dz, turn]}, lampu (energy of a light by the camera)."""
+    hanya [name prefixes to keep, children included] or adegan true (the whole set), buang [prefixes to drop], geser {name: [dx, dy, dz, turn]}, lampu (energy of a light by the camera)."""
     with open(os.path.join(AKAR, "data", "depan", isi["cerita"] + ".json"), encoding="utf-8") as f:
         c = build(json.load(f))
     sc = c.sc
@@ -412,15 +412,53 @@ def depan(isi, no, out, w, h):
         ob.animation_data_clear()                    # or the render puts it back
         ob.location = (lo[0] + dx, lo[1] + dy, lo[2] + dz)
         ob.rotation_euler = (ro[0], ro[1], ro[2] + math.radians(rz))
-    hanya = tuple(isi["hanya"])
-    for ob in bpy.data.objects:
+    for nm, r_ in isi.get("putar", {}).items():      # absolute turn of one joint, in degrees
+        ob = bpy.data.objects[nm]
+        ob.animation_data_clear()
+        ob.rotation_euler = tuple(R(v) for v in r_)
+    for nm, k in isi.get("skala", {}).items():
+        ob = bpy.data.objects[nm]
+        ob.animation_data_clear()
+        ob.scale = tuple(v * k for v in ob.scale)
+    for nm, (r1, g1, b1, kuat) in isi.get("nyala", {}).items():     # these glow: a name prefix, a colour, a strength
+        m = pd._glow_mat("nyala_" + nm, (r1, g1, b1), kuat)
+        for ob in bpy.data.objects:
+            if ob.type == "MESH" and ob.name.startswith(nm):
+                ob.data.materials.clear()
+                ob.data.materials.append(m)
+    adegan = isi.get("adegan", False)                # True: the whole set stays, only "buang" goes
+    hanya, buang = tuple(isi.get("hanya", [""])), tuple(isi.get("buang", ["-"]))
+    for ob in list(bpy.data.objects):
         if ob.type in ("LIGHT", "CAMERA", "EMPTY"):
             continue
-        q, ada = ob, False
-        while q and not ada:
-            ada = q.name.startswith(hanya) and not q.name.startswith(tuple(isi.get("buang", ["-"])))
+        q, ada, tolak = ob, False, False
+        while q:
+            ada, tolak = ada or q.name.startswith(hanya), tolak or q.name.startswith(buang)
             q = q.parent
-        ob.hide_render = ob.hide_render or not ada
+        if tolak or not (ada or adegan):
+            sembunyi = ob.animation_data and any(f.data_path == "hide_render" for f in (ob.animation_data.action.fcurves if ob.animation_data.action else ()))
+            if sembunyi:
+                ob.animation_data_clear()
+            ob.hide_render = True
+    if "redup" in isi:                               # the story's own light, turned down
+        k = isi["redup"]
+        for li in bpy.data.lights:
+            li.animation_data_clear()
+            li.energy *= k
+        nt = sc.world.node_tree
+        nt.animation_data_clear()
+        nt.nodes["Background"].inputs[1].default_value *= k
+        for ob in (c.sky,):
+            for m in ([ob] if hasattr(ob, "node_tree") else ob.data.materials):
+                m.node_tree.animation_data_clear()
+                pd._bsdf(m).inputs["Emission Strength"].default_value *= isi.get("langit", k)
+    for jenis, di, ke, energi, warna, ukuran in isi.get("cahaya", []):
+        if jenis == "titik":
+            d.point(tuple(di), energy=energi, col=tuple(warna), radius=ukuran)
+        else:
+            d.area(tuple(di), tuple(ke), energy=energi, size=ukuran, col=tuple(warna))
+    if isi.get("pijar") and hasattr(sc, "eevee") and hasattr(sc.eevee, "use_bloom"):
+        sc.eevee.use_bloom, sc.eevee.bloom_intensity, sc.eevee.bloom_radius = True, isi["pijar"], 6.0
     at, look = Vector(isi["kamera"]), Vector(isi["lihat"])
     cam = bpy.data.cameras.new("depan")
     cam.lens = isi["lensa"]
@@ -431,7 +469,7 @@ def depan(isi, no, out, w, h):
     if isi.get("lampu"):
         d.area((at.x - 0.6, at.y - 0.3, at.z + 0.9), tuple(look), energy=isi["lampu"], size=1.6, col=(255, 248, 236))
     sc.camera = ob
-    sc.render.film_transparent = True
+    sc.render.film_transparent = not adegan
     sc.render.image_settings.file_format = "PNG"
     sc.render.image_settings.color_mode = "RGBA"
     sc.render.resolution_x, sc.render.resolution_y = w, h
