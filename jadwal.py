@@ -23,6 +23,8 @@ belajar.py, which reads how many people watched each video, writes a plan to bel
 kind for the coming days, and some days one extra (bonus) video of the format that does best. A day with no
 plan uses the old pick below.
 
+Formats named in BERHENTI are on hold and never post, so only Kok Gitu stories the owner approved go up.
+
 A second wake-up (RETRY before air time) renders the slot again when the first run failed or never started.
 Each script calls tandai() right after a successful upload, which writes the kind and slot day to
 unggahan.json; the workflow skips a wake-up whose slot is already marked there, so nothing posts twice.
@@ -72,6 +74,10 @@ FIXED = {}
 # a kind posts nothing before its first day
 START = {"fakta": "2026-12-16", "parodi": "2026-12-16", "kenapa": "2026-12-18"}
 
+# formats on hold: they post nothing until each video can be looked at before it airs (the owner's choice, 31 Dec 2026).
+# To resume one, take its name out of this tuple.
+BERHENTI = ("episode", "fakta", "parodi", "kenapa")
+
 # daily themes: fewer, better videos (approved by the owner on 31 Dec 2026)
 TEMA_FROM = "2026-12-19"
 HARIAN = ()                              # Pulau used to air every day; put "episode" back to resume it
@@ -107,7 +113,7 @@ def tema(day):
 
 def tayang(kind, day):
     """True when this kind posts on that WIB date."""
-    if day.isoformat() < START.get(kind, ""):
+    if kind in BERHENTI or day.isoformat() < START.get(kind, ""):
         return False
     t = tema(day)
     return t is None or kind in HARIAN or kind == t
