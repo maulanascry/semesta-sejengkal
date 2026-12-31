@@ -160,6 +160,7 @@ jobs:
           if [ "${{ needs.suara.outputs.mode }}" = "diam" ]; then
             mkdir -p /tmp/c/diam
             for f in $(find frames -name '*.png'); do ffmpeg -loglevel error -y -i $f -q:v 3 /tmp/c/diam/$(basename $f .png).jpg; done
+            for f in $(find frames -name '9*.png'); do cp $f /tmp/c/diam/; done      # cut-outs keep their transparency
           else
             python tigad/kokgitu_run.py gabung p3d frames /tmp/c/kokgitu.mp4 2>&1 | tee -a /tmp/c/log.txt || true
           fi

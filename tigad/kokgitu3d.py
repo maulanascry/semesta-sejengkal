@@ -395,11 +395,61 @@ def build(timing):
     return c
 
 
+AKAR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def depan(isi, no, out, w, h):
+    """A cut-out for a front picture (thumbnail), on a transparent ground. isi: cerita, frame, kamera, lihat, lensa,
+    hanya [name prefixes to keep, children included], geser {name: [dx, dy, dz, turn]}, lampu (energy of a light by the camera)."""
+    with open(os.path.join(AKAR, "data", "depan", isi["cerita"] + ".json"), encoding="utf-8") as f:
+        c = build(json.load(f))
+    sc = c.sc
+    sc.timeline_markers.clear()
+    sc.frame_set(isi["frame"])
+    for nm, (dx, dy, dz, rz) in isi.get("geser", {}).items():
+        ob = bpy.data.objects[nm]
+        lo, ro = tuple(ob.location), tuple(ob.rotation_euler)
+        ob.animation_data_clear()                    # or the render puts it back
+        ob.location = (lo[0] + dx, lo[1] + dy, lo[2] + dz)
+        ob.rotation_euler = (ro[0], ro[1], ro[2] + math.radians(rz))
+    hanya = tuple(isi["hanya"])
+    for ob in bpy.data.objects:
+        if ob.type in ("LIGHT", "CAMERA", "EMPTY"):
+            continue
+        q, ada = ob, False
+        while q and not ada:
+            ada = q.name.startswith(hanya) and not q.name.startswith(tuple(isi.get("buang", ["-"])))
+            q = q.parent
+        ob.hide_render = ob.hide_render or not ada
+    at, look = Vector(isi["kamera"]), Vector(isi["lihat"])
+    cam = bpy.data.cameras.new("depan")
+    cam.lens = isi["lensa"]
+    ob = bpy.data.objects.new("depan", cam)
+    sc.collection.objects.link(ob)
+    ob.location = at
+    ob.rotation_euler = (look - at).to_track_quat("-Z", "Y").to_euler()
+    if isi.get("lampu"):
+        d.area((at.x - 0.6, at.y - 0.3, at.z + 0.9), tuple(look), energy=isi["lampu"], size=1.6, col=(255, 248, 236))
+    sc.camera = ob
+    sc.render.film_transparent = True
+    sc.render.image_settings.file_format = "PNG"
+    sc.render.image_settings.color_mode = "RGBA"
+    sc.render.resolution_x, sc.render.resolution_y = w, h
+    os.makedirs(out, exist_ok=True)
+    sc.render.filepath = os.path.join(out, f"{9000 + no:04d}.png")
+    bpy.ops.render.render(write_still=True)
+
+
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:]
     with open(argv[0], encoding="utf-8") as f:
         timing = json.load(f)
     out, w, h = argv[1], int(argv[2]), int(argv[3])
+    if len(argv) > 4 and argv[4].startswith("sudut"):
+        with open(os.path.join(AKAR, "uji.json"), encoding="utf-8") as f:
+            isi = json.load(f)["sudut"][int(argv[4][5:])]
+        if isinstance(isi, dict):
+            return depan(isi, int(argv[4][5:]), out, w, h)
     c = build(timing)
     sc = c.sc
     sc.render.resolution_x, sc.render.resolution_y = w, h
