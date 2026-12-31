@@ -668,7 +668,7 @@ def build(c):
     # --- 8. Off it comes, pan and all.
     f0, f1, fl = A(8), Z(8), K(8, "Nempel")
     d.key(T["root"], f0, rotation_euler=(0, 0, 0))
-    goyang_jarum(T, f0, 0.0, 2.5)
+    goyang_jarum(T, f0, 0.0, 2.0)
     atas = (SX - 0.02, 0.24, 1.36)
     d.key(G["body"], f0, scale=(1, 1, 1))
     d.key(G["root"], f0, location=(SX, SY - 0.05, PAN + 0.02), rotation_euler=(0, 0, R(-90)))
@@ -696,7 +696,7 @@ def build(c):
     duduk(c, G, fp, (0, -60, 0), -90)
     kg.pergi(c, N, fp)
     kg.pergi(c, J, fp)
-    jarum(T, [(fp - 1, 0.0), (fp, 0.0), (fi + 4, 0.0), (fi + 9, 2.7), (fi + 13, 2.4), (fi + 16, 2.5), (fm, 2.5), (f1, 2.5)])
+    jarum(T, [(fp - 1, 0.0), (fp, 0.0), (fi + 4, 0.0), (fi + 9, 2.25), (fi + 13, 1.92), (fi + 16, 2.0), (fm, 2.0), (f1, 2.0)])
     d.key(T["pan"], fp, location=tuple(T["pan"].location))
     asal = tuple(T["pan"].location)
     d.key(T["pan"], fi + 4, location=asal)
