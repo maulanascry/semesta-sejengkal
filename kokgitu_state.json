@@ -1,7 +1,8 @@
 {
  "used": [
   "burung-hantu",
-  "timbangan-kucing"
+  "timbangan-kucing",
+  "kresek-jeruk"
  ],
  "history": [
   {
@@ -14,6 +15,12 @@
    "id": "timbangan-kucing",
    "judul": "Nenek Ini Nimbang Kucing di Tukang Mangga, Penjualnya Langsung Pucat",
    "video_id": "MO7FTISgx1c",
+   "gaya": "3d"
+  },
+  {
+   "id": "kresek-jeruk",
+   "judul": "Nenek Ini Masukin Kucing ke Kresek Jeruk, Penjualnya Langsung Panik",
+   "video_id": "XDu7w6YYQ28",
    "gaya": "3d"
   }
  ]
