@@ -9,6 +9,7 @@ unless the run starts after the air time itself, in which case the video goes pu
     python jadwal.py "<cron string of the trigger>"   -> prints episode / fakta / parodi / none
     python jadwal.py --publish "<cron string>"        -> prints the air time (UTC, RFC 3339) of that slot
     python jadwal.py --crons [kind]                   -> prints the cron lines for the workflow (kenapa: kenapa3d.yml, parodi: parodi3d.yml, kokgitu: kokgitu3d_tayang.yml)
+    python jadwal.py --at KIND DATE                  -> prints the air time (UTC) of that kind on that WIB date
     python jadwal.py --show [days]                    -> prints the plan for the coming days (WIB)
     python jadwal.py --day "<cron string>"            -> prints the WIB date of the slot this cron wakes for
     python jadwal.py --mark "<cron string>"           -> prints the mark for unggahan.json (kind, or kind+ for a bonus)
@@ -71,7 +72,7 @@ FIXED = {}
 # a kind posts nothing before its first day
 START = {"fakta": "2026-12-16", "parodi": "2026-12-16", "kenapa": "2026-12-18"}
 
-# daily themes: fewer, better videos (proposed 30 Dec 2026, live once the owner merges this)
+# daily themes: fewer, better videos (approved by the owner on 31 Dec 2026)
 TEMA_FROM = "2026-12-19"
 HARIAN = ()                              # Pulau used to air every day; put "episode" back to resume it
 GILIR = ("kokgitu", "kenapa", "fakta", "parodi")    # one of these a day
@@ -255,6 +256,11 @@ if __name__ == "__main__":
                     continue
                 for air in airs:
                     print(f"    - cron: '{cron_of(air, leads(kind)[b])}'   # {kind} {air} WIB{note}")
+    elif sys.argv[1:2] == ["--at"]:          # --at KIND 2027-01-01 -> air time (UTC) of that day's slot; empty when past
+        d = dt.date.fromisoformat(sys.argv[3])
+        at = _air_dt(d, SLOTS[sys.argv[2]][pick(sys.argv[2], d)])
+        if at > dt.datetime.now(dt.timezone.utc):
+            print(at.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
     elif sys.argv[1:2] == ["--mark"]:
         print(mark_for(sys.argv[2].strip()))
     elif sys.argv[1:2] == ["--day"]:

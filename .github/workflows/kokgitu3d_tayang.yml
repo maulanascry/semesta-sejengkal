@@ -29,6 +29,10 @@ on:
         description: 'Benar-benar unggah ke YouTube'
         type: boolean
         default: false
+      tayang:
+        description: 'Tanggal WIB (2027-01-01): unggah video jadi (jadi.mp4) dari branch contoh-kokgitu, terjadwal di jam slot hari itu, tanpa render ulang'
+        type: string
+        default: ''
 
 permissions:
   contents: write
@@ -41,7 +45,50 @@ env:
   CHUNKS: 16
 
 jobs:
+  # a video the owner has already watched and approved: uploaded as it is, set to go public at that day's slot
+  jadi:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.tayang != '' && inputs.unggah }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests pillow numpy google-api-python-client google-auth google-auth-oauthlib
+      - name: Upload to YouTube, scheduled
+        env:
+          YOUTUBE_TOKEN_JSON_SEMESTA: ${{ secrets.YOUTUBE_TOKEN_JSON_SEMESTA }}
+          SEMESTA_PRIVACY: ${{ vars.SEMESTA_PRIVACY }}
+          SLOT_DAY: ${{ inputs.tayang }}
+          SLOT_MARK: kokgitu
+        run: |
+          mkdir -p p3d
+          git fetch -q origin contoh-kokgitu
+          git show FETCH_HEAD:waktu.json > p3d/waktu.json
+          git show FETCH_HEAD:jadi.mp4 > p3d/kokgitu.mp4
+          if [ "$(python3 jadwal.py --done kokgitu "$SLOT_DAY")" = "1" ]; then echo "Sudah diunggah."; exit 0; fi
+          PUBLISH_AT=$(python3 jadwal.py --at kokgitu "$SLOT_DAY")
+          test -n "$PUBLISH_AT"
+          export PUBLISH_AT; echo "Tayang: $PUBLISH_AT"
+          python tigad/kokgitu_run.py unggah p3d p3d/kokgitu.mp4
+      - name: Commit state
+        run: |
+          git config user.name "Semesta Sejengkal Bot"
+          git config user.email "bot@semesta.local"
+          for f in kokgitu_state.json komentar_antre.json unggahan.json; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
+          if git diff --staged --quiet; then exit 0; fi
+          git commit -m "chore: kok gitu state"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push && exit 0
+            sleep 5
+          done
+          exit 1
+
   suara:
+    if: ${{ inputs.tayang == '' || github.event_name == 'schedule' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     outputs:
