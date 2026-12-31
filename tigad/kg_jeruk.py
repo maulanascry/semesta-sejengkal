@@ -19,8 +19,8 @@ R = math.radians
 SZ, HX, KS = kt.SZ, kt.HX, kt.KS
 NEK, JUAL = kt.NEK, kt.JUAL
 BX, BY = 0.06, 0.52                      # the bag stands here
-BZ = SZ + 0.18                           # on a small crate
-DALAM = (BX, BY + 0.02, BZ + 0.16)       # the cat, sitting in it
+BZ = SZ + 0.1                            # on a small crate
+DALAM = (BX, BY + 0.14, BZ + 0.23)       # the cat, sitting in it
 AWAL = ((-0.1, -1.95, 1.62), (-0.05, 0.6, 1.47))
 JERUK = ((250, 140, 34), (255, 160, 44), (240, 124, 28), (250, 176, 60))
 MERAH = (232, 62, 58)
@@ -47,6 +47,63 @@ def jeruk(name, loc, s=1.0, parent=None, busuk=False, i=0):
     return ob
 
 
+PROFIL = ((0.0, 0.0), (0.1, 0.0), (0.165, 0.025), (0.198, 0.085), (0.205, 0.16), (0.196, 0.24), (0.178, 0.31), (0.166, 0.36), (0.176, 0.4),
+          (0.196, 0.44))
+
+
+def _mesh(name, verts, faces, s, col, parent, tebal):
+    me = bpy.data.meshes.new(name)
+    me.from_pydata([tuple(v * s for v in p) for p in verts], [], faces)
+    me.update()
+    ob = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(ob)
+    d.finish(ob, d.mat(name, col, 0.28), 0.007, subdiv=1)
+    so = ob.modifiers.new("tebal", "SOLIDIFY")
+    so.thickness = tebal
+    so.offset = 0
+    with bpy.context.temp_override(object=ob):
+        ob.modifiers.move(len(ob.modifiers) - 1, 0)
+    if parent:
+        d.keep(ob, parent)
+    return ob
+
+
+def plastik(name, s, col, parent):
+    """The bag itself: sagging, lumpy where the fruit pushes, pleated towards an uneven mouth."""
+    n = 48
+    V, F = [(0, 0, 0)], []
+    for j, (r_, z) in enumerate(PROFIL[1:]):
+        u = z / 0.44
+        for i in range(n):
+            a = 2 * math.pi * i / n
+            lumps = 0.055 * math.sin(math.pi * min(1, u * 1.35)) * math.cos(5 * a + 7 * z / 0.44) if u < 0.74 else 0
+            pleats = 0.085 * max(0, (u - 0.35) / 0.65) * math.cos(12 * a + 1.2 * math.sin(3 * a))
+            rr = r_ * (1 + lumps + pleats)
+            zz = z + (0.03 * abs(math.cos(a)) ** 3 + 0.012 * math.cos(7 * a + 1)) * max(0, (u - 0.8) / 0.2)
+            V.append((rr * math.cos(a), 0.94 * rr * math.sin(a), zz))
+    for i in range(n):
+        F.append((0, 1 + (i + 1) % n, 1 + i))
+        for j in range(len(PROFIL) - 2):
+            p, q = 1 + j * n, 1 + (j + 1) * n
+            F.append((p + i, p + (i + 1) % n, q + (i + 1) % n, q + i))
+    return _mesh(name, V, F, s, col, parent, 0.004 * s)
+
+
+def tali(name, s, col, parent, sx):
+    """One handle: a tall flat strap looping up from the mouth, turned a little so the loop reads from the front."""
+    V, F, n, lebar = [], [], 18, 0.02
+    ca, sa = math.cos(R(38 * sx)), math.sin(R(38 * sx))
+    for i in range(n + 1):
+        t = math.pi * i / n
+        u, z = 0.062 * math.cos(t) * (1 + 0.25 * math.sin(t)), 0.41 + 0.2 * math.sin(t) ** 0.8
+        x0 = sx * (0.165 + 0.18 * (z - 0.41))
+        for w in (-lebar, lebar):
+            V.append((x0 + u * ca - w * sa, u * sa + w * ca, z))
+    for i in range(n):
+        F.append((2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2))
+    return _mesh(name, V, F, s, col, parent, 0.012 * s)
+
+
 def isi_kresek(name, rt, s, at, busuk=False, tengah=True):
     """Fruit showing at the mouth of a bag."""
     x, y, z = at
@@ -65,11 +122,8 @@ def isi_kresek(name, rt, s, at, busuk=False, tengah=True):
 def kantong(name, s=1.0, col=MERAH, busuk=False, tengah=True, bening=False):
     """An open plastic bag of oranges, its foot at the origin: (root, the fruit in the middle)."""
     rt = d.empty(name)
-    badan = d.ball(name + ".badan", 0.2 * s, (0, 0, 0.18 * s), col, (1, 0.85, 0.92), rt, rough=0.25, line=0.008)
-    bibir = d.cyl(name + ".bibir", 0.13 * s, 0.13 * s, (0, 0, 0.36 * s), col, rt, r2=0.2 * s, verts=32, line=0.008, rough=0.25)
-    bagian = [badan, bibir]
-    for sx in (-1, 1):
-        bagian.append(d.torus(f"{name}.telinga{sx}", 0.055 * s, 0.014 * s, (0.17 * s * sx, 0, 0.465 * s), col, rt, rot=(R(90), 0, 0)))
+    bagian = [plastik(name + ".badan", s, col, rt)]
+    bagian += [tali(f"{name}.tali{sx}", s, col, rt, sx) for sx in (-1, 1)]
     if bening:
         m = pk.clear(name + ".plastik", (226, 240, 250), 0.22)
         for ob in bagian:
@@ -78,7 +132,7 @@ def kantong(name, s=1.0, col=MERAH, busuk=False, tengah=True, bening=False):
             a = i * 2.4
             jeruk(f"{name}.dalam{i}", (0.1 * s * math.cos(a), 0.085 * s * math.sin(a), (0.09 + 0.028 * i) * s), s, rt, i=i)
     else:
-        d.cyl(name + ".mulut", 0.186 * s, 0.012 * s, (0, 0, 0.422 * s), d.lighten(col, -0.45), rt, verts=32, line=0)
+        d.cyl(name + ".mulut", 0.158 * s, 0.012 * s, (0, 0, 0.385 * s), d.lighten(col, -0.45), rt, verts=32, line=0)
     e = isi_kresek(name + ".isi", rt, s, (0, 0, 0), busuk, tengah)
     return rt, e
 
@@ -211,13 +265,13 @@ def build(c):
         d.box(f"tirai.lipat{i}", (0.1, 0.012, SZ - 0.16), (x0 + 0.2 + i * (x1 - x0 - 0.4) / 5, y - dalam / 2 + 0.028, (SZ - 0.06) / 2), (252, 236, 206),
               TR, bevel=0, line=0)
     P1 = tumpuk("jeruk_a", 0.5, 1.56, 0.36, 0.92, SZ, 3)
-    peti = d.box("peti_alas", (0.46, 0.36, 0.16), (BX, BY, SZ + 0.085), (200, 152, 92), bevel=0.012)
+    peti = d.box("peti_alas", (0.5, 0.42, 0.09), (BX, BY, SZ + 0.05), (200, 152, 92), bevel=0.012)
+    for i in range(2):
+        d.box(f"peti_alas.bilah{i}", (0.51, 0.012, 0.03), (BX, BY - 0.216, SZ + 0.03 + 0.045 * i), (224, 180, 118), peti, bevel=0.003, line=0.003)
+    d.box("peti", (0.8, 0.4, 0.34), (2.15, 0.2, 0.18), (190, 142, 84), bevel=0.012)
     for i in range(3):
-        d.box(f"peti_alas.bilah{i}", (0.47, 0.012, 0.03), (BX, BY - 0.186, SZ + 0.035 + 0.05 * i), (224, 180, 118), peti, bevel=0.003, line=0.003)
-    d.box("peti", (0.8, 0.4, 0.34), (1.5, -0.14, 0.18), (190, 142, 84), bevel=0.012)
-    for i in range(3):
-        d.box(f"peti.bilah{i}", (0.84, 0.02, 0.07), (1.5, -0.35, 0.08 + 0.1 * i), (214, 168, 108), bevel=0.005, line=0.004)
-    tumpuk("jeruk_b", 1.14, 1.86, -0.3, 0.02, 0.34, 1, 4)
+        d.box(f"peti.bilah{i}", (0.84, 0.02, 0.07), (2.15, -0.01, 0.08 + 0.1 * i), (214, 168, 108), bevel=0.005, line=0.004)
+    tumpuk("jeruk_b", 1.79, 2.51, 0.04, 0.36, 0.34, 1, 4)
     d.box("tanda.karton", (0.86, 0.03, 0.42), (1.12, 0.12, 2.1), (226, 190, 130), bevel=0.01, line=0.008)
     for i, (t, z, u, col) in enumerate((("JERUK MANIS", 2.19, 0.105, (200, 84, 20)), ("15.000/KG", 2.05, 0.14, (30, 90, 50)))):
         pk.text(f"tanda.teks{i}", t, (1.12, 0.1, z), u, col, emit=0.15)
@@ -266,13 +320,21 @@ def build(c):
     d.ball("Gembul.lonceng", 0.045, (lh.x + 0.125, 0, lh.z - 0.075), (250, 204, 70), parent=hd, line=0.006, seg=18, rough=0.2)
 
     # the bags
-    KA, TUTUP = kantong("kresek_a", 1.3)              # hers: the cat fits in it
+    KA, TUTUP = kantong("kresek_a", 1.45)              # hers: the cat fits in it
     for ob in list(TUTUP.children):                   # the fruit in the middle only once the cat has ducked
         if ".t" not in ob.name.replace("kresek_a.isi", ""):
             d.keep(ob, KA)
-    KB, _ = kantong("kresek_b", 1.3)                  # its twin, prepared earlier
+    KB, _ = kantong("kresek_b", 1.45)                  # its twin, prepared earlier
+    CK = d.empty("cakar", (0, 0, 0), KA)              # paws over the rim
+    lr = d.stripe_mat("Gembul.loreng", (236, 150, 66), (196, 104, 36), 30.0, along="X", width=0.42)
+    for sx in (-1, 1):
+        lg = d.ball(f"cakar.lengan{sx}", 0.052, (0.105 * sx, -0.235, 0.645), (236, 150, 66), (0.9, 1.5, 0.85), CK, line=0.006, seg=18)
+        d.restyle(lg, lr)
+        d.ball(f"cakar.telapak{sx}", 0.056, (0.105 * sx, -0.305, 0.605), (252, 238, 218), (1, 0.8, 1.15), CK, line=0.006, seg=18)
+        for k in (-1, 1):
+            d.box(f"cakar.jari{sx}{k}", (0.006, 0.01, 0.035), (0.105 * sx + 0.016 * k, -0.35, 0.582), (150, 110, 90), CK, bevel=0, line=0)
     KAKI = d.empty("tersembunyi")
-    baris = [(0.02, 0.76), (0.36, 0.78), (0.9, 0.78), (1.24, 0.76), (0.0, 0.5), (0.27, 0.47), (1.0, 0.47), (1.28, 0.5)]
+    baris = [(0.02, 0.76), (0.36, 0.78), (0.9, 0.78), (1.24, 0.76), (-0.06, 0.56), (0.25, 0.55), (1.01, 0.55), (1.32, 0.56)]
     for i, (x, yy) in enumerate(baris):
         b, _ = kantong(f"simpan{i}", 0.78, (MERAH, (70, 130, 214), (40, 42, 50), (250, 200, 80))[i % 4])
         b.location = (x, yy, 0.02)
@@ -288,11 +350,12 @@ def build(c):
     d.area((0.63, -1.1, 0.9), (0.63, 0.7, 0.3), energy=22, size=1.0, col=(255, 240, 214))      # so the hiding place can be seen
     fk, ftb, fsw = K(5, "kresek"), K(6, "nunduk"), K(6, "Ini")
     kg.tampil(c, KA, [(1, Z(2)), (A(5), fsw - 1), (loop, c.last)])
+    kg.tampil(c, CK, [(1, Z(2)), (A(5), fk + 1), (c.last - 5, c.last)])
     kg.tampil(c, TUTUP, [(fk + 3, fsw - 1)])
     kg.tampil(c, KB, [(fsw, Z(8))])
     kg.tampil(c, KAKI, [(A(8), Z(10))])
     kg.tampil(c, PILIH, [(A(10), Z(10))])
-    kg.tampil(c, PULANG, [(A(4), K(4, "Yang") - 1), (K(10, "Yang") - 2, Z(10))])
+    kg.tampil(c, PULANG, [(A(4), K(4, "Yang") - 1), (K(10, "Yang", 2) - 2, Z(10))])
     kg.tampil(c, JM[0], [(A(3), Z(3)), (K(12, "Satusatu"), Z(12))])
     kg.tampil(c, JM[1], [(K(3, "diajak"), Z(3)), (K(12, "diajak"), Z(12))])
     kg.tampil(c, peti, [(1, Z(9)), (A(11), Z(12)), (A(14), c.last)])
@@ -391,7 +454,7 @@ def build(c):
     di(KA, f0, (BX, BY, BZ))
     kt.duduk(c, G, f0, DALAM, -90)
     d.key(G["root"], fm + 2, location=DALAM)
-    d.key(G["root"], fk + 3, location=(DALAM[0], DALAM[1], DALAM[2] - 0.42))        # under the fruit it goes
+    d.key(G["root"], fk + 3, location=(DALAM[0], DALAM[1], DALAM[2] - 0.5))        # under the fruit it goes
     kt.duduk(c, G, fk + 5, MATI, -90)
     for i in range(5):
         e = d.empty(f"lempar{i}", (0, 0, 0))
@@ -401,43 +464,45 @@ def build(c):
         d.key(e, a, location=(0.55, 0.45, SZ + 0.35))
         d.key(e, a + 5, location=(0.28, 0.42, BZ + 1.02))
         d.key(e, a + 9, location=(BX + 0.09 * (i % 3 - 1), BY - 0.1, BZ + 0.56))
-    U = [kt.uang("uang10", "10", (150, 110, 190), (0.42, 0.36, SZ + 0.3), 10), kt.uang("uang5", "5", (206, 150, 90), (0.62, 0.4, SZ + 0.33), -12)]
+    U = [kt.uang("uang10", "10", (150, 110, 190), (0.46, 0.3, SZ + 0.3), 10), kt.uang("uang5", "5", (206, 150, 90), (0.62, 0.4, SZ + 0.33), -12)]
     for i, (u, tx) in enumerate(zip(U, (0.36, 0.5))):
         kg.tampil(c, u, [(fy + 2 * i, Z(5))])
         d.key(u, fy + 2 * i, location=(tx - 0.4, 0.1, SZ + 0.6))
-        d.key(u, fy + 6 + 2 * i, location=(tx, 0.32 + 0.03 * i, SZ + 0.16))
+        d.key(u, fy + 6 + 2 * i, location=(tx + 0.08, 0.3 - 0.02 * i, SZ + 0.21))
     c.lensa("ulang", f0, fm - 1, ((0.25, -1.9, 1.66), (0.02, 0.7, 1.42)), ((0.2, -1.6, 1.66), (0.02, 0.7, 1.44)), 30, 6)
     c.lensa("masuk", fm, fy - 1, ((BX + 0.16, -1.0, 1.72), (BX, 0.5, 1.5)), ((BX + 0.1, -0.8, 1.72), (BX, 0.5, 1.48)), 31, 6)
     c.lensa("bayar", fy, f1, ((0.4, -1.55, 1.75), (0.2, 0.6, 1.32)), ((0.34, -1.35, 1.72), (0.2, 0.6, 1.32)), 30, 7)
 
     # --- 6. Old habits.
     f0, f1, fu, fm = A(6), Z(6), K(6, "Udah"), K(6, "Makasih")
-    TJ = (0.62, 1.16)
+    TJ = (0.98, 1.16)
     kg.taruh(c, J, f0, TJ, -8)
     kt.nol(J, f0)
     d.key(J["root"], ftb, location=(TJ[0], TJ[1], 0), rotation_euler=(0, 0, R(-8)))
     d.key(J["root"], ftb + 7, location=(TJ[0], TJ[1], -1.05))
+    for k, f in enumerate(range(ftb + 11, fsw - 6, 5)):      # only the hat, busy
+        d.key(J["root"], f, location=(TJ[0] - (0.34 if k % 2 == 0 else 0.1), TJ[1], -0.8 if k % 2 == 0 else -0.92))
     d.key(J["root"], fsw - 5, location=(TJ[0], TJ[1], -1.05))
     d.key(J["root"], fsw + 1, location=(TJ[0], TJ[1], 0.04))
     d.key(J["root"], fsw + 4, location=(TJ[0], TJ[1], 0))
     d.key(J["root"], f1, location=(TJ[0], TJ[1], 0), rotation_euler=(0, 0, R(-8)))
     for arm, rz in (("arm_l", 10), ("arm_r", -10)):
         kg.lengan(J, arm, [(f0, (-84, 0, rz)), (ftb, (-84, 0, rz)), (fsw - 2, (-84, 0, rz)), (fm - 1, (-84, 0, rz)), (f1, (-70, 0, rz)), (f1 + 1, (0, 0, 0))])
-    pegangan = (0.62, 0.72, SZ + 0.12)
+    pegangan = (0.46, 0.66, SZ + 0.1)
     d.key(KA, f0, location=(BX, BY, BZ))
     d.key(KA, f0 + 1, location=(BX, BY, BZ))
     d.key(KA, ftb, location=pegangan)
-    d.key(KA, ftb + 3, location=(0.62, 1.06, SZ + 0.1))
-    d.key(KA, ftb + 8, location=(0.62, 1.06, -0.6))
-    di(KB, fsw, (0.62, 1.06, SZ - 0.25))
-    d.key(KB, fsw + 3, location=(0.62, 0.95, SZ + 0.2))
+    d.key(KA, ftb + 3, location=(0.46, 1.02, SZ + 0.08))
+    d.key(KA, ftb + 8, location=(0.46, 1.02, -0.6))
+    di(KB, fsw, (0.46, 1.02, SZ - 0.3))
+    d.key(KB, fsw + 3, location=(0.46, 0.92, SZ + 0.14))
     d.key(KB, fsw + 7, location=pegangan)
     d.key(KB, fm - 2, location=pegangan)
     d.key(KB, fm + 4, location=(BX, BY, BZ))
     d.key(KB, f1, location=(BX, BY, BZ))
     kt.senyum(c, J, "Jual", fsw, f1)
     c.lensa("nunduk", f0, fu - 1, ((0.3, -1.95, 1.66), (0.3, 0.9, 1.36)), ((0.32, -1.7, 1.66), (0.32, 0.9, 1.36)), 29, 6)
-    c.lensa("kebiasaan", fu, fsw - 1, ((0.62, -1.15, 1.5), (0.62, 0.9, 1.22)), ((0.62, -0.95, 1.5), (0.62, 0.9, 1.2)), 29, 6)
+    c.lensa("kebiasaan", fu, fsw - 1, ((0.66, -1.25, 1.55), (0.66, 0.9, 1.2)), ((0.66, -1.0, 1.55), (0.66, 0.9, 1.18)), 29, 6)
     c.lensa("makasih", fsw, f1, ((0.2, -1.95, 1.66), (0.2, 0.9, 1.4)), ((0.18, -1.7, 1.66), (0.18, 0.9, 1.42)), 29, 6)
 
     # --- 7. Light. Too light, and it does not say a word.
@@ -447,19 +512,19 @@ def build(c):
     kg.taruh(c, J, f0, JUAL, -40, f1)
     kt.nol(J, f0)
     kt.senyum(c, J, "Jual", f0, Z(7))
-    h = (X + 0.3, Y - 0.52)
-    di(KB, f0, (h[0], h[1], 0.62))
+    h = (X + 0.4, Y - 0.5)
+    di(KB, f0, (h[0], h[1], 0.12))
     kg.lengan(N, "arm_r", [(f0, (-66, 0, 0)), (f0 + 5, (-66, 0, 0)), (f0 + 9, (-128, 0, 0)), (fl, (-96, 0, 0)), (fn, (-96, 0, 0)), (fn + 5, (-124, 0, -8)),
                            (f1, (-124, 0, -8)), (f1 + 1, (0, 0, 0))])
-    d.key(KB, f0 + 5, location=(h[0], h[1], 0.6))
-    d.key(KB, f0 + 9, location=(h[0], h[1], 1.12))
-    d.key(KB, fl, location=(h[0], h[1], 0.72))
+    d.key(KB, f0 + 5, location=(h[0], h[1], 0.1))
+    d.key(KB, f0 + 9, location=(h[0], h[1], 0.52))
+    d.key(KB, fl, location=(h[0], h[1], 0.3))
     for k, f in enumerate(range(fl + 3, fn, 5)):     # weighing it in one hand
-        d.key(KB, f, location=(h[0], h[1], 0.72 + (0.14 if k % 2 == 0 else 0.0)))
-    d.key(KB, fn + 5, location=(h[0] + 0.02, h[1] + 0.02, 0.92), rotation_euler=(0, 0, 0))
+        d.key(KB, f, location=(h[0], h[1], 0.3 + (0.14 if k % 2 == 0 else 0.0)))
+    d.key(KB, fn + 5, location=(h[0] + 0.02, h[1] + 0.02, 0.5), rotation_euler=(0, 0, 0))
     for k, f in enumerate(range(fn + 8, Z(7), 3)):   # a shake, by the ear
-        d.key(KB, f, location=(h[0] + (0.05 if k % 2 else -0.03), h[1] + 0.02, 0.92), rotation_euler=(0, R(6 if k % 2 else -6), 0))
-    d.key(KB, Z(8), location=(h[0], h[1], 0.92), rotation_euler=(0, 0, 0))
+        d.key(KB, f, location=(h[0] + (0.05 if k % 2 else -0.03), h[1] + 0.02, 0.5), rotation_euler=(0, R(6 if k % 2 else -6), 0))
+    d.key(KB, Z(8), location=(h[0], h[1], 0.5), rotation_euler=(0, 0, 0))
     kg.kaget(c, N, "Nek", fl, Z(7), arms=False)
     c.lensa("angkat", f0, fl - 1, ((0.3, -2.35, 1.6), (-0.24, 0.4, 1.3)), ((0.22, -2.1, 1.6), (-0.26, 0.4, 1.32)), 29, 6)
     c.lensa("enteng", fl, fn - 1, ((-0.2, -1.85, 1.5), (-0.46, 0.1, 1.28)), ((-0.22, -1.65, 1.5), (-0.46, 0.1, 1.28)), 30, 6)
@@ -467,21 +532,21 @@ def build(c):
 
     # --- 8. Something moves behind the cloth.
     f0, f1 = A(8), Z(8)
-    ek = d.empty("ekor_intip", (1.02, 0.3, 0.07))
+    ek = d.empty("ekor_intip", (0.82, 0.32, 0.08))
     pr, lr = ek, d.stripe_mat("ekor_loreng", (236, 150, 66), (196, 104, 36), 30.0, along="X", width=0.42)
     ruas = []
     for i in range(6):
-        e = d.empty(f"ekor_intip{i}", (1.02, 0.3 - 0.075 * i, 0.07), pr)
-        ob = d.ball(f"ekor_intip{i}.b", 0.044, (1.02, 0.27 - 0.075 * i, 0.07), (236, 150, 66), (1, 1.2, 1), e, line=0.005, seg=16)
+        e = d.empty(f"ekor_intip{i}", (0.82, 0.32 - 0.08 * i, 0.08), pr)
+        ob = d.ball(f"ekor_intip{i}.b", 0.052, (0.82, 0.28 - 0.08 * i, 0.08), (236, 150, 66), (1, 1.2, 1), e, line=0.005, seg=16)
         d.restyle(ob, lr)
         ruas.append(e)
         pr = e
     kg.tampil(c, ek, [(f0, K(9, "Taplaknya") - 1)])
     for k, f in enumerate(range(f0, K(9, "Taplaknya"), 7)):
         for i, e in enumerate(ruas[1:]):
-            d.key(e, f, rotation_euler=(R(-7), 0, R((13 if k % 2 else -13) * (1 if i < 3 else -1))))
+            d.key(e, f, rotation_euler=(R(-13), 0, R((13 if k % 2 else -13) * (1 if i < 3 else -1))))
         d.key(TR, f, rotation_euler=(R(1.6 if k % 2 else -1.6), 0, 0))
-    c.lensa("bawah", f0, f1, ((0.3, -2.3, 1.1), (0.64, 0.4, 0.62)), ((0.66, -1.35, 0.55), (0.78, 0.3, 0.36)), 29, 7)
+    c.lensa("bawah", f0, f1, ((0.4, -2.3, 1.15), (0.66, 0.4, 0.5)), ((0.45, -1.35, 0.6), (0.76, 0.2, 0.12)), 29, 7)
 
     # --- 9. There it is, and it is not alone.
     f0, f1, fb, fk2, fd = A(9), Z(9), K(9, "Taplaknya"), K(9, "Kucingnya"), K(9, "bareng")
@@ -509,7 +574,7 @@ def build(c):
     c.lensa("delapan", fd, f1, ((0.63, -1.5, 0.62), (0.63, 0.5, 0.4)), ((0.63, -1.85, 0.7), (0.63, 0.5, 0.42)), 29, 9)
 
     # --- 10. How the trick works.
-    f0, f1, ft, fy = A(10), Z(10), K(10, "turun"), K(10, "Yang")
+    f0, f1, ft, fy = A(10), Z(10), K(10, "turun"), K(10, "Yang", 2)
     kt.duduk(c, G, f0, MATI, -90)
     kg.pergi(c, N, f0)
     kg.pergi(c, J, f0)
@@ -546,12 +611,12 @@ def build(c):
     with kt.lurus(O["W3"]):                          # one of them has been waiting a while
         ht = kg.tangan("W3", 1)
         e = d.empty("lebaran", tuple(ht), O["W3"]["arm_r"])
-        jeruk("lebaran.b", (ht.x, ht.y - 0.04, ht.z - 0.15), 2.0, e, True, 1)
+        jeruk("lebaran.b", (ht.x, ht.y - 0.04, ht.z - 0.16), 2.6, e, True, 1)
         kg.tampil(c, e, [(f0, f1)])
     kg.taruh(c, J, f0, (0.86, 1.36), -44, f1)
     kg.kaget(c, J, "Jual", f0, f1)
-    lalat(c, "lalat_lebaran", (-0.3, 1.0, 2.1), [(fl, f1)], 5, 0.2)
-    c.lensa("nyerbu", f0, fi - 1, ((0.75, -2.9, 1.75), (-0.2, 0.8, 1.45)), ((0.65, -2.65, 1.75), (-0.22, 0.8, 1.47)), 27, 8)
+    lalat(c, "lalat_lebaran", (-0.12, 1.05, 1.92), [(fl, f1)], 5, 0.2)
+    c.lensa("nyerbu", f0, fi - 1, ((0.5, -2.9, 1.75), (-0.42, 0.8, 1.42)), ((0.4, -2.6, 1.75), (-0.44, 0.8, 1.44)), 27, 8)
     c.lensa("jerukku", fi, fl - 1, ((0.35, -1.35, 1.75), (-0.74, 0.6, 1.55)), ((0.25, -1.15, 1.75), (-0.75, 0.6, 1.56)), 29, 7)
     c.lensa("lebaran", fl, f1, ((0.3, -1.0, 1.85), (-0.38, 1.4, 1.7)), ((0.22, -0.7, 1.85), (-0.39, 1.4, 1.72)), 29, 6)
 
