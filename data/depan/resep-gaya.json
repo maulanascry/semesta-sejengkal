@@ -1,0 +1,104 @@
+[
+ {
+  "nama": "gaya-1-adegan-tegang",
+  "gaya": "tegang",
+  "adegan": {
+   "file": "9001.png",
+   "terang": 1.35,
+   "zoom": 1.0,
+   "geser": [
+    0,
+    170
+   ]
+  },
+  "teks": [
+   "MALAM KETIGA...",
+   "DIA BUKA!"
+  ],
+  "gelap": [
+   0.2,
+   0.3,
+   0.4
+  ]
+ },
+ {
+  "nama": "gaya-2-satu-benda-aneh",
+  "gaya": "satu",
+  "warna": [
+   [
+    236,
+    64,
+    16
+   ],
+   [
+    255,
+    140,
+    44
+   ]
+  ],
+  "benda": {
+   "file": "9005.png",
+   "lebar": 1120,
+   "di": [
+    90,
+    690
+   ]
+  },
+  "teks": [
+   "KOK BETAH?!"
+  ],
+  "y1": 490,
+  "s1": 300
+ },
+ {
+  "nama": "gaya-3-dua-sisi",
+  "gaya": "dua",
+  "atas": {
+   "file": "9006.png",
+   "zoom": 1.0,
+   "geser": [
+    0,
+    -400
+   ],
+   "terang": 1.4
+  },
+  "bawah": {
+   "file": "9009.png",
+   "zoom": 1.02,
+   "geser": [
+    -10,
+    275
+   ]
+  },
+  "belah": [
+   925,
+   800
+  ],
+  "rona_atas": [
+   255,
+   30,
+   10,
+   0.12
+  ],
+  "rona_bawah": [
+   255,
+   210,
+   90,
+   0.06
+  ],
+  "teks": [
+   "DIUSIR?",
+   "DIKASIH KOS!"
+  ],
+  "di1": [
+   520,
+   390
+  ],
+  "di2": [
+   540,
+   1570
+  ],
+  "s1": 200,
+  "s2": 200
+ }
+]

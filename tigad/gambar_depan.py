@@ -133,10 +133,119 @@ def buat(r, dari):
     return im
 
 
+# --- three other looks -------------------------------------------------------------------------------
+ANTON = os.path.join(AKAR, "assets", "fonts", "Anton-Regular.ttf")
+
+
+def isi_penuh(p, dari, w=W, h=H):
+    """A full picture cut to w x h: zoom, and geser [x, y] in pixels of the result; terang lifts the dark parts."""
+    im = Image.open(os.path.join(dari, p["file"])).convert("RGBA")
+    im = Image.alpha_composite(Image.new("RGBA", im.size, (10, 12, 40, 255)), im)
+    k = max(w / im.width, h / im.height) * p.get("zoom", 1.0)
+    im = im.resize((int(im.width * k), int(im.height * k)), Image.LANCZOS)
+    dx, dy = p.get("geser", [0, 0])
+    x, y = (im.width - w) // 2 - dx, (im.height - h) // 2 - dy
+    if y < 0:                                        # pulled down past its edge: the sky goes on, mirrored
+        lebih = Image.new("RGBA", (im.width, im.height - y))
+        lebih.paste(im.crop((0, 0, im.width, -y)).transpose(Image.FLIP_TOP_BOTTOM), (0, 0))
+        lebih.paste(im, (0, -y))
+        im, y = lebih, 0
+    im = im.crop((x, y, x + w, y + h))
+    return cerah(im, p.get("terang", 1.25), p.get("jenuh", 1.15), p.get("kontras", 1.08)).convert("RGB")
+
+
+def padat(kanvas, t, x, y, s, isi=(255, 255, 255), tepi=(0, 0, 0), tebal=None, miring=0, jangkar="mm", maks=None, bayang=True):
+    """One line in the tall poster letters; shrinks to maks pixels wide."""
+    while True:
+        f = ImageFont.truetype(ANTON, s)
+        if not maks or f.getlength(t) <= maks:
+            break
+        s -= 4
+    tebal = max(8, s // 14) if tebal is None else tebal
+    k = Image.new("RGBA", (int(f.getlength(t) + 8 * tebal + 40), int(s * 1.7 + 8 * tebal)), (0, 0, 0, 0))
+    m = (k.width / 2, k.height / 2)
+    if bayang:
+        b = Image.new("RGBA", k.size, (0, 0, 0, 0))
+        ImageDraw.Draw(b).text((m[0], m[1] + tebal), t, font=f, fill=(0, 0, 0, 200), anchor=jangkar, stroke_width=tebal, stroke_fill=(0, 0, 0, 200))
+        k = Image.alpha_composite(k, b.filter(ImageFilter.GaussianBlur(tebal)))
+    ImageDraw.Draw(k).text(m, t, font=f, fill=isi, anchor=jangkar, stroke_width=tebal, stroke_fill=tepi)
+    k = k.rotate(-miring, Image.BICUBIC, expand=True)
+    kanvas.paste(k, (int(x - k.width / 2), int(y - k.height / 2)), k)
+    return s
+
+
+def gelapkan(im, atas=0.55, bawah=0.45, y0=0.5):
+    """Darker towards the top (behind the words) and the bottom."""
+    m = Image.new("L", (1, H))
+    for y in range(H):
+        u = y / H
+        m.putpixel((0, y), int(255 * (atas * max(0, 1 - u / y0) ** 0.8 if u < y0 else bawah * max(0, (u - 0.72) / 0.28))))
+    return Image.composite(Image.new("RGB", (W, H), (3, 4, 16)), im, m.resize((W, H)))
+
+
+def tegang(r, dari):
+    """Look 1: one tense night scene straight out of the film, poster letters."""
+    im = gelapkan(isi_penuh(r["adegan"], dari), *r.get("gelap", [0.35, 0.5, 0.42]))
+    padat(im, r["teks"][0], W / 2, r.get("y1", 385), r.get("s1", 130), maks=940)
+    padat(im, r["teks"][1], W / 2, r.get("y2", 585), r.get("s2", 250), isi=tuple(r.get("warna", (255, 214, 0))), maks=980)
+    return im
+
+
+def satu(r, dari):
+    """Look 2: one odd thing, huge, on a plain ground, and as few words as possible."""
+    a, b = r["warna"]
+    g = Image.new("RGB", (W // 8, H // 8))
+    px, (cx, cy) = g.load(), r.get("pusat", (540, 1200))
+    for y in range(H // 8):
+        for x in range(W // 8):
+            u = min(1, math.hypot(x * 8 - cx, (y * 8 - cy) * 0.75) / 1150) ** 1.3
+            px[x, y] = tuple(int(b[i] + (a[i] - b[i]) * u) for i in range(3))
+    im = g.resize((W, H), Image.BICUBIC)
+    p = r["benda"]
+    c = cerah(Image.open(os.path.join(dari, p["file"])).convert("RGBA"), p.get("terang", 1.3), 1.25, 1.08)
+    c = c.crop(c.getbbox())
+    k = p["lebar"] / c.width
+    c = c.resize((int(c.width * k), int(c.height * k)), Image.LANCZOS)
+    x, y = p["di"]
+    lap = Image.new("L", (W, H), 0)
+    lap.paste(c.getchannel("A"), (int(x), int(y)))
+    bay = Image.new("L", (W, H), 0)
+    bay.paste(lap.filter(ImageFilter.GaussianBlur(46)).point(lambda v: int(v * 0.42)), (34, 44))
+    im.paste(tuple(int(v * 0.25) for v in a), (0, 0), bay)
+    im.paste(c.convert("RGB"), (int(x), int(y)), c.getchannel("A"))
+    padat(im, r["teks"][0], W / 2, r.get("y1", 470), r.get("s1", 360), isi=tuple(r.get("huruf", (255, 255, 255))), tepi=GELAP, maks=960,
+          miring=r.get("miring", 0))
+    return im
+
+
+def dua(r, dari):
+    """Look 3: two halves that contradict each other, split by a slanted white bar."""
+    im = isi_penuh(r["atas"], dari)
+    bw = isi_penuh(r["bawah"], dari)
+    y0, y1 = r.get("belah", [1010, 890])             # the bar at the left and the right edge
+    for sisi, gb in (("rona_atas", im), ("rona_bawah", bw)):
+        if sisi in r:
+            *w_, q = r[sisi]
+            gb.paste(Image.blend(gb, Image.new("RGB", (W, H), tuple(w_)), q))
+    m = Image.new("L", (W * 2, H * 2), 0)
+    ImageDraw.Draw(m).polygon([(0, y0 * 2), (W * 2, y1 * 2), (W * 2, H * 2), (0, H * 2)], fill=255)
+    im.paste(bw, (0, 0), m.resize((W, H), Image.LANCZOS))
+    g = Image.new("L", (W * 2, H * 2), 0)
+    ImageDraw.Draw(g).line([(-20, y0 * 2), (W * 2 + 20, y1 * 2)], fill=255, width=44)
+    im.paste((255, 255, 255), (0, 0), g.resize((W, H), Image.LANCZOS))
+    a = math.degrees(math.atan2(y1 - y0, W))
+    padat(im, r["teks"][0], *r.get("di1", [540, 395]), r.get("s1", 215), isi=(255, 255, 255), tepi=(190, 16, 16), miring=a, maks=900)
+    padat(im, r["teks"][1], *r.get("di2", [540, 1540]), r.get("s2", 215), isi=(255, 224, 30), tepi=(10, 60, 30), miring=a, maks=960)
+    return im
+
+
+GAYA = {"tegang": tegang, "satu": satu, "dua": dua}
+
+
 if __name__ == "__main__":
     with open(sys.argv[1], encoding="utf-8") as f_:
         RESEP = json.load(f_)
     os.makedirs(sys.argv[3], exist_ok=True)
     for r_ in RESEP:
-        buat(r_, sys.argv[2]).save(os.path.join(sys.argv[3], r_["nama"] + ".jpg"), quality=92)
+        GAYA.get(r_.get("gaya"), buat)(r_, sys.argv[2]).save(os.path.join(sys.argv[3], r_["nama"] + ".jpg"), quality=92)
         print(r_["nama"])
