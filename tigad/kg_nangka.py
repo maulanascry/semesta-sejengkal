@@ -19,7 +19,7 @@ import pustaka as pk
 
 R = math.radians
 NX, NY, NZ = 0.16, 1.14, 1.56        # the fruit's centre
-TUMI = (-0.72, 0.92)
+TUMI = (-0.6, 0.84)
 # the first and the last picture are this one shot
 AWAL = ((-0.2, -1.62, 1.74), (-0.24, 1.0, 1.58))
 HIJAU, KUNING = (150, 168, 70), (250, 196, 60)
@@ -115,6 +115,10 @@ def pohon(name, x, y, daun=True, s=1.0):
     for i, (dx, z, r_) in enumerate(((0, 0.5, 0.19), (0.02, 1.4, 0.165), (0.0, 2.3, 0.145))):
         d.cyl(f"{name}.batang{i}", r_, 1.0, (x + dx, y, z), (132, 98, 64), rt, verts=20, line=0.01, r2=r_ * 0.93)
     d.cyl(name + ".dahan", 0.05, 0.62, (x + 0.1, y - 0.24, 2.16), (132, 98, 64), rt, rot=(R(64), 0, R(18)), verts=14, line=0.007)
+    for i in range(5):                               # roots, so the trunk stands in the ground
+        a = i * 1.257 + 0.4
+        d.ball(f"{name}.akar{i}", 0.12, (x + math.cos(a) * 0.17, y + math.sin(a) * 0.17, 0.02), (118, 86, 56), (1.3, 1.3, 0.8), rt,
+               line=0.006, seg=14)
     if daun:
         r = random.Random(5)
         for i in range(15):
@@ -225,12 +229,12 @@ def panggung_awal(c, f0, f1):
     kg.taruh(c, T, f0, TUMI, 48, f1)
     f, i = f0, 0
     while f <= f1:
-        kg.lengan(T, "arm_r", [(f, (-104 - 8 * (i % 2), 0, -16))])
-        kg.lengan(T, "arm_l", [(f, (-100 + 8 * (i % 2), 0, 24))])
+        kg.lengan(T, "arm_r", [(f, (-118 - 10 * (i % 2), 0, -4))])
+        kg.lengan(T, "arm_l", [(f, (-114 + 10 * (i % 2), 0, 30))])
         f += 6
         i += 1
     kg.senyum(c, T, "Tumi", f0, f1)
-    for nm, x, y, a in (("W2", 0.86, 3.1, -14), ("W1", 1.55, 3.3, -22), ("W3", -1.62, 3.3, 20)):
+    for nm, x, y, a in (("W2", 1.22, 3.5, -16), ("W1", 1.98, 3.6, -24), ("W3", -1.72, 3.5, 20)):
         kg.taruh(c, O[nm], f0, (x, y), a, f1)
         kg.kaget(c, O[nm], nm, f0, f1, arms=False)
     kg.pergi(c, O["Rt"], f0)
@@ -336,7 +340,7 @@ def build(c):
     d.key(RT["root"], f0 + 1, location=(1.3, 0.62, 0))
     d.key(RT["root"], fb - 4, location=(0.95, 0.72, 0))
     d.key(RT["root"], f1, location=(0.95, 0.72, 0))
-    kg.lengan(RT, "arm_r", [(f0, (-100, 0, -10)), (fb, (-112, 0, -10)), (f1, (-112, 0, -10)), (f1 + 1, (0, 0, 0))])
+    kg.lengan(RT, "arm_r", [(f0, (-84, 0, 26)), (fb, (-92, 0, 26)), (f1, (-92, 0, 26)), (f1 + 1, (0, 0, 0))])
     for s, bw in zip((-1, 1), RT["brows"]):          # worried, not angry
         d.key(bw, f0, rotation_euler=(0, R(20 * s), 0))
         d.key(bw, fb, rotation_euler=(0, R(20 * s), 0))
@@ -357,11 +361,12 @@ def build(c):
     H.location = (0, 0, 0.47)
     kg.tampil(c, H, [(fb + 2, Z(5)), (K(9, "Terus"), Z(9))])
     c.lensa("minyak", f0, fb - 1, ((0.55, -2.1, 1.6), (0.42, 0.9, 1.45)), ((0.45, -1.8, 1.6), (0.36, 0.9, 1.48)), 29, 5.6)
-    c.lensa("topi", fb, f1, ((0.1, -1.75, 1.75), (0.04, 1.0, 1.72)), ((0.1, -1.4, 1.75), (0.06, 1.0, 1.76)), 30, 5.6)
+    c.lensa("topi", fb, f1, ((0.05, -2.2, 1.75), (0.0, 1.0, 1.66)), ((0.05, -1.8, 1.75), (0.02, 1.0, 1.7)), 29, 5.6)
 
     # --- 4. Night: the shirt moves by itself, and Pak RT unbuttons it.
     f0, f1, fr, fk, fd = A(4), Z(4), K(4, "Pak"), K(4, "buka"), K(4, "dan")
     kg.pergi(c, T, f0)
+    kg.pergi(c, RT, f0)
     goyang(N, f0 + 2, fr - 2, 9, 3, 2)
     goyang(N, fk, f1, 11, 3, 7)
     kg.taruh(c, RT, fr, (-1.15, 0.45), 60)
@@ -405,34 +410,34 @@ def build(c):
     # --- 6. His own jackfruit, the next day.
     f0, f1, fi = A(6), Z(6), K(6, "Isinya")
     MX, MY = 3.6, -0.2                               # his table stands in front of his own fence, off to the right
-    d.box("meja", (1.7, 0.75, 0.08), (MX, MY, 0.82), (170, 118, 70), bevel=0.02)
+    d.box("meja", (1.7, 0.75, 0.08), (MX, MY, 0.5), (170, 118, 70), bevel=0.02)
     for sx in (-1, 1):
-        d.box(f"kaki_meja{sx}", (0.09, 0.6, 0.8), (MX + 0.72 * sx, MY, 0.4), (140, 94, 56), bevel=0.01)
+        d.box(f"kaki_meja{sx}", (0.09, 0.6, 0.48), (MX + 0.72 * sx, MY, 0.24), (140, 94, 56), bevel=0.01)
     BU = belah("busuk", True)
-    BU.location, BU.rotation_euler = (MX + 0.02, MY - 0.08, 1.16), (R(-12), 0, 0)
+    BU.location, BU.rotation_euler = (MX + 0.02, MY - 0.08, 0.83), (R(-24), 0, 0)
     d.keep(BU, d.empty("busuk_akar"))
     kg.tampil(c, bpy.data.objects["busuk_akar"], [(f0, f1)])
     r = random.Random(9)
     for i in range(9):
         b, sendi = belatung(f"ulat{i}", 1.0)
         x, z = -0.3 + 0.075 * i, 0.02 + 0.13 * math.cos(i * 1.9)
-        b.location = (MX + x, MY - 0.33, 1.12 + z)
+        b.location = (MX + x, MY - 0.31 + 0.42 * z, 0.86 + z)
         kg.tampil(c, b, [(fi - 2, f1)])
         for k, f in enumerate(range(fi - 2, f1 + 1, 5)):          # the dance, all on one beat
             a = 20 if k % 2 else -20
             for q, e in enumerate(sendi):
                 d.key(e, f, rotation_euler=(0, R(a * (0.4 + 0.3 * q)), 0))
-            d.key(b, f, location=(MX + x, MY - 0.33, 1.12 + z + (0.03 if k % 2 else 0)))
+            d.key(b, f, location=(MX + x, MY - 0.31 + 0.42 * z, 0.86 + z + (0.03 if k % 2 else 0)))
     kg.taruh(c, RT, f0, (MX - 0.05, MY + 0.85), 0, f1)
     golok = d.box("golok", (0.05, 0.02, 0.42), (0, 0, 0), (200, 206, 216), bevel=0.008, line=0.006)
-    golok.location = (MX + 0.72, MY - 0.12, 0.89)
+    golok.location = (MX + 0.7, MY - 0.2, 0.57)
     golok.rotation_euler = (0, R(90), R(20))
     kg.lengan(RT, "arm_r", [(f0, (-60, 0, 0)), (fi - 6, (-60, 0, 0))])
     kg.lengan(RT, "arm_l", [(f0, (-60, 0, 0)), (fi - 6, (-60, 0, 0))])
     kg.senyum(c, RT, "Rt", f0, fi - 10)
     kg.kaget(c, RT, "Rt", fi, f1)
-    c.lensa("belah", f0, fi - 1, ((MX + 0.35, MY - 2.5, 1.75), (MX, MY + 0.3, 1.35)), ((MX + 0.2, MY - 2.1, 1.7), (MX, MY + 0.3, 1.35)), 29, 6)
-    c.lensa("joget", fi, f1, ((MX + 0.1, MY - 1.25, 1.42), (MX, MY + 0.1, 1.26)), ((MX + 0.05, MY - 1.0, 1.38), (MX, MY + 0.1, 1.24)), 27, 7)
+    c.lensa("belah", f0, fi - 1, ((MX + 0.35, MY - 2.3, 1.7), (MX, MY + 0.3, 1.16)), ((MX + 0.2, MY - 1.9, 1.65), (MX, MY + 0.3, 1.18)), 29, 6)
+    c.lensa("joget", fi, f1, ((MX + 0.1, MY - 1.45, 1.4), (MX, MY + 0.2, 1.1)), ((MX + 0.05, MY - 1.15, 1.36), (MX, MY + 0.2, 1.08)), 28, 7)
 
     # --- 7. What really happens: a fly with a needle, and a fruit with nothing on.
     f0, f1, fy = A(7), Z(7), K(7, "Yang")
@@ -486,9 +491,9 @@ def build(c):
     # --- 9. Harvest, then the son comes home.
     f0, f1, fa, fl = A(9), Z(9), K(9, "Terus"), K(9, "Loh")
     BG = belah("mulus", False)
-    BG.location, BG.rotation_euler = (MX - 0.36, MY - 0.08, 1.16), (R(-12), 0, 0)
+    BG.location, BG.rotation_euler = (MX - 0.4, MY - 0.08, 0.83), (R(-24), 0, 0)
     BH = belah("mulus2", False)
-    BH.location, BH.rotation_euler = (MX + 0.46, MY - 0.02, 1.16), (R(-12), 0, 0)
+    BH.location, BH.rotation_euler = (MX + 0.44, MY - 0.02, 0.83), (R(-24), 0, 0)
     for b in (BG, BH):
         kg.tampil(c, b, [(f0, fa - 1)])
     kg.taruh(c, T, f0, (MX, MY + 0.85), 0, fa - 1)
@@ -513,7 +518,7 @@ def build(c):
     kg.taruh(c, T, fa, TUMI, 40, f1)
     kg.senyum(c, T, "Tumi", fa + 4, f1)
     fg = K(9, "seragam")
-    c.lensa("borong", f0, fa - 1, ((MX + 0.3, MY - 2.7, 1.8), (MX, MY + 0.4, 1.32)), ((MX + 0.1, MY - 2.3, 1.75), (MX, MY + 0.4, 1.35)), 28, 7)
+    c.lensa("borong", f0, fa - 1, ((MX + 0.3, MY - 2.6, 1.75), (MX, MY + 0.4, 1.16)), ((MX + 0.1, MY - 2.2, 1.7), (MX, MY + 0.4, 1.2)), 28, 7)
     c.lensa("pulang", fa, fl - 1, ((0.2, -2.6, 1.6), (0.32, 0.9, 1.42)), ((0.25, -2.35, 1.6), (0.34, 0.9, 1.44)), 29, 6)
     c.lensa("kenal", fl, fg - 1, ((0.35, -0.95, 1.62), (0.92, 0.66, 1.48)), ((0.42, -0.75, 1.62), (0.94, 0.66, 1.5)), 30, 6)
     c.lensa("lencana", fg, f1, ((NX + 0.42, -0.35, 1.68), (NX + 0.1, 1.0, 1.62)), ((NX + 0.36, -0.1, 1.68), (NX + 0.12, 1.0, 1.62)), 33, 7)
@@ -537,28 +542,30 @@ def build(c):
     kg.tampil(c, kebun, [(f0, loop - 1)])
     fb = K(10, "Bajunya")
     for i, (nm, x, a) in enumerate((("T1", 0.86, -16), ("T2", 0.0, 0), ("T3", -0.86, 16))):
-        kg.taruh(c, O[nm], f0, (x, 0.42 - 0.12 * (i % 2)), a, loop - 1)
-        kg.lengan(O[nm], "arm_l", [(f0, (-58, 0, 62)), (f1, (-58, 0, 62)), (f1 + 1, (-58, 0, 62))])
-        kg.lengan(O[nm], "arm_r", [(f0, (-66, 0, -62)), (f1, (-66, 0, -62)), (f1 + 1, (-66, 0, -62))])
-        for k, f in enumerate(range(f0, f1, 3)):      # shivering
+        kg.taruh(c, O[nm], f0, (x, 0.42 - 0.12 * (i % 2)), a, fb - 1)
+        if nm == "T2":
+            for sx, arm in ((-1, "arm_l"), (1, "arm_r")):
+                kg.lengan(O[nm], arm, [(f0, (-8, -34 * sx, 38 * sx)), (f1, (-8, -34 * sx, 38 * sx))])
+        else:
+            kg.lengan(O[nm], "arm_l", [(f0, (-26, 34, 0)), (f1, (-26, 34, 0))])
+            kg.lengan(O[nm], "arm_r", [(f0, (-32, -34, 0)), (f1, (-32, -34, 0))])
+        for k, f in enumerate(range(f0, fb - 1, 3)):      # shivering
             d.key(O[nm]["root"], f, location=(x + (0.012 if k % 2 else -0.012), 0.42 - 0.12 * (i % 2), 0))
         for s, bw in zip((-1, 1), O[nm]["brows"]):
             d.key(bw, f0, rotation_euler=(0, R(18 * s), 0))
             d.key(bw, f1, rotation_euler=(0, R(18 * s), 0))
-        kg.pergi(c, O[nm], loop)
+        kg.pergi(c, O[nm], fb)
     c.lensa("telanjang_dada", f0, fb - 1, ((0.25, -2.75, 1.45), (0, 0.6, 1.35)), ((0.15, -2.45, 1.45), (0, 0.6, 1.38)), 28, 7)
-    c.lensa("kebun_baju", fb, f1, ((-0.5, -2.1, 1.2), (0.0, 1.9, 1.95)), ((0.4, -2.0, 1.3), (0.1, 1.9, 1.98)), 27, 9)
+    c.lensa("kebun_baju", fb, f1, ((-0.7, -2.0, 1.2), (0.0, 1.9, 1.8)), ((0.5, -1.8, 1.3), (0.1, 1.9, 1.85)), 26, 9)
 
     # --- 11. A stranger walks by, and it starts all over.
     f0, fg = A(11), K(11, "bengong")
     V = O["W4"]
-    for nm in ("T1", "T2", "T3"):
-        kg.pergi(c, O[nm], f0)
     kg.taruh(c, V, f0, (-1.5, 0.2), 74)
     d.key(V["root"], f0 + 1, location=(-1.5, 0.2, 0), rotation_euler=(0, 0, R(74)))
-    d.key(V["root"], fg - 3, location=(-0.7, 0.28, 0), rotation_euler=(0, 0, R(74)))
-    d.key(V["root"], fg + 3, location=(-0.62, 0.28, 0), rotation_euler=(0, 0, R(20)))
-    d.key(V["root"], loop - 1, location=(-0.62, 0.28, 0), rotation_euler=(0, 0, R(20)))
+    d.key(V["root"], fg - 3, location=(-0.5, 0.28, 0), rotation_euler=(0, 0, R(74)))
+    d.key(V["root"], fg + 3, location=(-0.42, 0.28, 0), rotation_euler=(0, 0, R(20)))
+    d.key(V["root"], loop - 1, location=(-0.42, 0.28, 0), rotation_euler=(0, 0, R(20)))
     kg.kaget(c, V, "W4", fg, loop - 1)
     kg.pergi(c, V, loop)
     c.lensa("tamu", f0, loop - 1, ((0.5, -2.3, 1.55), (-0.22, 0.9, 1.55)), ((0.3, -1.85, 1.6), (-0.24, 0.9, 1.62)), 28, 7)
