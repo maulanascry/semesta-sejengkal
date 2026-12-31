@@ -610,5 +610,374 @@
   ],
   "deskripsi": "Ceritanya rekaan, tapi caranya nyata. Panduan pertanian menyarankan nangka muda dibungkus, misalnya pakai kain bekas atau karung, supaya tidak diserang lalat buah.",
   "tanya": "Baju siapa yang paling cocok buat nangka di rumahmu?"
+ },
+ {
+  "id": "timbangan-kucing",
+  "siap": false,
+  "tempo": 1.22,
+  "judul": "Nenek Ini Nimbang Kucing di Tukang Mangga, Penjualnya Langsung Pucat",
+  "sampul": [
+   "KUCING DITIMBANG",
+   "DI TUKANG MANGGA?!"
+  ],
+  "beats": [
+   {
+    "teks": "Nenek ini nimbang kucingnya di tukang mangga!",
+    "emosi": "heboh",
+    "kunci": [
+     "kucingnya",
+     "mangga"
+    ]
+   },
+   {
+    "teks": "Nek, ini lapak buah, bukan posyandu!",
+    "emosi": "nyolot",
+    "kunci": [
+     "posyandu"
+    ]
+   },
+   {
+    "teks": "Nek Ipah santai. Barusan di warung sebelah, kucingnya tiga kilo.",
+    "emosi": "nyolot",
+    "kunci": [
+     "tiga",
+     "kilo"
+    ]
+   },
+   {
+    "teks": "Di sini? Empat! Hebat ya, Mas. Jalan sepuluh langkah, naik sekilo.",
+    "emosi": "nyolot",
+    "kunci": [
+     "empat",
+     "sekilo"
+    ]
+   },
+   {
+    "teks": "Soalnya kemarin dia beli mangga di sini, dua kilo. Ditimbang lagi di rumah, kok tinggal satu setengah?",
+    "emosi": "nyolot",
+    "kunci": [
+     "dua",
+     "satu",
+     "setengah"
+    ]
+   },
+   {
+    "teks": "Yang dituduh cucunya. Diomelin, sampai nangis. Padahal nyium baunya aja belum.",
+    "emosi": "nyolot",
+    "kunci": [
+     "cucunya",
+     "nangis"
+    ]
+   },
+   {
+    "teks": "Penjualnya ngeles. Kucingnya belum pup kali, Nek.",
+    "emosi": "lucu",
+    "kunci": [
+     "ngeles",
+     "pup"
+    ]
+   },
+   {
+    "teks": "Oh, gitu. Nek Ipah ngangkat kucingnya, dan...",
+    "emosi": "bisik",
+    "kunci": [
+     "ngangkat"
+    ]
+   },
+   {
+    "teks": "Lho! Piringan timbangannya ikut keangkat! Nempel di lonceng kucing.",
+    "emosi": "heboh",
+    "kunci": [
+     "keangkat",
+     "lonceng"
+    ]
+   },
+   {
+    "teks": "Di bawahnya ada magnet! Pas kosong, jarumnya nol. Begitu diisi, ditarik ke bawah. Kamu bayar magnetnya!",
+    "emosi": "nyolot",
+    "kunci": [
+     "magnet",
+     "nol",
+     "magnetnya"
+    ]
+   },
+   {
+    "teks": "Satu pasar diem. Terus semua pulang, ngambil mangga kemarin. Timbang ulang!",
+    "emosi": "heboh",
+    "kunci": [
+     "diem",
+     "ulang"
+    ]
+   },
+   {
+    "teks": "Sorenya, mangganya ludes. Bukan laku. Buat nombokin.",
+    "emosi": "nyolot",
+    "kunci": [
+     "ludes",
+     "nombokin"
+    ]
+   },
+   {
+    "teks": "Cucunya dapat yang paling gede. Nek Ipah minta maaf duluan.",
+    "emosi": "lucu",
+    "kunci": [
+     "gede",
+     "maaf"
+    ]
+   },
+   {
+    "teks": "Besoknya, timbangannya jujur. Nek Ipah beli sekilo, dua puluh ribu. Bayarnya lima belas.",
+    "emosi": "nyolot",
+    "kunci": [
+     "jujur",
+     "lima",
+     "belas"
+    ]
+   },
+   {
+    "teks": "Kurang, Nek! Nek Ipah naruh magnet di atas duitnya. Nah, sekarang pas.",
+    "emosi": "lucu",
+    "kunci": [
+     "kurang",
+     "magnet",
+     "pas"
+    ]
+   }
+  ],
+  "rekam": [
+   [
+    [
+     0,
+     1
+    ],
+    "heboh"
+   ],
+   [
+    [
+     2,
+     3
+    ],
+    "nyolot"
+   ],
+   [
+    [
+     4,
+     5,
+     6
+    ],
+    "nyolot"
+   ],
+   [
+    [
+     7,
+     8,
+     9
+    ],
+    "jebak3"
+   ],
+   [
+    [
+     10,
+     11,
+     12
+    ],
+    "nyolot"
+   ],
+   [
+    [
+     13,
+     14
+    ],
+    "lucu"
+   ]
+  ],
+  "tempel": [
+   {
+    "seg": 2,
+    "kata": "tiga",
+    "tampil": 1.6,
+    "jenis": "pil",
+    "teks": "DI SEBELAH: 3 KG"
+   },
+   {
+    "seg": 3,
+    "kata": "Empat",
+    "tampil": 1.7,
+    "jenis": "pil",
+    "teks": "DI SINI: 4 KG"
+   },
+   {
+    "seg": 4,
+    "kata": "tinggal",
+    "tampil": 1.8,
+    "jenis": "pil",
+    "teks": "2 KG JADI 1,5"
+   },
+   {
+    "seg": 9,
+    "kata": "Pas",
+    "tampil": 9,
+    "jenis": "sumber",
+    "teks": "Modus ini nyata, pernah ketahuan petugas tera"
+   }
+  ],
+  "suara": [
+   {
+    "seg": 0,
+    "u": 0.0,
+    "berkas": "boing.wav",
+    "vol": 0.6
+   },
+   {
+    "seg": 1,
+    "kata": "posyandu",
+    "berkas": "scratch.wav",
+    "vol": 0.45
+   },
+   {
+    "seg": 2,
+    "kata": "tiga",
+    "berkas": "pop.wav",
+    "vol": 0.7
+   },
+   {
+    "seg": 3,
+    "kata": "Empat",
+    "berkas": "levelup.wav",
+    "vol": 0.45
+   },
+   {
+    "seg": 4,
+    "kata": "tinggal",
+    "berkas": "dundun.wav",
+    "vol": 0.45
+   },
+   {
+    "seg": 5,
+    "kata": "nangis",
+    "berkas": "coo.wav",
+    "vol": 0.45
+   },
+   {
+    "seg": 6,
+    "kata": "pup",
+    "berkas": "cricket.wav",
+    "vol": 0.5
+   },
+   {
+    "seg": 7,
+    "u": 0.0,
+    "berkas": "drone.wav",
+    "vol": 0.45
+   },
+   {
+    "seg": 7,
+    "kata": "dan",
+    "berkas": "sting.wav",
+    "vol": 0.35
+   },
+   {
+    "seg": 8,
+    "u": 0.0,
+    "berkas": "bleng",
+    "vol": 0.8
+   },
+   {
+    "seg": 9,
+    "kata": "magnet",
+    "berkas": "boom.wav",
+    "vol": 0.45
+   },
+   {
+    "seg": 9,
+    "kata": "diisi",
+    "berkas": "pop.wav",
+    "vol": 0.6
+   },
+   {
+    "seg": 9,
+    "kata": "ditarik",
+    "berkas": "whoosh.wav",
+    "vol": 0.6
+   },
+   {
+    "seg": 10,
+    "u": 0.0,
+    "berkas": "cricket.wav",
+    "vol": 0.45
+   },
+   {
+    "seg": 10,
+    "kata": "Terus",
+    "berkas": "whoosh.wav",
+    "vol": 0.6
+   },
+   {
+    "seg": 10,
+    "kata": "Timbang",
+    "berkas": "bleng",
+    "vol": 0.5
+   },
+   {
+    "seg": 11,
+    "kata": "nombokin",
+    "berkas": "dundun.wav",
+    "vol": 0.45
+   },
+   {
+    "seg": 12,
+    "kata": "gede",
+    "berkas": "ding.wav",
+    "vol": 0.5
+   },
+   {
+    "seg": 13,
+    "kata": "jujur",
+    "berkas": "ding.wav",
+    "vol": 0.4
+   },
+   {
+    "seg": 14,
+    "u": 0.0,
+    "berkas": "scratch.wav",
+    "vol": 0.45
+   },
+   {
+    "seg": 14,
+    "kata": "magnet",
+    "berkas": "bleng",
+    "vol": 0.6
+   },
+   {
+    "seg": 14,
+    "kata": "pas",
+    "berkas": "levelup.wav",
+    "vol": 0.4
+   }
+  ],
+  "musik": [
+   [
+    "sneaky_science.mp3",
+    0
+   ],
+   [
+    "soft_moment.mp3",
+    5
+   ],
+   [
+    "sneaky_science.mp3",
+    6
+   ],
+   [
+    "boss_battle.mp3",
+    10
+   ],
+   [
+    "tiny_adventure.mp3",
+    12
+   ]
+  ],
+  "deskripsi": "Ceritanya rekaan, tapi modusnya nyata: petugas tera pernah menemukan magnet di timbangan pedagang pasar. Banyak pedagang jujur, yang curang cuma sebagian. Timbangan untuk jualan wajib ditera, jadi cek tanda teranya.",
+  "tanya": "Nek Ipah besok harus ngecek siapa? Tulis, siapa yang paling sering bikin kamu tekor"
  }
 ]

@@ -32,7 +32,7 @@ import parodi3d as pd      # noqa: E402
 from kenapa3d import Ctx   # noqa: E402
 
 R = math.radians
-CERITA = {"burung-hantu": "kg_burunghantu", "nangka-baju": "kg_nangka"}
+CERITA = {"burung-hantu": "kg_burunghantu", "nangka-baju": "kg_nangka", "timbangan-kucing": "kg_timbangan"}
 
 LOOK = {
     "caping": {"shirt": (240, 128, 40), "pants": (70, 80, 110), "hat": "caping", "woman": False},
