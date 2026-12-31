@@ -547,8 +547,8 @@ def build(c):
             for sx, arm in ((-1, "arm_l"), (1, "arm_r")):
                 kg.lengan(O[nm], arm, [(f0, (-8, -34 * sx, 38 * sx)), (f1, (-8, -34 * sx, 38 * sx))])
         else:
-            kg.lengan(O[nm], "arm_l", [(f0, (-26, 34, 0)), (f1, (-26, 34, 0))])
-            kg.lengan(O[nm], "arm_r", [(f0, (-32, -34, 0)), (f1, (-32, -34, 0))])
+            kg.lengan(O[nm], "arm_l", [(f0, (-30, -30, 0)), (f1, (-30, -30, 0))])
+            kg.lengan(O[nm], "arm_r", [(f0, (-36, 30, 0)), (f1, (-36, 30, 0))])
         for k, f in enumerate(range(f0, fb - 1, 3)):      # shivering
             d.key(O[nm]["root"], f, location=(x + (0.012 if k % 2 else -0.012), 0.42 - 0.12 * (i % 2), 0))
         for s, bw in zip((-1, 1), O[nm]["brows"]):
