@@ -32,7 +32,7 @@ import parodi3d as pd      # noqa: E402
 from kenapa3d import Ctx   # noqa: E402
 
 R = math.radians
-CERITA = {"burung-hantu": "kg_burunghantu"}
+CERITA = {"burung-hantu": "kg_burunghantu", "nangka-baju": "kg_nangka"}
 
 LOOK = {
     "caping": {"shirt": (240, 128, 40), "pants": (70, 80, 110), "hat": "caping", "woman": False},
@@ -42,6 +42,12 @@ LOOK = {
     # the old farmer: white hair under a black peci, white brows and moustache, spectacles, a plain cream shirt
     "mbah_tani": {"shirt": (238, 224, 190), "pants": (92, 70, 56), "hat": "peci", "woman": False, "tua": True},
     # the neighbourhood head: bald, thick black moustache, khaki safari shirt
+    # a mother in a house dress; her son, back from the city; men who gave their shirts away
+    "bu_tumi": {"shirt": (244, 170, 60), "pants": (214, 92, 70), "hat": "sanggul", "woman": True},
+    "anak": {"shirt": (90, 170, 220), "pants": (60, 70, 110), "hat": "polos", "woman": False},
+    "caping_polos": {"shirt": d.SKIN, "pants": (70, 80, 110), "hat": "caping", "woman": False, "tanpa_baju": True},
+    "peci_polos": {"shirt": d.SKIN, "pants": (60, 60, 70), "hat": "peci", "woman": False, "tanpa_baju": True},
+    "rt_polos": {"shirt": d.SKIN, "pants": (96, 84, 60), "hat": "botak", "woman": False, "tanpa_baju": True},
     "pak_rt": {"shirt": (176, 156, 104), "pants": (96, 84, 60), "hat": "botak", "woman": False},
 }
 
@@ -186,27 +192,30 @@ def helai(name, titik, warna, r, tinggi, bulir=None):
     return root
 
 
-def desa(c, seed=3):
-    """A dirt yard between two rice fields, houses and palms behind, one sky for night and day.
+def desa(c, seed=3, sawah=True, rumah=(3.1, 10.5)):
+    """A dirt yard between two rice fields (or, with sawah=False, a lane with houses close by), palms behind, one sky
+    for night and day.
     Fields: x from 2.0 to 6 on both sides, y from -0.6 to 7. Yard: |x| < 1.8."""
     r = random.Random(seed)
     d.box("tanah", (60, 60, 0.1), (0, 16, -0.07), (92, 138, 70), bevel=0, line=0, rough=0.95)
     d.box("halaman", (3.9, 16, 0.06), (0, 2.5, -0.03), (176, 138, 96), bevel=0.02, line=0, rough=0.95)
-    for s in (-1, 1):
+    for s in (-1, 1) if sawah else ():
         d.box(f"petak{s}", (5.4, 8.6, 0.04), (4.75 * s, 3.6, -0.012), (96, 78, 52), bevel=0, line=0, rough=0.9)
         d.box(f"galengan{s}", (0.34, 9.0, 0.16), (1.98 * s, 3.6, 0.03), (120, 148, 66), bevel=0.05, line=0.004,
               rough=0.95)
     for i in range(16):
         d.ball(f"kerikil{i}", r.uniform(0.03, 0.06), (r.uniform(-1.6, 1.6), r.uniform(-1.4, 5), 0.01),
                (150, 128, 104), (1.3, 1, 0.5), line=0.003, seg=8)
-    titik = {s: [(s * (2.35 + i * 0.27) + r.uniform(-0.06, 0.06), -0.5 + j * 0.3 + r.uniform(-0.06, 0.06))
-                 for i in range(17) for j in range(26)] for s in (-1, 1)}
-    c.padi = {("muda", s): helai(f"padi_muda{s}", titik[s], (86, 158, 74), r, (0.42, 0.66)) for s in (-1, 1)}
-    c.padi["panen", -1] = helai("padi_panen", titik[-1], (196, 176, 70), r, (0.62, 0.9), bulir=(244, 196, 60))
-    c.padi["rusak", 1] = helai("padi_rusak", titik[1][::3], (150, 128, 84), r, (0.06, 0.2))
+    c.padi = {}
+    if sawah:
+        titik = {s: [(s * (2.35 + i * 0.27) + r.uniform(-0.06, 0.06), -0.5 + j * 0.3 + r.uniform(-0.06, 0.06))
+                     for i in range(17) for j in range(26)] for s in (-1, 1)}
+        c.padi = {("muda", s): helai(f"padi_muda{s}", titik[s], (86, 158, 74), r, (0.42, 0.66)) for s in (-1, 1)}
+        c.padi["panen", -1] = helai("padi_panen", titik[-1], (196, 176, 70), r, (0.62, 0.9), bulir=(244, 196, 60))
+        c.padi["rusak", 1] = helai("padi_rusak", titik[1][::3], (150, 128, 84), r, (0.06, 0.2))
     # houses and trees behind the fields
     c.windows, c.lamps = [], []
-    pd.HX, pd.HY = 3.1, 10.5
+    pd.HX, pd.HY = rumah
     c.rumah = {k: pd.rumah(f"rumah_{k}", pd.SIDE[k], r, c) for k in ("a", "b")}
     for i, (x, y) in enumerate(((-6.4, 9.0), (6.6, 9.4), (0.2, 12.5), (-1.3, 13.5), (8.6, 12.0), (-8.8, 12.5))):
         latar._palm(f"palem{i}", x, y, h=r.uniform(3.0, 4.2), lean=r.uniform(-0.18, 0.18))
@@ -258,7 +267,16 @@ def orang(c, nm, rupa, fase=0.0):
     P = d.person(nm, LOOK[rupa], (0, 0, 0), 0.0)
     if rupa == "mbah_tani":
         g.recolor(nm + ".rambut", (236, 234, 228), "uban")
-    if rupa == "pak_rt":
+    if LOOK[rupa]["hat"] == "polos":                 # short black hair with a fringe
+        k = g.wpos(P["skull"])
+        d.ball(nm + ".rambut", 0.37, tuple(k + _v(0, 0.05, 0.07)), (30, 24, 22), (1.03, 0.98, 0.94), P["head"], line=0.008)
+        for i in range(5):
+            d.ball(f"{nm}.poni{i}", 0.085, tuple(k + _v(-0.2 + 0.1 * i, -0.27 + 0.025 * abs(i - 2), 0.235)), (30, 24, 22),
+                   (1.0, 0.6, 1.1), P["head"], line=0, seg=16)
+    if LOOK[rupa].get("tanpa_baju"):
+        for i in range(3):
+            bpy.data.objects[f"{nm}.kancing{i}"].hide_render = True
+    if rupa in ("pak_rt", "rt_polos"):
         for s in (-1, 1):
             d.ball(f"{nm}.kumis{s}", 0.075, tuple(g.wpos(P["mouth"]) + _v(0.075 * s, -0.03, 0.065)), (34, 26, 24),
                    (1.25, 0.5, 0.42), P["head"], rough=0.9, line=0.005, rot=(0, R(-14 * s), 0))

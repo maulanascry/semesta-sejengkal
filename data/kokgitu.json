@@ -4,51 +4,611 @@
   "siap": true,
   "tempo": 1.22,
   "judul": "Satu Kampung Takut Burung Hantu, Mbah Ini Malah Bikinin Rumah",
-  "sampul": ["DITAKUTI WARGA", "KOK DIKASIH RUMAH?!"],
-  "beats": [
-   {"teks": "Satu kampung takut sama burung hantu. Mbah Darmo malah bikinin mereka rumah!", "emosi": "heboh", "kunci": ["takut", "rumah"]},
-   {"teks": "Warga ngamuk. Kata orang tua, kalau burung itu bunyi, besok ada yang meninggal.", "emosi": "nyolot", "kunci": ["ngamuk", "meninggal"]},
-   {"teks": "Mbah cuma senyum. Katanya, tunggu aja sampai panen.", "emosi": "bisik", "kunci": ["panen"]},
-   {"teks": "Malam pertama, kotaknya dilempar sandal. Malam kedua, dilempar panci. Burungnya? Malah betah.", "emosi": "nyolot", "kunci": ["sandal", "panci", "betah"]},
-   {"teks": "Malam ketiga, Pak RT naik sendiri, bawa linggis. Dia buka pintunya, dan...", "emosi": "bisik", "kunci": ["linggis"]},
-   {"teks": "Brak! Yang jatuh bukan setan. Tulang tikus. Sekarung!", "emosi": "heboh", "kunci": ["tulang", "tikus", "sekarung"]},
-   {"teks": "Ternyata tiap malam sawah mereka digerogoti tikus. Yang jaga cuma burung ini, sendirian.", "emosi": "nyolot", "kunci": ["digerogoti", "tikus", "sendirian"]},
-   {"teks": "Jatahnya dua sampai tiga tikus semalam. Lembur tiap hari, nggak pernah minta THR.", "emosi": "nyolot", "kunci": ["lembur", "thr"]},
-   {"teks": "Pas panen, padi Mbah Darmo penuh. Sawah sebelah? Tinggal sedotan.", "emosi": "heboh", "kunci": ["penuh", "sedotan"]},
-   {"teks": "Besoknya satu kampung antre minta dibikinin kotak. Paling depan, Pak RT. Linggisnya dijual.", "emosi": "nyolot", "kunci": ["antre", "dijual"]},
-   {"teks": "Sekarang cuma kampung sebelah yang belum tahu. Di sana...", "emosi": "bisik", "kunci": ["sebelah"]}
+  "sampul": [
+   "DITAKUTI WARGA",
+   "KOK DIKASIH RUMAH?!"
   ],
-  "rekam": [[[0, 1], "nyolot"], [[2, 3], "nyolot"], [[4, 5], "jebak"], [[6, 7], "nyolot"], [[8, 9, 10], "lucu"]],
+  "beats": [
+   {
+    "teks": "Satu kampung takut sama burung hantu. Mbah Darmo malah bikinin mereka rumah!",
+    "emosi": "heboh",
+    "kunci": [
+     "takut",
+     "rumah"
+    ]
+   },
+   {
+    "teks": "Warga ngamuk. Kata orang tua, kalau burung itu bunyi, besok ada yang meninggal.",
+    "emosi": "nyolot",
+    "kunci": [
+     "ngamuk",
+     "meninggal"
+    ]
+   },
+   {
+    "teks": "Mbah cuma senyum. Katanya, tunggu aja sampai panen.",
+    "emosi": "bisik",
+    "kunci": [
+     "panen"
+    ]
+   },
+   {
+    "teks": "Malam pertama, kotaknya dilempar sandal. Malam kedua, dilempar panci. Burungnya? Malah betah.",
+    "emosi": "nyolot",
+    "kunci": [
+     "sandal",
+     "panci",
+     "betah"
+    ]
+   },
+   {
+    "teks": "Malam ketiga, Pak RT naik sendiri, bawa linggis. Dia buka pintunya, dan...",
+    "emosi": "bisik",
+    "kunci": [
+     "linggis"
+    ]
+   },
+   {
+    "teks": "Brak! Yang jatuh bukan setan. Tulang tikus. Sekarung!",
+    "emosi": "heboh",
+    "kunci": [
+     "tulang",
+     "tikus",
+     "sekarung"
+    ]
+   },
+   {
+    "teks": "Ternyata tiap malam sawah mereka digerogoti tikus. Yang jaga cuma burung ini, sendirian.",
+    "emosi": "nyolot",
+    "kunci": [
+     "digerogoti",
+     "tikus",
+     "sendirian"
+    ]
+   },
+   {
+    "teks": "Jatahnya dua sampai tiga tikus semalam. Lembur tiap hari, nggak pernah minta THR.",
+    "emosi": "nyolot",
+    "kunci": [
+     "lembur",
+     "thr"
+    ]
+   },
+   {
+    "teks": "Pas panen, padi Mbah Darmo penuh. Sawah sebelah? Tinggal sedotan.",
+    "emosi": "heboh",
+    "kunci": [
+     "penuh",
+     "sedotan"
+    ]
+   },
+   {
+    "teks": "Besoknya satu kampung antre minta dibikinin kotak. Paling depan, Pak RT. Linggisnya dijual.",
+    "emosi": "nyolot",
+    "kunci": [
+     "antre",
+     "dijual"
+    ]
+   },
+   {
+    "teks": "Sekarang cuma kampung sebelah yang belum tahu. Di sana...",
+    "emosi": "bisik",
+    "kunci": [
+     "sebelah"
+    ]
+   }
+  ],
+  "rekam": [
+   [
+    [
+     0,
+     1
+    ],
+    "nyolot"
+   ],
+   [
+    [
+     2,
+     3
+    ],
+    "nyolot"
+   ],
+   [
+    [
+     4,
+     5
+    ],
+    "jebak"
+   ],
+   [
+    [
+     6,
+     7
+    ],
+    "nyolot"
+   ],
+   [
+    [
+     8,
+     9,
+     10
+    ],
+    "lucu"
+   ]
+  ],
   "tempel": [
-   {"seg": 1, "kata": "bunyi", "tampil": 1.1, "jenis": "teriak", "teks": "KREEEK!!"},
-   {"seg": 3, "kata": "Malam", "ke": 1, "tampil": 1.8, "jenis": "pil", "teks": "MALAM 1"},
-   {"seg": 3, "kata": "Malam", "ke": 2, "tampil": 1.6, "jenis": "pil", "teks": "MALAM 2"},
-   {"seg": 4, "kata": "Malam", "ke": 1, "tampil": 2.4, "jenis": "pil", "teks": "MALAM 3"},
-   {"seg": 7, "kata": "Jatahnya", "tampil": 9, "jenis": "sumber", "teks": "Cara ini nyata: Desa Tlogoweru, Demak"}
+   {
+    "seg": 1,
+    "kata": "bunyi",
+    "tampil": 1.1,
+    "jenis": "teriak",
+    "teks": "KREEEK!!"
+   },
+   {
+    "seg": 3,
+    "kata": "Malam",
+    "ke": 1,
+    "tampil": 1.8,
+    "jenis": "pil",
+    "teks": "MALAM 1"
+   },
+   {
+    "seg": 3,
+    "kata": "Malam",
+    "ke": 2,
+    "tampil": 1.6,
+    "jenis": "pil",
+    "teks": "MALAM 2"
+   },
+   {
+    "seg": 4,
+    "kata": "Malam",
+    "ke": 1,
+    "tampil": 2.4,
+    "jenis": "pil",
+    "teks": "MALAM 3"
+   },
+   {
+    "seg": 7,
+    "kata": "Jatahnya",
+    "tampil": 9,
+    "jenis": "sumber",
+    "teks": "Cara ini nyata: Desa Tlogoweru, Demak"
+   }
   ],
   "suara": [
-   {"seg": 0, "u": 0.0, "berkas": "ketok", "vol": 0.5},
-   {"seg": 0, "kata": "Mbah", "berkas": "whoosh.wav", "vol": 0.4},
-   {"seg": 1, "kata": "bunyi", "berkas": "kreek", "vol": 0.8},
-   {"seg": 1, "kata": "meninggal", "geser": 0.25, "berkas": "dundun.wav", "vol": 0.5},
-   {"seg": 3, "kata": "sandal", "berkas": "boing.wav", "vol": 0.5},
-   {"seg": 3, "kata": "panci", "berkas": "bleng", "vol": 0.6},
-   {"seg": 3, "kata": "betah", "berkas": "pop.wav", "vol": 0.7},
-   {"seg": 4, "kata": "dan", "geser": 0.1, "berkas": "kreek", "vol": 0.9},
-   {"seg": 5, "u": 0.0, "berkas": "boom.wav", "vol": 0.6},
-   {"seg": 5, "kata": "Tulang", "berkas": "tulang", "vol": 0.5},
-   {"seg": 6, "kata": "burung", "berkas": "whoosh.wav", "vol": 0.6},
-   {"seg": 7, "kata": "dua", "berkas": "pop.wav", "vol": 0.6},
-   {"seg": 7, "kata": "sampai", "berkas": "pop.wav", "vol": 0.6},
-   {"seg": 7, "kata": "tiga", "berkas": "pop.wav", "vol": 0.6},
-   {"seg": 8, "u": 0.0, "berkas": "levelup.wav", "vol": 0.4},
-   {"seg": 8, "kata": "Sawah", "berkas": "whoosh.wav", "vol": 0.6},
-   {"seg": 8, "kata": "sedotan", "geser": 0.3, "berkas": "cricket.wav", "vol": 0.5},
-   {"seg": 9, "kata": "dijual", "geser": 0.2, "berkas": "ding.wav", "vol": 0.5},
-   {"seg": 10, "kata": "Di", "berkas": "drone.wav", "vol": 0.4}
+   {
+    "seg": 0,
+    "u": 0.0,
+    "berkas": "ketok",
+    "vol": 0.5
+   },
+   {
+    "seg": 0,
+    "kata": "Mbah",
+    "berkas": "whoosh.wav",
+    "vol": 0.4
+   },
+   {
+    "seg": 1,
+    "kata": "bunyi",
+    "berkas": "kreek",
+    "vol": 0.8
+   },
+   {
+    "seg": 1,
+    "kata": "meninggal",
+    "geser": 0.25,
+    "berkas": "dundun.wav",
+    "vol": 0.5
+   },
+   {
+    "seg": 3,
+    "kata": "sandal",
+    "berkas": "boing.wav",
+    "vol": 0.5
+   },
+   {
+    "seg": 3,
+    "kata": "panci",
+    "berkas": "bleng",
+    "vol": 0.6
+   },
+   {
+    "seg": 3,
+    "kata": "betah",
+    "berkas": "pop.wav",
+    "vol": 0.7
+   },
+   {
+    "seg": 4,
+    "kata": "dan",
+    "geser": 0.1,
+    "berkas": "kreek",
+    "vol": 0.9
+   },
+   {
+    "seg": 5,
+    "u": 0.0,
+    "berkas": "boom.wav",
+    "vol": 0.6
+   },
+   {
+    "seg": 5,
+    "kata": "Tulang",
+    "berkas": "tulang",
+    "vol": 0.5
+   },
+   {
+    "seg": 6,
+    "kata": "burung",
+    "berkas": "whoosh.wav",
+    "vol": 0.6
+   },
+   {
+    "seg": 7,
+    "kata": "dua",
+    "berkas": "pop.wav",
+    "vol": 0.6
+   },
+   {
+    "seg": 7,
+    "kata": "sampai",
+    "berkas": "pop.wav",
+    "vol": 0.6
+   },
+   {
+    "seg": 7,
+    "kata": "tiga",
+    "berkas": "pop.wav",
+    "vol": 0.6
+   },
+   {
+    "seg": 8,
+    "u": 0.0,
+    "berkas": "levelup.wav",
+    "vol": 0.4
+   },
+   {
+    "seg": 8,
+    "kata": "Sawah",
+    "berkas": "whoosh.wav",
+    "vol": 0.6
+   },
+   {
+    "seg": 8,
+    "kata": "sedotan",
+    "geser": 0.3,
+    "berkas": "cricket.wav",
+    "vol": 0.5
+   },
+   {
+    "seg": 9,
+    "kata": "dijual",
+    "geser": 0.2,
+    "berkas": "ding.wav",
+    "vol": 0.5
+   },
+   {
+    "seg": 10,
+    "kata": "Di",
+    "berkas": "drone.wav",
+    "vol": 0.4
+   }
   ],
-  "musik": [["sneaky_science.mp3", 0], ["tiny_adventure.mp3", 8], ["sneaky_science.mp3", 10]],
+  "musik": [
+   [
+    "sneaky_science.mp3",
+    0
+   ],
+   [
+    "tiny_adventure.mp3",
+    8
+   ],
+   [
+    "sneaky_science.mp3",
+    10
+   ]
+  ],
   "deskripsi": "Ceritanya rekaan, tapi caranya nyata. Petani di Desa Tlogoweru, Demak, memelihara burung hantu serak jawa (Tyto alba) untuk menjaga sawah dari tikus.",
   "tanya": "Di kampungmu, burung hantu dianggap pertanda apa?"
+ },
+ {
+  "id": "nangka-baju",
+  "siap": false,
+  "tempo": 1.22,
+  "judul": "Nangkanya Dipakein Baju, Satu Gang Kira Bu Tumi Stres",
+  "sampul": [
+   "NANGKA DIBAJUIN",
+   "BU TUMI KENAPA?!"
+  ],
+  "beats": [
+   {
+    "teks": "Nangkanya dipakein baju! Lengkap sama kerahnya. Satu gang yakin, Bu Tumi stres.",
+    "emosi": "heboh",
+    "kunci": [
+     "baju",
+     "stres"
+    ]
+   },
+   {
+    "teks": "Kata tetangga, sejak anaknya merantau, nangkanya dianggap anak sendiri.",
+    "emosi": "nyolot",
+    "kunci": [
+     "anak"
+    ]
+   },
+   {
+    "teks": "Tiap pagi dikancingin. Dielus. Diajak ngobrol. Nangkanya? Cuek.",
+    "emosi": "nyolot",
+    "kunci": [
+     "dikancingin",
+     "cuek"
+    ]
+   },
+   {
+    "teks": "Pak RT datang bawa minyak angin. Bu Tumi malah nambahin topi.",
+    "emosi": "nyolot",
+    "kunci": [
+     "topi"
+    ]
+   },
+   {
+    "teks": "Malamnya, bajunya gerak sendiri. Pak RT nekat buka kancingnya, dan...",
+    "emosi": "bisik",
+    "kunci": [
+     "gerak"
+    ]
+   },
+   {
+    "teks": "Meong! Cuma kucing numpang tidur.",
+    "emosi": "heboh",
+    "kunci": [
+     "kucing"
+    ]
+   },
+   {
+    "teks": "Besoknya, Pak RT belah nangkanya sendiri. Isinya belatung, lagi joget!",
+    "emosi": "nyolot",
+    "kunci": [
+     "belatung"
+    ]
+   },
+   {
+    "teks": "Ternyata lalat buah nyuntikin telur ke nangka muda. Yang polos, habis.",
+    "emosi": "nyolot",
+    "kunci": [
+     "telur",
+     "habis"
+    ]
+   },
+   {
+    "teks": "Yang pakai baju? Lalatnya cuma bisa ngelus dada.",
+    "emosi": "nyolot",
+    "kunci": [
+     "baju"
+    ]
+   },
+   {
+    "teks": "Pas panen, nangka Bu Tumi mulus, langsung diborong. Terus anaknya pulang. Loh, itu kan seragam SMA-ku!",
+    "emosi": "heboh",
+    "kunci": [
+     "mulus",
+     "seragam"
+    ]
+   },
+   {
+    "teks": "Sekarang bapak-bapak satu gang telanjang dada. Bajunya habis dipakai nangka.",
+    "emosi": "lucu",
+    "kunci": [
+     "nangka"
+    ]
+   },
+   {
+    "teks": "Terus ada tamu lewat, bengong. Katanya...",
+    "emosi": "bisik",
+    "kunci": [
+     "bengong"
+    ]
+   }
+  ],
+  "rekam": [
+   [
+    [
+     0,
+     1
+    ],
+    "nyolot"
+   ],
+   [
+    [
+     2,
+     3
+    ],
+    "nyolot"
+   ],
+   [
+    [
+     4,
+     5
+    ],
+    "jebak2"
+   ],
+   [
+    [
+     6,
+     7,
+     8
+    ],
+    "nyolot"
+   ],
+   [
+    [
+     9,
+     10,
+     11
+    ],
+    "lucu"
+   ]
+  ],
+  "tempel": [
+   {
+    "seg": 2,
+    "kata": "Tiap",
+    "tampil": 1.6,
+    "jenis": "pil",
+    "teks": "TIAP PAGI"
+   },
+   {
+    "seg": 5,
+    "kata": "Meong!",
+    "tampil": 1.0,
+    "jenis": "teriak",
+    "teks": "MEOOONG!!"
+   },
+   {
+    "seg": 7,
+    "kata": "Ternyata",
+    "tampil": 9,
+    "jenis": "sumber",
+    "teks": "Cara ini nyata: nangka muda dibungkus kain bekas"
+   }
+  ],
+  "suara": [
+   {
+    "seg": 0,
+    "u": 0.0,
+    "berkas": "pop.wav",
+    "vol": 0.6
+   },
+   {
+    "seg": 0,
+    "kata": "Lengkap",
+    "berkas": "whoosh.wav",
+    "vol": 0.4
+   },
+   {
+    "seg": 0,
+    "kata": "stres",
+    "berkas": "dundun.wav",
+    "vol": 0.45
+   },
+   {
+    "seg": 1,
+    "kata": "dianggap",
+    "berkas": "coo.wav",
+    "vol": 0.5
+   },
+   {
+    "seg": 2,
+    "kata": "dikancingin",
+    "berkas": "pop.wav",
+    "vol": 0.6
+   },
+   {
+    "seg": 2,
+    "kata": "Cuek",
+    "berkas": "cricket.wav",
+    "vol": 0.6
+   },
+   {
+    "seg": 3,
+    "kata": "topi",
+    "berkas": "boing.wav",
+    "vol": 0.5
+   },
+   {
+    "seg": 4,
+    "u": 0.0,
+    "berkas": "drone.wav",
+    "vol": 0.45
+   },
+   {
+    "seg": 4,
+    "kata": "dan",
+    "berkas": "sting.wav",
+    "vol": 0.35
+   },
+   {
+    "seg": 5,
+    "u": 0.0,
+    "berkas": "boom.wav",
+    "vol": 0.45
+   },
+   {
+    "seg": 6,
+    "kata": "belah",
+    "berkas": "bleng",
+    "vol": 0.35
+   },
+   {
+    "seg": 6,
+    "kata": "belatung",
+    "berkas": "scratch.wav",
+    "vol": 0.5
+   },
+   {
+    "seg": 7,
+    "kata": "nyuntikin",
+    "berkas": "bleep.wav",
+    "vol": 0.4
+   },
+   {
+    "seg": 7,
+    "kata": "habis",
+    "berkas": "dundun.wav",
+    "vol": 0.45
+   },
+   {
+    "seg": 8,
+    "kata": "pakai",
+    "berkas": "boing.wav",
+    "vol": 0.5
+   },
+   {
+    "seg": 9,
+    "kata": "mulus",
+    "berkas": "levelup.wav",
+    "vol": 0.4
+   },
+   {
+    "seg": 9,
+    "kata": "Loh",
+    "berkas": "scratch.wav",
+    "vol": 0.5
+   },
+   {
+    "seg": 10,
+    "kata": "telanjang",
+    "berkas": "pop.wav",
+    "vol": 0.6
+   },
+   {
+    "seg": 11,
+    "kata": "Katanya",
+    "berkas": "whoosh.wav",
+    "vol": 0.5
+   }
+  ],
+  "musik": [
+   [
+    "lab_bounce.mp3",
+    0
+   ],
+   [
+    "sneaky_science.mp3",
+    4
+   ],
+   [
+    "tiny_adventure.mp3",
+    6
+   ],
+   [
+    "lab_bounce.mp3",
+    10
+   ]
+  ],
+  "deskripsi": "Ceritanya rekaan, tapi caranya nyata. Panduan pertanian menyarankan nangka muda dibungkus, misalnya pakai kain bekas atau karung, supaya tidak diserang lalat buah.",
+  "tanya": "Baju siapa yang paling cocok buat nangka di rumahmu?"
  }
 ]

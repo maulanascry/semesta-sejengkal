@@ -115,6 +115,8 @@ def rekam(st, kerja, diam=False):
     import semesta_voice
     semesta_voice.STYLE["jebak"] = ("Say this in Indonesian like a sly storyteller: a tense, juicy whisper at first, "
                                     "then a sudden loud, shocked shout from the word Brak, fast, very expressive")
+    semesta_voice.STYLE["jebak2"] = semesta_voice.STYLE["jebak"].replace("the word Brak", "the word Meong")
+    kokbeda.MOODS.setdefault("jebak2", ("+6%", "+0Hz"))
     kokbeda.MOODS.setdefault("jebak", ("+6%", "+0Hz"))
     kokbeda.MOODS.setdefault("lucu", ("+10%", "+2Hz"))
     semesta_voice.install(kokbeda)
