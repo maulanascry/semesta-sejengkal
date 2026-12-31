@@ -340,7 +340,7 @@ def build(c):
     d.key(RT["root"], f0 + 1, location=(1.3, 0.62, 0))
     d.key(RT["root"], fb - 4, location=(0.95, 0.72, 0))
     d.key(RT["root"], f1, location=(0.95, 0.72, 0))
-    kg.lengan(RT, "arm_r", [(f0, (-84, 0, 26)), (fb, (-92, 0, 26)), (f1, (-92, 0, 26)), (f1 + 1, (0, 0, 0))])
+    kg.lengan(RT, "arm_r", [(f0, (-66, 0, -8)), (fb, (-74, 0, -8)), (f1, (-74, 0, -8)), (f1 + 1, (0, 0, 0))])
     for s, bw in zip((-1, 1), RT["brows"]):          # worried, not angry
         d.key(bw, f0, rotation_euler=(0, R(20 * s), 0))
         d.key(bw, fb, rotation_euler=(0, R(20 * s), 0))
