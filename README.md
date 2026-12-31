@@ -36,6 +36,9 @@ Secret opsional: `GEMINI_API_KEY` (memoles narasi). Variabel opsional (Settings 
 
 Satu video sehari, bergiliran:
 
+**Sejak 31 Desember 2026, Mbah Wowo, Kenapa Ya, Parodi dan Pulau dihentikan sementara** (`BERHENTI` di `jadwal.py`), sampai tiap video bisa
+dilihat dulu sebelum tayang. Yang tayang hanya cerita Kok Gitu yang sudah disetujui. Jadwal di bawah berlaku lagi saat dibuka.
+
 | Hari | Format |
 |---|---|
 | Senin, Rabu, Jumat | Kok Gitu 3D (kalau tidak ada cerita baru yang siap, Parodi 3D) |
