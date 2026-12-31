@@ -1,12 +1,19 @@
 {
  "used": [
-  "burung-hantu"
+  "burung-hantu",
+  "timbangan-kucing"
  ],
  "history": [
   {
    "id": "burung-hantu",
    "judul": "Satu Kampung Takut Burung Hantu, Mbah Ini Malah Bikinin Rumah",
    "video_id": "DqjyHFW5acM",
+   "gaya": "3d"
+  },
+  {
+   "id": "timbangan-kucing",
+   "judul": "Nenek Ini Nimbang Kucing di Tukang Mangga, Penjualnya Langsung Pucat",
+   "video_id": "MO7FTISgx1c",
    "gaya": "3d"
   }
  ]
