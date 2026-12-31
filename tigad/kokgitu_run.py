@@ -82,28 +82,50 @@ def celah(path):
     return out
 
 
-def paskan(kata, gaps, dur):
-    """Gemini gives no word times. Spread the words by length, then pin every full stop and comma to a real
-    pause in the take, so cuts and captions land on the word."""
-    bobot = [len(bersih(w)) + 2.0 for w in kata]
-    out, t0, i0 = [], 0.0, 0
-    henti = [i for i, w in enumerate(kata) if w[-1] in ".,!?" and i < len(kata) - 1]
-    for i in henti + [len(kata) - 1]:
-        sisa = sum(bobot[i0:]) + 1.5 * sum(1 for h in henti if h >= i0)
-        kira = t0 + (dur - t0) * (sum(bobot[i0:i + 1]) + 0.7) / sisa
-        t1 = nxt = dur
-        if i < len(kata) - 1:
-            dekat = [(abs((a + b) / 2 - kira) - 0.6 * (b - a), a, b) for a, b in gaps if a > t0 + 0.12 * (i - i0 + 1)]
-            if dekat and min(dekat)[0] < max(0.45, 0.35 * (kira - t0)):
-                _, t1, nxt = min(dekat)
-            else:
-                t1 = nxt = kira
-        tot, t = sum(bobot[i0:i + 1]), t0
-        for w, b in zip(kata[i0:i + 1], bobot[i0:i + 1]):
-            d = (t1 - t0) * b / tot
-            out.append((w, t, t + d * 0.95))
-            t += d
-        t0, i0 = nxt, i + 1
+def paskan(kata, gaps, dur, mood=""):
+    """Gemini gives no word times. Pair the full stops and commas with the real pauses of the take, all at once
+    (the pairing whose speaking speed stays the most even wins), then spread the words between them by length, so
+    cuts and captions land on the word."""
+    seru = {"jebak": "brak", "jebak2": "meong", "jebak3": "lho"}.get(mood)      # the shouted word is held much longer
+    bobot = [(len(bersih(w)) + 2.0) * (2.6 if w.lower().strip(".,!?") == seru else 1) for w in kata]
+    n = len(kata)
+    bicara = lambda t0, t1: (t1 - t0) - sum(min(b, t1) - max(a, t0) for a, b in gaps if b > t0 and a < t1)
+    laju = max(0.02, bicara(0.0, dur) / sum(bobot))          # seconds per unit of text
+    titik = [(-1, None)] + [(i, w[-1]) for i, w in enumerate(kata[:-1]) if w[-1] in ".,!?"] + [(n - 1, None)]
+    jeda = [(0.0, 0.0)] + [(a, b) for a, b in gaps if a > 0.05 and b < dur - 0.05] + [(dur, dur)]
+    best = {(0, 0): (0.0, None)}
+    for p in range(1, len(titik)):
+        for g in range(1, len(jeda)):
+            if (p == len(titik) - 1) != (g == len(jeda) - 1):
+                continue
+            for p0 in range(p):
+                for g0 in range(g):
+                    if (p0, g0) not in best:
+                        continue
+                    mau = laju * sum(bobot[titik[p0][0] + 1:titik[p][0] + 1])
+                    ada = bicara(jeda[g0][1], jeda[g][0])
+                    if ada < 0.35 * mau:
+                        continue
+                    biaya = best[p0, g0][0] + (ada - mau) ** 2 / (0.03 + 0.25 * mau)
+                    biaya += sum(0.12 if titik[q][1] == "," else 0.3 for q in range(p0 + 1, p))      # a stop with no pause
+                    biaya += sum(2.2 * max(0.0, jeda[h][1] - jeda[h][0] - 0.06) for h in range(g0 + 1, g))    # a pause with no stop
+                    if (p, g) not in best or biaya < best[p, g][0]:
+                        best[p, g] = (biaya, (p0, g0))
+    k = (len(titik) - 1, len(jeda) - 1)
+    if k not in best:                                        # nothing fits: plain spreading
+        jalan = [(0, 0), k]
+    else:
+        jalan = [k]
+        while best[jalan[0]][1] is not None:
+            jalan.insert(0, best[jalan[0]][1])
+    out = []
+    for (p0, g0), (p, g) in zip(jalan, jalan[1:]):
+        i0, i1, t, t1 = titik[p0][0] + 1, titik[p][0] + 1, jeda[g0][1], jeda[g][0]
+        tot = sum(bobot[i0:i1])
+        for w, b in zip(kata[i0:i1], bobot[i0:i1]):
+            d_ = (t1 - jeda[g0][1]) * b / tot
+            out.append((w, t, t + d_ * 0.95))
+            t += d_
     return out
 
 
@@ -150,7 +172,7 @@ def rekam(st, kerja, diam=False):
                     rough = [(w, a / st.get("tempo", 1.0), b / st.get("tempo", 1.0)) for w, a, b in rough]
                     dur = kokbeda.duration(wav)
                 if not diam and gemini["ok"]:
-                    kata = paskan(teks.split(), celah(wav), dur)
+                    kata = paskan(teks.split(), celah(wav), dur, mood)
                 elif not diam:
                     kata = kokbeda.align(teks, rough, dur)
                 else:
