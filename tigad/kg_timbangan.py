@@ -463,7 +463,7 @@ def build(c):
 
     # who is where, and when
     kg.suasana(c, [("siang", 1)])
-    for i, (x, e) in enumerate(((0.2, 95), (WX, 80), (HX, 80))):      # soft daylight from the front, under the awning
+    for i, (x, e) in enumerate(((0.2, 170), (WX, 140), (HX, 130))):      # soft daylight from the front, under the awning
         d.area((x + 0.5, -3.4, 2.5), (x, 0.9, 1.25), energy=e, size=3.2, col=(255, 246, 232))
     kg.tampil(c, T["pan"], [(1, A(8) - 1), (K(9, "Pas"), c.last)])
     kg.tampil(c, MAG, [(K(9, "Pas"), Z(9))])
@@ -522,7 +522,7 @@ def build(c):
     goyang_jarum(T2, fb + 1, 3.0)
     c.lensa("santai", f0, fb - 1, ((-0.42, -1.1, 1.62), (-0.66, 0.6, 1.5)), ((-0.46, -0.8, 1.62), (-0.67, 0.6, 1.52)), 30, 5.6)
     c.lensa("sebelah", fb, ft - 1, ((WX + 0.2, -1.9, 1.55), (WX - 0.12, 0.7, 1.38)), ((WX + 0.15, -1.6, 1.55), (WX - 0.12, 0.7, 1.38)), 29, 6)
-    c.lensa("tiga", ft, f1, ((WX, -0.62, 1.24), (WX, 0.5, 1.16)), ((WX, -0.42, 1.18), (WX, 0.5, 1.1)), 32, 6)
+    c.lensa("tiga", ft, f1, ((WX, -0.68, 1.14), (WX, 0.5, 1.03)), ((WX, -0.5, 1.08), (WX, 0.5, 0.98)), 32, 6)
 
     # --- 3. Four, here. And a compliment with a blade in it.
     f0, f1, fh, fn = A(3), Z(3), K(3, "Hebat"), K(3, "naik")
@@ -543,7 +543,7 @@ def build(c):
     d.key(G["body"], fn + 12, scale=(1.18, 1.54, 1.09))
     d.key(G["body"], f1, scale=(1.18, 1.54, 1.09))
     d.key(G["body"], f1 + 1, scale=(1, 1, 1))
-    c.lensa("empat", f0, fh - 1, ((SX, -0.72, 1.22), (SX, 0.5, 1.12)), ((SX, -0.42, 1.12), (SX, 0.5, 1.04)), 32, 6)
+    c.lensa("empat", f0, fh - 1, ((SX, -0.75, 1.14), (SX, 0.5, 1.03)), ((SX, -0.5, 1.08), (SX, 0.5, 0.98)), 32, 6)
     c.lensa("hebat", fh, fn - 1, ((0.3, -1.75, 1.62), (0.0, 0.8, 1.48)), ((0.22, -1.45, 1.62), (0.0, 0.8, 1.5)), 29, 6)
     c.lensa("gendut", fn, f1, ((SX - 0.25, -0.98, 1.66), (SX, 0.5, 1.56)), ((SX - 0.2, -0.8, 1.66), (SX, 0.5, 1.56)), 31, 5.6)
 
@@ -564,7 +564,7 @@ def build(c):
     kg.pergi(c, J, fd)
     c.lensa("kemarin", f0, fd - 1, ((-0.1, -1.7, 1.6), (0.1, 0.8, 1.36)), ((0.0, -1.35, 1.55), (0.12, 0.8, 1.34)), 29, 6)
     c.lensa("rumah", fd, ft - 1, ((HX + 0.25, -1.65, 1.5), (HX - 0.18, 0.8, 1.28)), ((HX + 0.18, -1.35, 1.5), (HX - 0.18, 0.8, 1.3)), 29, 6)
-    c.lensa("setengah", ft, f1, ((HX - 0.05, -0.75, 1.3), (HX - 0.12, 0.6, 1.16)), ((HX - 0.04, -0.5, 1.24), (HX - 0.1, 0.6, 1.12)), 31, 6)
+    c.lensa("setengah", ft, f1, ((HX - 0.05, -0.85, 1.22), (HX - 0.12, 0.6, 1.05)), ((HX - 0.04, -0.62, 1.16), (HX - 0.1, 0.6, 1.02)), 31, 6)
 
     # --- 5. The wrong one gets the blame.
     f0, f1, fs, fp = A(5), Z(5), K(5, "sampai"), K(5, "Padahal")
@@ -689,7 +689,7 @@ def build(c):
     kg.kaget(c, J, "Jual", f0, f1)
     g.surprise(N, fl + 2, fl + 5, K(9, "Pas") - 6, K(9, "Pas") - 1, False)
     c.lensa("keangkat", f0, fl - 1, ((0.3, -2.0, 1.62), (0.02, 0.7, 1.46)), ((0.24, -1.7, 1.62), (0.02, 0.7, 1.5)), 29, 6)
-    c.lensa("lonceng", fl, f1, ((SX + 0.92, 0.02, 1.74), (SX, -0.13, 1.6)), ((SX + 0.72, 0.0, 1.71), (SX, -0.14, 1.6)), 33, 8)
+    c.lensa("lonceng", fl, f1, ((SX + 0.95, -0.85, 1.92), (SX, 0.02, 1.62)), ((SX + 0.8, -0.72, 1.88), (SX, 0.0, 1.62)), 32, 8)
 
     # --- 9. How the trick works.
     f0, f1, fp, fi, fm = A(9), Z(9), K(9, "Pas"), K(9, "Begitu"), K(9, "Kamu")
@@ -709,33 +709,33 @@ def build(c):
     d.key(isi, fi + 5, location=(0, 0, -0.03))
     d.key(isi, f1, location=(0, 0, -0.035))
     for s in (-1, 1):                                # two red arrows, pulling down
-        pn = d.empty(f"panah{s}", (SX + 0.38 * s, SY - 0.18, SZ + 0.5))
+        pn = d.empty(f"panah{s}", (SX + 0.33 * s, SY - 0.02, SZ + 0.5))
         m = pd._glow_mat("panah_merah", (255, 60, 50), 1.0)
-        for nm, ob in (("batang", d.box(f"panah{s}.batang", (0.06, 0.03, 0.18), (SX + 0.38 * s, SY - 0.18, SZ + 0.6), (255, 60, 50), pn, bevel=0.008,
+        for nm, ob in (("batang", d.box(f"panah{s}.batang", (0.06, 0.03, 0.18), (SX + 0.33 * s, SY - 0.02, SZ + 0.6), (255, 60, 50), pn, bevel=0.008,
                                         line=0.006)),
-                       ("mata", d.cyl(f"panah{s}.mata", 0.1, 0.13, (SX + 0.38 * s, SY - 0.18, SZ + 0.45), (255, 60, 50), pn, rot=(R(180), 0, 0),
+                       ("mata", d.cyl(f"panah{s}.mata", 0.1, 0.13, (SX + 0.33 * s, SY - 0.02, SZ + 0.45), (255, 60, 50), pn, rot=(R(180), 0, 0),
                                       r2=0.004, verts=4, line=0.006))):
             ob.data.materials[0] = m
         kg.tampil(c, pn, [(K(9, "ditarik") - 2, fm - 1)])
         for k_, f in enumerate(range(K(9, "ditarik") - 2, fm, 5)):
-            d.key(pn, f, location=(SX + 0.38 * s, SY - 0.18, SZ + (0.5 if k_ % 2 else 0.4)))
-    kg.taruh(c, N, fm, (-0.42, 0.1), 6, f1)
+            d.key(pn, f, location=(SX + 0.33 * s, SY - 0.02, SZ + (0.5 if k_ % 2 else 0.4)))
+    kg.taruh(c, N, fm, (-0.56, 0.1), 8, f1)
     nol(N, fm)
     MH = tapal("magnet_tangan", 2.2)
     hb = kg.tangan("Nek", 1)
-    kg.lengan(N, "arm_r", [(fm, (-128, 0, -22)), (fm + 4, (-100, 0, -22)), (f1, (-100, 0, -22)), (f1 + 1, (0, 0, 0))])
+    kg.lengan(N, "arm_r", [(fm, (-90, 0, 6)), (fm + 4, (-132, 0, 6)), (f1, (-128, 0, 6)), (f1 + 1, (0, 0, 0))])
     senyum(c, N, "Nek", fm, f1)
     MH.location, MH.rotation_euler = (-0.17, -0.32, 1.24), (0, 0, 0)
-    d.key(MH, fm, location=(-0.27, -0.32, 0.75))
-    d.key(MH, fm + 4, location=(-0.27, -0.36, 1.04))
-    d.key(MH, fm + 7, location=(-0.27, -0.36, 0.98))
-    d.key(MH, f1, location=(-0.27, -0.36, 0.98))
+    d.key(MH, fm, location=(-0.06, -0.3, 0.95))
+    d.key(MH, fm + 4, location=(-0.06, -0.3, 1.36))
+    d.key(MH, fm + 7, location=(-0.06, -0.3, 1.3))
+    d.key(MH, f1, location=(-0.06, -0.3, 1.3))
     kg.tampil(c, MH, [(fm, f1)])
     del hb
     c.lensa("magnet", f0, fp - 1, ((SX - 0.12, -1.5, 1.55), (SX - 0.02, 0.0, 1.6)), ((SX - 0.08, -1.15, 1.58), (SX - 0.02, 0.0, 1.62)), 32, 6)
-    c.lensa("kosong", fp, fi - 1, ((SX + 0.12, -0.85, 1.12), (SX, 0.5, 1.14)), ((SX + 0.06, -0.62, 1.12), (SX, 0.5, 1.14)), 31, 7)
-    c.lensa("ditarik", fi, fm - 1, ((SX + 0.06, -0.95, 1.2), (SX, 0.5, 1.2)), ((SX, -0.75, 1.2), (SX, 0.5, 1.18)), 31, 7)
-    c.lensa("kamu_bayar", fm, f1, ((-0.2, -1.75, 1.5), (-0.32, 0.1, 1.42)), ((-0.22, -1.45, 1.5), (-0.32, 0.1, 1.42)), 30, 5.6)
+    c.lensa("kosong", fp, fi - 1, ((SX + 0.12, -0.9, 1.05), (SX, 0.5, 1.04)), ((SX + 0.06, -0.7, 1.05), (SX, 0.5, 1.03)), 31, 7)
+    c.lensa("ditarik", fi, fm - 1, ((SX + 0.06, -1.0, 1.1), (SX, 0.5, 1.08)), ((SX, -0.82, 1.1), (SX, 0.5, 1.07)), 31, 7)
+    c.lensa("kamu_bayar", fm, f1, ((-0.26, -1.95, 1.5), (-0.32, 0.1, 1.4)), ((-0.28, -1.7, 1.5), (-0.33, 0.1, 1.41)), 30, 6)
 
     # --- 10. Silence. Then everyone goes home, and everyone comes back.
     f0, f1, ft, fa, fu = A(10), Z(10), K(10, "Terus"), K(10, "ngambil"), K(10, "Timbang")
@@ -841,7 +841,7 @@ def build(c):
         kg.tampil(c, u, [(a - 5, loop - 1)])
         d.key(u, a - 5, location=(x - 0.3, y, z + 0.35))
         d.key(u, a, location=(x, y, z))
-    c.lensa("jujur", f0, fn - 1, ((SX + 0.05, -0.72, 1.2), (SX, 0.5, 1.1)), ((SX + 0.02, -0.5, 1.14), (SX, 0.5, 1.06)), 32, 6)
+    c.lensa("jujur", f0, fn - 1, ((SX + 0.05, -0.8, 1.14), (SX, 0.5, 1.03)), ((SX + 0.02, -0.6, 1.1), (SX, 0.5, 1.0)), 32, 6)
     c.lensa("beli", fn, fb - 1, ((0.2, -1.8, 1.62), (0.08, 0.8, 1.4)), ((0.16, -1.55, 1.62), (0.08, 0.8, 1.42)), 29, 6)
     c.lensa("bayar", fb, f1, ((0.6, -0.3, 1.85), (0.57, 0.5, 0.88)), ((0.6, -0.12, 1.68), (0.57, 0.5, 0.86)), 31, 8)
 
