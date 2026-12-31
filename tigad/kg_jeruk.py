@@ -111,11 +111,11 @@ def isi_kresek(name, rt, s, at, busuk=False, tengah=True):
     n = 7
     for i in range(n):
         a = i * 2 * math.pi / n + 0.3
-        jeruk(f"{name}.{i}", (x + 0.125 * s * math.cos(a), y + 0.11 * s * math.sin(a), z + 0.425 * s), s, e, busuk, i)
+        jeruk(f"{name}.{i}", (x + 0.098 * s * math.cos(a), y + 0.09 * s * math.sin(a), z + 0.435 * s), s, e, busuk, i)
     if tengah:
         for i in range(3):
             a = i * 2.1 + 0.6
-            jeruk(f"{name}.t{i}", (x + 0.052 * s * math.cos(a), y + 0.052 * s * math.sin(a) - 0.02 * s, z + 0.485 * s), s, e, busuk, i + 1)
+            jeruk(f"{name}.t{i}", (x + 0.052 * s * math.cos(a), y + 0.052 * s * math.sin(a) - 0.02 * s, z + 0.5 * s), s, e, busuk, i + 1)
     return e
 
 
@@ -125,9 +125,10 @@ def kantong(name, s=1.0, col=MERAH, busuk=False, tengah=True, bening=False):
     bagian = [plastik(name + ".badan", s, col, rt)]
     bagian += [tali(f"{name}.tali{sx}", s, col, rt, sx) for sx in (-1, 1)]
     if bening:
-        m = pk.clear(name + ".plastik", (226, 240, 250), 0.22)
+        m = pk.clear(name + ".plastik", (226, 240, 250), 0.18)
         for ob in bagian:
             d.restyle(ob, m)
+            ob.modifiers.remove(ob.modifiers["tebal"])     # one skin only, or four layers of it turn grey
         for i in range(9):
             a = i * 2.4
             jeruk(f"{name}.dalam{i}", (0.1 * s * math.cos(a), 0.085 * s * math.sin(a), (0.09 + 0.028 * i) * s), s, rt, i=i)
@@ -319,6 +320,10 @@ def build(c):
     d.torus("Gembul.kalung", 0.118, 0.022, (lh.x, 0, lh.z), (220, 50, 60), hd, rot=(0, R(62), 0))
     d.ball("Gembul.lonceng", 0.045, (lh.x + 0.125, 0, lh.z - 0.075), (250, 204, 70), parent=hd, line=0.006, seg=18, rough=0.2)
 
+    for lg in G["legs"][:2]:                          # front legs folded away while it sits in the bag (its paws are on the rim)
+        for f, v in ((1, 0), (K(9, "Taplaknya") - 1, 0), (K(9, "Taplaknya"), 1), (c.last - 6, 1), (c.last - 5, 0), (c.last, 0)):
+            d.key(lg, f, scale=(v, v, v))
+
     # the bags
     KA, TUTUP = kantong("kresek_a", 1.45)              # hers: the cat fits in it
     for ob in list(TUTUP.children):                   # the fruit in the middle only once the cat has ducked
@@ -481,7 +486,7 @@ def build(c):
     d.key(J["root"], ftb, location=(TJ[0], TJ[1], 0), rotation_euler=(0, 0, R(-8)))
     d.key(J["root"], ftb + 7, location=(TJ[0], TJ[1], -1.05))
     for k, f in enumerate(range(ftb + 11, fsw - 6, 5)):      # only the hat, busy
-        d.key(J["root"], f, location=(TJ[0] - (0.34 if k % 2 == 0 else 0.1), TJ[1], -0.8 if k % 2 == 0 else -0.92))
+        d.key(J["root"], f, location=(TJ[0] - (0.34 if k % 2 == 0 else 0.1), TJ[1], -0.62 if k % 2 == 0 else -0.8))
     d.key(J["root"], fsw - 5, location=(TJ[0], TJ[1], -1.05))
     d.key(J["root"], fsw + 1, location=(TJ[0], TJ[1], 0.04))
     d.key(J["root"], fsw + 4, location=(TJ[0], TJ[1], 0))
@@ -526,9 +531,9 @@ def build(c):
         d.key(KB, f, location=(h[0] + (0.05 if k % 2 else -0.03), h[1] + 0.02, 0.5), rotation_euler=(0, R(6 if k % 2 else -6), 0))
     d.key(KB, Z(8), location=(h[0], h[1], 0.5), rotation_euler=(0, 0, 0))
     kg.kaget(c, N, "Nek", fl, Z(7), arms=False)
-    c.lensa("angkat", f0, fl - 1, ((0.3, -2.35, 1.6), (-0.24, 0.4, 1.3)), ((0.22, -2.1, 1.6), (-0.26, 0.4, 1.32)), 29, 6)
-    c.lensa("enteng", fl, fn - 1, ((-0.2, -1.85, 1.5), (-0.46, 0.1, 1.28)), ((-0.22, -1.65, 1.5), (-0.46, 0.1, 1.28)), 30, 6)
-    c.lensa("ngeong", fn, Z(7), ((-0.3, -1.6, 1.5), (-0.5, 0.1, 1.4)), ((-0.32, -1.35, 1.5), (-0.5, 0.1, 1.41)), 31, 6)
+    c.lensa("angkat", f0, fl - 1, ((0.3, -2.6, 1.6), (-0.24, 0.4, 0.98)), ((0.22, -2.45, 1.6), (-0.26, 0.4, 1.02)), 29, 6)
+    c.lensa("enteng", fl, fn - 1, ((-0.1, -2.3, 1.5), (-0.4, 0.1, 1.04)), ((-0.12, -2.1, 1.5), (-0.4, 0.1, 1.05)), 30, 6)
+    c.lensa("ngeong", fn, Z(7), ((-0.2, -2.0, 1.5), (-0.42, 0.1, 1.15)), ((-0.22, -1.75, 1.5), (-0.42, 0.1, 1.17)), 31, 6)
 
     # --- 8. Something moves behind the cloth.
     f0, f1 = A(8), Z(8)
@@ -593,16 +598,16 @@ def build(c):
     panah(c, "panah_hijau", -0.22, -0.02, 0.62, True, (70, 220, 110), [(ft - 2, fy - 3)])
     panah(c, "panah_merah2", 1.32, -0.02, 0.62, False, (255, 60, 50), [(fy, f1)])
     kg.tampil(c, P1, [(1, Z(9)), (A(11), c.last)])
-    c.lensa("trik", f0, fy - 1, ((0.36, -2.35, 1.12), (0.4, 0.5, 0.84)), ((0.34, -2.1, 1.05), (0.38, 0.5, 0.78)), 28, 9)
-    c.lensa("trik2", fy, f1, ((0.72, -2.2, 1.12), (0.7, 0.5, 0.86)), ((0.74, -1.9, 1.2), (0.74, 0.5, 0.96)), 28, 9)
+    c.lensa("trik", f0, fy - 1, ((0.36, -2.35, 1.12), (0.4, 0.5, 0.66)), ((0.34, -2.1, 1.05), (0.38, 0.5, 0.56)), 28, 9)
+    c.lensa("trik2", fy, f1, ((0.72, -2.2, 1.12), (0.7, 0.5, 0.64)), ((0.74, -1.95, 1.2), (0.74, 0.5, 0.78)), 28, 9)
 
     # --- 11. Everyone wants their oranges back.
     f0, f1, fi, fl = A(11), Z(11), K(11, "Itu"), K(11, "Itu", 2)
     antre = (("W2", -0.74, 0.5, 58), ("W1", -1.5, 0.42, 56), ("W4", -1.12, 1.3, 46), ("W3", -0.4, 1.5, 34))
     for i, (nm, x, yy, a) in enumerate(antre):
         P = O[nm]
-        kg.taruh(c, P, f0, (x - 1.1, yy - 0.1), a)
-        d.key(P["root"], f0 + 1, location=(x - 1.1, yy - 0.1, 0))
+        kg.taruh(c, P, f0, (x - 0.6, yy - 0.1), a)
+        d.key(P["root"], f0 + 1, location=(x - 0.6, yy - 0.1, 0))
         d.key(P["root"], f0 + 9 + i, location=(x, yy, 0))
         d.key(P["root"], f1, location=(x, yy, 0), rotation_euler=(0, 0, R(a)))
         kg.marah(c, P, nm, f0, f1)
@@ -611,7 +616,7 @@ def build(c):
     with kt.lurus(O["W3"]):                          # one of them has been waiting a while
         ht = kg.tangan("W3", 1)
         e = d.empty("lebaran", tuple(ht), O["W3"]["arm_r"])
-        jeruk("lebaran.b", (ht.x, ht.y - 0.04, ht.z - 0.16), 2.6, e, True, 1)
+        jeruk("lebaran.b", (ht.x + 0.1, ht.y - 0.18, ht.z - 0.14), 2.6, e, True, 1)
         kg.tampil(c, e, [(f0, f1)])
     kg.taruh(c, J, f0, (0.86, 1.36), -44, f1)
     kg.kaget(c, J, "Jual", f0, f1)
