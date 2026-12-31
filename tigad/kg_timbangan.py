@@ -303,6 +303,34 @@ def keringat(c, P, nm, f0, f1):
         return _keringat(c, P, nm, f0, f1)
 
 
+def rupa_nek(N):
+    """Nek Ipah: white hair in a top bun with a flower, grey brows, round red glasses, a batik skirt."""
+    for ob in ("Nek.rambut", "Nek.sanggul"):
+        g.recolor(ob, (236, 234, 230), "uban_nek")
+    rb, sg = bpy.data.objects["Nek.rambut"], bpy.data.objects["Nek.sanggul"]
+    rb.scale = tuple(v * 1.06 for v in rb.scale)
+    rb.location.y += 0.055
+    rb.location.z += 0.02
+    sg.location = (sg.location.x, sg.location.y - 0.2, sg.location.z + 0.2)      # the bun sits on top, where it shows
+    bpy.context.view_layer.update()
+    b_ = g.wpos(sg)
+    for i in range(5):
+        a = i * 1.257
+        d.ball(f"Nek.bunga{i}", 0.04, (b_.x + 0.16 + 0.04 * math.cos(a), b_.y - 0.12, b_.z - 0.03 + 0.04 * math.sin(a)), (255, 120, 160),
+               parent=N["head"], line=0.003, seg=12)
+    d.ball("Nek.bunga", 0.03, (b_.x + 0.16, b_.y - 0.15, b_.z - 0.03), (255, 220, 90), parent=N["head"], line=0, seg=12)
+    for bw in N["brows"]:
+        for ch in bw.children:
+            d.restyle(ch, d.mat("alis_nek", (150, 146, 142), 0.9))
+    for s, e in zip((-1, 1), N["eyes"]):
+        m = g.wpos(e)
+        d.torus(f"Nek.kacamata{s}", 0.108, 0.012, (m.x, m.y - 0.085, m.z - 0.005), (180, 60, 60), N["head"], rot=(R(90), 0, 0))
+    m = g.wpos(N["skull"])
+    d.cyl("Nek.jembatan", 0.009, 0.07, (m.x, g.wpos(N["eyes"][0]).y - 0.09, g.wpos(N["eyes"][0]).z + 0.01), (180, 60, 60), N["head"],
+          rot=(0, R(90), 0), verts=8, line=0)
+    d.restyle(bpy.data.objects["Nek.rok"], d.stripe_mat("batik_nek", (104, 66, 58), (216, 170, 104), 14.0, along="DIAGONAL", width=0.8))
+
+
 def nol(P, f):
     for k in ("arm_l", "arm_r"):
         d.key(P[k], f, rotation_euler=(0, 0, 0))
@@ -403,30 +431,7 @@ def build(c):
         kg.orang(c, nm, rupa, i * 0.9)
     O = c.orang
     N, J, CU = O["Nek"], O["Jual"], O["Cucu"]
-    for ob in ("Nek.rambut", "Nek.sanggul"):
-        g.recolor(ob, (236, 234, 230), "uban_nek")
-    rb, sg = bpy.data.objects["Nek.rambut"], bpy.data.objects["Nek.sanggul"]
-    rb.scale = tuple(v * 1.06 for v in rb.scale)
-    rb.location.y += 0.055
-    rb.location.z += 0.02
-    sg.location = (sg.location.x, sg.location.y - 0.2, sg.location.z + 0.2)      # the bun sits on top, where it shows
-    bpy.context.view_layer.update()
-    b_ = g.wpos(sg)
-    for i in range(5):
-        a = i * 1.257
-        d.ball(f"Nek.bunga{i}", 0.04, (b_.x + 0.16 + 0.04 * math.cos(a), b_.y - 0.12, b_.z - 0.03 + 0.04 * math.sin(a)), (255, 120, 160),
-               parent=N["head"], line=0.003, seg=12)
-    d.ball("Nek.bunga", 0.03, (b_.x + 0.16, b_.y - 0.15, b_.z - 0.03), (255, 220, 90), parent=N["head"], line=0, seg=12)
-    for bw in N["brows"]:
-        for ch in bw.children:
-            d.restyle(ch, d.mat("alis_nek", (150, 146, 142), 0.9))
-    for s, e in zip((-1, 1), N["eyes"]):
-        m = g.wpos(e)
-        d.torus(f"Nek.kacamata{s}", 0.108, 0.012, (m.x, m.y - 0.085, m.z - 0.005), (180, 60, 60), N["head"], rot=(R(90), 0, 0))
-    m = g.wpos(N["skull"])
-    d.cyl("Nek.jembatan", 0.009, 0.07, (m.x, g.wpos(N["eyes"][0]).y - 0.09, g.wpos(N["eyes"][0]).z + 0.01), (180, 60, 60), N["head"],
-          rot=(0, R(90), 0), verts=8, line=0)
-    d.restyle(bpy.data.objects["Nek.rok"], d.stripe_mat("batik_nek", (104, 66, 58), (216, 170, 104), 14.0, along="DIAGONAL", width=0.8))
+    rupa_nek(N)
     for nm in ("Nek", "W2", "W4"):
         dandan(nm, O[nm], anting=nm != "W2", u=1.1)
     dandan("Cucu", CU, anting=False)

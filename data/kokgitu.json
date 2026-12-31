@@ -986,5 +986,361 @@
   ],
   "deskripsi": "Ceritanya rekaan, tapi modusnya nyata: petugas tera pernah menemukan magnet di timbangan pedagang pasar. Banyak pedagang jujur, yang curang cuma sebagian. Timbangan untuk jualan wajib ditera, jadi cek tanda teranya.",
   "tanya": "Nek Ipah besok harus ngecek siapa? Tulis, siapa yang paling sering bikin kamu tekor"
+ },
+ {
+  "id": "kresek-jeruk",
+  "siap": false,
+  "tempo": 1.3,
+  "judul": "Nenek Ini Masukin Kucing ke Kresek Jeruk, Penjualnya Langsung Panik",
+  "sampul": [
+   "KUCING MASUK",
+   "KRESEK JERUK?!"
+  ],
+  "beats": [
+   {
+    "teks": "Nenek ini masukin kucingnya ke kresek jeruk!",
+    "emosi": "heboh",
+    "kunci": [
+     "kucingnya",
+     "jeruk"
+    ]
+   },
+   {
+    "teks": "Nek, itu mau dibikin jus?",
+    "emosi": "heboh",
+    "kunci": [
+     "jus"
+    ]
+   },
+   {
+    "teks": "Nek Ipah senyum. Temenin aja. Biar jeruknya nggak ketuker.",
+    "emosi": "nyolot",
+    "kunci": [
+     "ketuker"
+    ]
+   },
+   {
+    "teks": "Soalnya minggu lalu dia milih jeruk satu-satu. Diketok, dicium, diajak ngobrol.",
+    "emosi": "nyolot",
+    "kunci": [
+     "ngobrol"
+    ]
+   },
+   {
+    "teks": "Sampai rumah? Busuk semua! Yang manis cuma mulut penjualnya.",
+    "emosi": "nyolot",
+    "kunci": [
+     "busuk",
+     "manis"
+    ]
+   },
+   {
+    "teks": "Sekarang diulang. Jeruknya dipilih, masuk kresek, bayar.",
+    "emosi": "nyolot",
+    "kunci": [
+     "diulang",
+     "bayar"
+    ]
+   },
+   {
+    "teks": "Penjualnya nunduk sebentar. Udah kebiasaan. Ini, Nek. Makasih, ya!",
+    "emosi": "nyolot",
+    "kunci": [
+     "nunduk",
+     "kebiasaan"
+    ]
+   },
+   {
+    "teks": "Nek Ipah ngangkat kreseknya. Lho, kok enteng? Kok nggak ngeong?",
+    "emosi": "nyolot",
+    "kunci": [
+     "enteng",
+     "ngeong"
+    ]
+   },
+   {
+    "teks": "Terus, dari bawah meja...",
+    "emosi": "bisik",
+    "kunci": [
+     "bawah",
+     "meja"
+    ]
+   },
+   {
+    "teks": "Meong! Taplaknya dibuka. Kucingnya duduk di situ, bareng delapan kresek jeruk punya orang lain!",
+    "emosi": "heboh",
+    "kunci": [
+     "meong",
+     "delapan"
+    ]
+   },
+   {
+    "teks": "Kresek yang kamu pilih, turun ke bawah meja. Yang kamu bawa pulang, kresek yang udah disiapin!",
+    "emosi": "nyolot",
+    "kunci": [
+     "turun",
+     "disiapin"
+    ]
+   },
+   {
+    "teks": "Satu pasar nyerbu. Itu jerukku! Itu jerukku dari Lebaran!",
+    "emosi": "heboh",
+    "kunci": [
+     "nyerbu",
+     "lebaran"
+    ]
+   },
+   {
+    "teks": "Penjualnya disuruh milihin jeruk buat semua orang. Satu-satu. Diketok, dicium, diajak ngobrol.",
+    "emosi": "lucu",
+    "kunci": [
+     "semua",
+     "ngobrol"
+    ]
+   },
+   {
+    "teks": "Besoknya, kreseknya bening semua.",
+    "emosi": "lucu",
+    "kunci": [
+     "bening"
+    ]
+   },
+   {
+    "teks": "Nek, kucingnya kok dibawa lagi? Oh, sekarang dia yang milih.",
+    "emosi": "lucu",
+    "kunci": [
+     "lagi",
+     "milih"
+    ]
+   }
+  ],
+  "rekam": [
+   [
+    [
+     0,
+     1
+    ],
+    "heboh"
+   ],
+   [
+    [
+     2,
+     3,
+     4
+    ],
+    "nyolot"
+   ],
+   [
+    [
+     5,
+     6,
+     7
+    ],
+    "nyolot"
+   ],
+   [
+    [
+     8,
+     9
+    ],
+    "jebak2"
+   ],
+   [
+    [
+     10,
+     11
+    ],
+    "nyolot"
+   ],
+   [
+    [
+     12,
+     13,
+     14
+    ],
+    "lucu"
+   ]
+  ],
+  "tempel": [
+   {
+    "seg": 9,
+    "kata": "Meong",
+    "tampil": 1.0,
+    "jenis": "teriak",
+    "teks": "MEONG!!"
+   },
+   {
+    "seg": 10,
+    "kata": "Kresek",
+    "tampil": 9,
+    "jenis": "sumber",
+    "teks": "Modus tukar kresek ini pernah kerekam video"
+   },
+   {
+    "seg": 13,
+    "kata": "bening",
+    "tampil": 1.6,
+    "jenis": "pil",
+    "teks": "KRESEK BENING"
+   }
+  ],
+  "suara": [
+   {
+    "seg": 0,
+    "u": 0.0,
+    "berkas": "boing.wav",
+    "vol": 0.6
+   },
+   {
+    "seg": 1,
+    "kata": "jus",
+    "berkas": "scratch.wav",
+    "vol": 0.45
+   },
+   {
+    "seg": 3,
+    "kata": "Diketok",
+    "berkas": "pop.wav",
+    "vol": 0.7
+   },
+   {
+    "seg": 3,
+    "kata": "ngobrol",
+    "berkas": "ding.wav",
+    "vol": 0.4
+   },
+   {
+    "seg": 4,
+    "kata": "Busuk",
+    "berkas": "dundun.wav",
+    "vol": 0.5
+   },
+   {
+    "seg": 4,
+    "kata": "manis",
+    "berkas": "levelup.wav",
+    "vol": 0.35
+   },
+   {
+    "seg": 5,
+    "kata": "masuk",
+    "berkas": "pop.wav",
+    "vol": 0.7
+   },
+   {
+    "seg": 6,
+    "kata": "nunduk",
+    "berkas": "whoosh.wav",
+    "vol": 0.6
+   },
+   {
+    "seg": 6,
+    "kata": "Ini",
+    "berkas": "whoosh.wav",
+    "vol": 0.5
+   },
+   {
+    "seg": 7,
+    "kata": "Lho",
+    "berkas": "boing.wav",
+    "vol": 0.45
+   },
+   {
+    "seg": 7,
+    "kata": "ngeong",
+    "berkas": "cricket.wav",
+    "vol": 0.5
+   },
+   {
+    "seg": 8,
+    "u": 0.0,
+    "berkas": "drone.wav",
+    "vol": 0.45
+   },
+   {
+    "seg": 8,
+    "kata": "meja",
+    "berkas": "sting.wav",
+    "vol": 0.35
+   },
+   {
+    "seg": 9,
+    "u": 0.0,
+    "berkas": "boom.wav",
+    "vol": 0.5
+   },
+   {
+    "seg": 9,
+    "kata": "Taplaknya",
+    "berkas": "whoosh.wav",
+    "vol": 0.6
+   },
+   {
+    "seg": 10,
+    "kata": "turun",
+    "berkas": "whoosh.wav",
+    "vol": 0.5
+   },
+   {
+    "seg": 10,
+    "kata": "disiapin",
+    "berkas": "dundun.wav",
+    "vol": 0.4
+   },
+   {
+    "seg": 11,
+    "kata": "Lebaran",
+    "berkas": "scratch.wav",
+    "vol": 0.45
+   },
+   {
+    "seg": 12,
+    "kata": "Diketok",
+    "berkas": "pop.wav",
+    "vol": 0.7
+   },
+   {
+    "seg": 12,
+    "kata": "ngobrol",
+    "berkas": "ding.wav",
+    "vol": 0.4
+   },
+   {
+    "seg": 13,
+    "kata": "bening",
+    "berkas": "ding.wav",
+    "vol": 0.45
+   },
+   {
+    "seg": 14,
+    "kata": "Oh",
+    "berkas": "levelup.wav",
+    "vol": 0.4
+   }
+  ],
+  "musik": [
+   [
+    "sneaky_science.mp3",
+    0
+   ],
+   [
+    "soft_moment.mp3",
+    3
+   ],
+   [
+    "sneaky_science.mp3",
+    5
+   ],
+   [
+    "boss_battle.mp3",
+    9
+   ],
+   [
+    "tiny_adventure.mp3",
+    12
+   ]
+  ],
+  "deskripsi": "Ceritanya rekaan, tapi modusnya nyata: pedagang yang menukar kantong belanja pembeli pernah kerekam video. Banyak pedagang jujur, yang curang cuma sebagian. Cek isi kantongmu sebelum pulang.",
+  "tanya": "Nek Ipah habis ini ngecek siapa? Tulis, siapa yang paling sering bikin kamu tekor"
  }
 ]
