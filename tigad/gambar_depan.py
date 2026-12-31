@@ -10,7 +10,7 @@ import math
 import os
 import sys
 
-from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
 AKAR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HURUF = os.path.join(AKAR, "assets", "fonts", "FredokaOne-Regular.ttf")
@@ -33,13 +33,13 @@ def latar(a, b, pusat, n=22, putar=6):
     for y in range(H // 4):
         for x in range(W // 4):
             r = math.hypot(x * 4 - pusat[0], (y * 4 - pusat[1]) * 0.8) / 1100
-            px[x, y] = int(255 * min(1, max(0, r)) ** 1.6 * 0.62)
+            px[x, y] = int(255 * min(1, max(0, r)) ** 2.2 * 0.34)
     im = Image.composite(Image.new("RGB", (W, H), tuple(int(c * 0.35) for c in a)), im, m.resize((W, H), Image.BICUBIC))
     m2 = m.point(lambda v: max(0, 120 - v)).resize((W, H), Image.BICUBIC)
     return Image.composite(Image.new("RGB", (W, H), (255, 255, 240)), im, m2)
 
 
-def cerah(im, gamma=1.36, jenuh=1.28, kontras=1.06):
+def cerah(im, gamma=1.14, jenuh=1.4, kontras=1.1):
     a = im.getchannel("A")
     rgb = im.convert("RGB").point([int(255 * (i / 255) ** (1 / gamma)) for i in range(256)] * 3)
     rgb = ImageEnhance.Contrast(ImageEnhance.Color(rgb).enhance(jenuh)).enhance(kontras)
@@ -54,7 +54,8 @@ def stiker(kanvas, im, xy, garis=12):
     a = lapis.getchannel("A").point(lambda v: 255 if v > 90 else 0)
     k = a.resize((W // 2, H // 2)).filter(ImageFilter.MaxFilter(garis // 2 * 2 + 1)).resize((W, H), Image.BICUBIC).filter(ImageFilter.GaussianBlur(1.4))
     k = k.point(lambda v: min(255, max(0, (v - 90) * 3)))
-    bay = ImageChops.offset(k.filter(ImageFilter.GaussianBlur(22)), 0, 20).point(lambda v: int(v * 0.6))
+    bay = Image.new("L", (W, H), 0)
+    bay.paste(k.filter(ImageFilter.GaussianBlur(22)).point(lambda v: int(v * 0.6)), (0, 20))
     kanvas.paste((14, 8, 30), (0, 0), bay)
     kanvas.paste((255, 255, 255), (0, 0), k)
     kanvas.paste(lapis.convert("RGB"), (0, 0), lapis.getchannel("A"))
@@ -114,7 +115,9 @@ def pil(kanvas, t, x, y, s=70, bg=(226, 34, 40), fg=(255, 255, 255), miring=0):
 def buat(r, dari):
     im = latar(tuple(r["warna"][0]), tuple(r["warna"][1]), r.get("pusat", (540, 1080)))
     for p in r["potong"]:
-        c = cerah(Image.open(os.path.join(dari, p["file"])).convert("RGBA"), p.get("gamma", 1.36))
+        c = cerah(Image.open(os.path.join(dari, p["file"])).convert("RGBA"), p.get("gamma", 1.14))
+        if "kotak" in p:                              # only this part of the cut-out: x0, y0, x1, y1
+            c = c.crop(p["kotak"])
         c = c.crop(c.getbbox())
         if p.get("balik"):
             c = c.transpose(Image.FLIP_LEFT_RIGHT)
