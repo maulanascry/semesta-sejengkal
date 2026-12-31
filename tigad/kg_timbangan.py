@@ -486,7 +486,7 @@ def build(c):
     panggung_awal(c, f0, f1)
     duduk(c, G, 1, DI_PAN, -90, f1)
     jarum(T, [(1, 3.3), (5, 4.4), (9, 3.8), (13, 4.08), (17, 4.0), (Z(3), 4.0)])
-    c.lensa("buka", f0, ft - 1, AWAL, ((-0.05, -1.35, 1.55), (-0.02, 0.6, 1.47)), 30, 5.6)
+    c.lensa("buka", f0, ft - 1, AWAL, ((-0.1, -1.5, 1.58), (-0.07, 0.6, 1.5)), 30, 5.6)
     c.lensa("buka_lebar", ft, f1, ((1.3, -2.5, 1.5), (0.22, 0.9, 1.4)), ((1.05, -2.2, 1.5), (0.24, 0.9, 1.42)), 28, 6)
 
     # --- 1. The seller protests; the cat could not care less.
@@ -511,6 +511,7 @@ def build(c):
     nol(N, f0)
     kg.lengan(N, "arm_r", [(f0 + 1, (-60, 0, 30)), (fb - 1, (-60, 0, 30))])
     g.proud(N, f0 + 2, fb - 2)
+    MULUT.setdefault("Nek", []).append(("senyum", f0, fb - 1))
     c.hold.setdefault("Nek", []).append((f0, fb))
     kg.pergi(c, J, f0)
     kg.taruh(c, N, fb, (WX - 0.66, 0.98), 30, f1)
@@ -688,7 +689,7 @@ def build(c):
     kg.kaget(c, J, "Jual", f0, f1)
     g.surprise(N, fl + 2, fl + 5, K(9, "Pas") - 6, K(9, "Pas") - 1, False)
     c.lensa("keangkat", f0, fl - 1, ((0.3, -2.0, 1.62), (0.02, 0.7, 1.46)), ((0.24, -1.7, 1.62), (0.02, 0.7, 1.5)), 29, 6)
-    c.lensa("lonceng", fl, f1, ((SX + 1.0, -0.5, 1.86), (SX, -0.08, 1.64)), ((SX + 0.82, -0.42, 1.82), (SX, -0.1, 1.65)), 32, 7)
+    c.lensa("lonceng", fl, f1, ((SX + 0.92, 0.02, 1.74), (SX, -0.13, 1.6)), ((SX + 0.72, 0.0, 1.71), (SX, -0.14, 1.6)), 33, 8)
 
     # --- 9. How the trick works.
     f0, f1, fp, fi, fm = A(9), Z(9), K(9, "Pas"), K(9, "Begitu"), K(9, "Kamu")
@@ -725,10 +726,10 @@ def build(c):
     kg.lengan(N, "arm_r", [(fm, (-128, 0, -22)), (fm + 4, (-100, 0, -22)), (f1, (-100, 0, -22)), (f1 + 1, (0, 0, 0))])
     senyum(c, N, "Nek", fm, f1)
     MH.location, MH.rotation_euler = (-0.17, -0.32, 1.24), (0, 0, 0)
-    d.key(MH, fm, location=(-0.1, -0.32, 0.8))
-    d.key(MH, fm + 4, location=(-0.1, -0.36, 1.12))
-    d.key(MH, fm + 7, location=(-0.1, -0.36, 1.06))
-    d.key(MH, f1, location=(-0.1, -0.36, 1.06))
+    d.key(MH, fm, location=(-0.27, -0.32, 0.75))
+    d.key(MH, fm + 4, location=(-0.27, -0.36, 1.04))
+    d.key(MH, fm + 7, location=(-0.27, -0.36, 0.98))
+    d.key(MH, f1, location=(-0.27, -0.36, 0.98))
     kg.tampil(c, MH, [(fm, f1)])
     del hb
     c.lensa("magnet", f0, fp - 1, ((SX - 0.12, -1.5, 1.55), (SX - 0.02, 0.0, 1.6)), ((SX - 0.08, -1.15, 1.58), (SX - 0.02, 0.0, 1.62)), 32, 6)
@@ -752,8 +753,10 @@ def build(c):
         kg.pergi(c, O[nm], ft)
     debu = d.empty("debu")
     for i in range(12):
-        d.ball(f"debu{i}", 0.24, (-1.0 + 0.21 * i, 2.5 + 0.12 * (i % 3), 0.75 + 0.3 * (i % 4)), (236, 222, 198), parent=debu, rough=1, line=0.005,
+        d.ball(f"debu{i}", 0.24, (-1.0 + 0.21 * i, 2.5 + 0.12 * (i % 3), 0.6 + 0.2 * (i % 4)), (236, 222, 198), parent=debu, rough=1, line=0,
                seg=14)
+    for ob in debu.children:
+        ob.data.materials[0] = pd._glow_mat("debu_terang", (246, 236, 216), 0.85)
     d.key(debu, ft, location=(0, 0, 0))
     d.key(debu, fa - 1, location=(0, 0.1, 0.35))
     kg.tampil(c, debu, [(ft, fa - 1)])
@@ -830,14 +833,14 @@ def build(c):
     senyum(c, J, "Jual", fn, f1 - 2)
     senyum(c, N, "Nek", fn, f1)
     kg.lengan(N, "arm_r", [(fn, (-20, 0, 0)), (fb - 2, (-84, 0, -6)), (f1, (-84, 0, -6))])
-    U1 = uang("uang10", "10", (150, 110, 190), (0.56, 0.44, SZ + 0.012), 10)
-    U2 = uang("uang5", "5", (206, 150, 90), (0.62, 0.58, SZ + 0.022), -12)
+    U1 = uang("uang10", "10", (150, 110, 190), (0.5, 0.42, SZ + 0.012), 10)
+    U2 = uang("uang5", "5", (206, 150, 90), (0.7, 0.55, SZ + 0.022), -12)
     for i, u in enumerate((U1, U2)):
         a = K(13, "lima") if i == 0 else K(13, "belas")
-        z = u.location.z
+        x, y, z = u.location
         kg.tampil(c, u, [(a - 5, loop - 1)])
-        d.key(u, a - 5, location=(u.location.x - 0.3, u.location.y, z + 0.35))
-        d.key(u, a, location=(u.location.x, u.location.y, z))
+        d.key(u, a - 5, location=(x - 0.3, y, z + 0.35))
+        d.key(u, a, location=(x, y, z))
     c.lensa("jujur", f0, fn - 1, ((SX + 0.05, -0.72, 1.2), (SX, 0.5, 1.1)), ((SX + 0.02, -0.5, 1.14), (SX, 0.5, 1.06)), 32, 6)
     c.lensa("beli", fn, fb - 1, ((0.2, -1.8, 1.62), (0.08, 0.8, 1.4)), ((0.16, -1.55, 1.62), (0.08, 0.8, 1.42)), 29, 6)
     c.lensa("bayar", fb, f1, ((0.6, -0.3, 1.85), (0.57, 0.5, 0.88)), ((0.6, -0.12, 1.68), (0.57, 0.5, 0.86)), 31, 8)
@@ -846,16 +849,17 @@ def build(c):
     f0, fn, fm, fh = A(14), K(14, "Nek", 2), K(14, "magnet"), K(14, "Nah")
     kg.marah(c, J, "Jual", f0, fn - 1)
     kg.lengan(J, "arm_r", [(f0, (-96, 0, 10)), (f0 + 6, (-76, 0, 10)), (f0 + 12, (-96, 0, 10)), (fn, (0, 0, 0))])
-    ML = tapal("magnet_uang", 1.3)
+    ML = tapal("magnet_uang", 1.05)
     ML.rotation_euler = (R(-90), 0, 0)
     d.key(ML, fm - 7, location=(0.58, 0.46, SZ + 0.55))
-    d.key(ML, fm, location=(0.58, 0.5, SZ + 0.062))
-    d.key(ML, fm + 3, location=(0.58, 0.5, SZ + 0.09))
-    d.key(ML, fm + 6, location=(0.58, 0.5, SZ + 0.062))
+    d.key(ML, fm, location=(0.6, 0.47, SZ + 0.062))
+    d.key(ML, fm + 3, location=(0.6, 0.47, SZ + 0.09))
+    d.key(ML, fm + 6, location=(0.6, 0.47, SZ + 0.062))
     kg.tampil(c, ML, [(fm - 7, loop - 1)])
     kg.lengan(N, "arm_r", [(f0, (0, 0, 0)), (fn, (0, 0, 0)), (fm, (-80, 0, -6)), (fh - 1, (0, 0, 0))])
     kg.taruh(c, N, fh, NEK, 18, loop - 1)
     g.proud(N, fh + 1, loop - 1)
+    MULUT.setdefault("Nek", []).append(("senyum", fh, loop - 1))
     c.hold.setdefault("Nek", []).append((fh, loop))
     c.lensa("kurang", f0, fn - 1, ((0.45, -0.5, 1.62), (0.68, 1.2, 1.5)), ((0.48, -0.28, 1.62), (0.69, 1.2, 1.52)), 28, 5.6)
     c.lensa("taruh", fn, fh - 1, ((0.6, -0.2, 1.75), (0.57, 0.5, 0.88)), ((0.59, -0.02, 1.55), (0.57, 0.5, 0.86)), 31, 8)
