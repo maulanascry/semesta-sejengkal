@@ -269,10 +269,10 @@ def teks_kata(img, t, groups, kunci):
     for g in groups:
         if not g["a"] <= t < g["b"]:
             continue
-        f = _muat(d, " ".join(w for w, _, _ in g["w"]), 92, 960)
-        x = tempel.W / 2 - d.textlength(" ".join(w for w, _, _ in g["w"]), font=f) / 2
-        for w, s, _ in g["w"]:
-            lw = d.textlength(w, font=f)
+        f = _muat(d, " ".join(w for w, _, _ in g["w"]), 92, 900)
+        lebar = [d.textlength(w, font=f) * (1.14 if bersih(w) in kunci else 1.0) for w, _, _ in g["w"]]   # room to grow
+        x = tempel.W / 2 - (sum(lebar) + d.textlength(" ", font=f) * (len(lebar) - 1)) / 2
+        for (w, s, _), lw in zip(g["w"], lebar):
             hot, kini = bersih(w) in kunci, t >= s - 0.04
             k = pop(t - s + 0.04, 0.14) * (1.1 if hot else 1.0) if kini else 1.0
             _tempel_teks(img, (x + lw / 2, 1395), w, f, tempel.YEL if hot and kini else (255, 255, 255), 11, skala=k)
