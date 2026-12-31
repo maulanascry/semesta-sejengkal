@@ -1,0 +1,28 @@
+name: Cek akun
+# Read only: does YouTube let this channel use its own thumbnails? (long uploads and own thumbnails open with the same phone check)
+on:
+  push:
+    branches: [kok-gitu]
+    paths: [.github/workflows/cek-akun.yml]
+permissions:
+  contents: read
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -q google-api-python-client google-auth google-auth-oauthlib
+      - env:
+          YOUTUBE_TOKEN_JSON_SEMESTA: ${{ secrets.YOUTUBE_TOKEN_JSON_SEMESTA }}
+        run: |
+          python - <<'P'
+          import os
+          from yt_auth import youtube_client
+          yt = youtube_client(os.environ["YOUTUBE_TOKEN_JSON_SEMESTA"].strip())
+          s = yt.channels().list(part="status", mine=True).execute()["items"][0]["status"]
+          print("STATUS", {k: s.get(k) for k in ("privacyStatus", "isLinked", "longUploadsStatus", "madeForKids")})
+          P
