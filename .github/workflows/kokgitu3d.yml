@@ -94,10 +94,10 @@ jobs:
       - name: Install Blender 4.0
         run: |
           sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft*.sources
-          # the Ubuntu mirror sometimes hangs on one machine: give up after 5 minutes and try again
-          for i in 1 2 3; do
-            sudo timeout 60 apt-get update -qq || true
-            sudo timeout 300 apt-get install -y -qq blender xvfb && break
+          # the Ubuntu mirror sometimes hangs on one machine: give up after 100 seconds and try again
+          for i in 1 2 3 4 5 6; do
+            sudo timeout 40 apt-get update -qq || true
+            sudo timeout -k 5 100 apt-get install -y -qq blender xvfb && break
             sudo dpkg --configure -a || true
           done
           blender --version | head -1

@@ -814,6 +814,13 @@
     "teks": "2 KG JADI 1,5"
    },
    {
+    "seg": 8,
+    "kata": "Nempel",
+    "tampil": 1.0,
+    "jenis": "teriak",
+    "teks": "CKLEK!!"
+   },
+   {
     "seg": 9,
     "kata": "Pas",
     "tampil": 9,
