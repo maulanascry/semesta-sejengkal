@@ -321,7 +321,7 @@ def build(c):
     d.ball("Gembul.lonceng", 0.045, (lh.x + 0.125, 0, lh.z - 0.075), (250, 204, 70), parent=hd, line=0.006, seg=18, rough=0.2)
 
     for lg in G["legs"][:2]:                          # front legs folded away while it sits in the bag (its paws are on the rim)
-        for f, v in ((1, 0), (K(9, "Taplaknya") - 1, 0), (K(9, "Taplaknya"), 1), (c.last - 6, 1), (c.last - 5, 0), (c.last, 0)):
+        for f, v in ((1, 0), (K(9, "Taplaknya") - 1, 0), (K(9, "Taplaknya"), 1), (c.last - 10, 1), (c.last - 9, 0), (c.last, 0)):
             d.key(lg, f, scale=(v, v, v))
 
     # the bags
@@ -355,7 +355,7 @@ def build(c):
     d.area((0.63, -1.1, 0.9), (0.63, 0.7, 0.3), energy=22, size=1.0, col=(255, 240, 214))      # so the hiding place can be seen
     fk, ftb, fsw = K(5, "kresek"), K(6, "nunduk"), K(6, "Ini")
     kg.tampil(c, KA, [(1, Z(2)), (A(5), fsw - 1), (loop, c.last)])
-    kg.tampil(c, CK, [(1, Z(2)), (A(5), fk + 1), (c.last - 5, c.last)])
+    kg.tampil(c, CK, [(1, Z(2)), (A(5), fk + 1), (c.last - 9, c.last)])
     kg.tampil(c, TUTUP, [(fk + 3, fsw - 1)])
     kg.tampil(c, KB, [(fsw, Z(8))])
     kg.tampil(c, KAKI, [(A(8), Z(10))])
@@ -472,7 +472,7 @@ def build(c):
     U = [kt.uang("uang10", "10", (150, 110, 190), (0.46, 0.3, SZ + 0.3), 10), kt.uang("uang5", "5", (206, 150, 90), (0.62, 0.4, SZ + 0.33), -12)]
     for i, (u, tx) in enumerate(zip(U, (0.36, 0.5))):
         kg.tampil(c, u, [(fy + 2 * i, Z(5))])
-        d.key(u, fy + 2 * i, location=(tx - 0.4, 0.1, SZ + 0.6))
+        d.key(u, fy + 2 * i, location=(tx - 0.4, 0.1, SZ + 0.6), rotation_euler=(R(62), 0, R(-10 + 18 * i)))
         d.key(u, fy + 6 + 2 * i, location=(tx + 0.08, 0.3 - 0.02 * i, SZ + 0.21))
     c.lensa("ulang", f0, fm - 1, ((0.25, -1.9, 1.66), (0.02, 0.7, 1.42)), ((0.2, -1.6, 1.66), (0.02, 0.7, 1.44)), 30, 6)
     c.lensa("masuk", fm, fy - 1, ((BX + 0.16, -1.0, 1.72), (BX, 0.5, 1.5)), ((BX + 0.1, -0.8, 1.72), (BX, 0.5, 1.48)), 31, 6)
@@ -617,10 +617,15 @@ def build(c):
         ht = kg.tangan("W3", 1)
         e = d.empty("lebaran", tuple(ht), O["W3"]["arm_r"])
         jeruk("lebaran.b", (ht.x + 0.1, ht.y - 0.18, ht.z - 0.14), 2.6, e, True, 1)
+        for k in range(14):                          # mouldy all the way round: the arm turns it
+            a, b = k * 2.4, -0.9 + 0.138 * k
+            q = 0.178
+            d.ball(f"lebaran.bulu{k}", 0.045, (ht.x + 0.1 + q * math.cos(a) * math.cos(b), ht.y - 0.18 + q * math.sin(a) * math.cos(b),
+                   ht.z - 0.14 + 0.78 * q * math.sin(b)), (156, 184, 146), rough=1, line=0.003, seg=12, parent=e)
         kg.tampil(c, e, [(f0, f1)])
     kg.taruh(c, J, f0, (0.86, 1.36), -44, f1)
     kg.kaget(c, J, "Jual", f0, f1)
-    lalat(c, "lalat_lebaran", (-0.12, 1.05, 1.92), [(fl, f1)], 5, 0.2)
+    lalat(c, "lalat_lebaran", (0.0, 1.0, 1.74), [(fl, f1)], 5, 0.2)
     c.lensa("nyerbu", f0, fi - 1, ((0.5, -2.9, 1.75), (-0.42, 0.8, 1.42)), ((0.4, -2.6, 1.75), (-0.44, 0.8, 1.44)), 27, 8)
     c.lensa("jerukku", fi, fl - 1, ((0.35, -1.35, 1.75), (-0.74, 0.6, 1.55)), ((0.25, -1.15, 1.75), (-0.75, 0.6, 1.56)), 29, 7)
     c.lensa("lebaran", fl, f1, ((0.3, -1.0, 1.85), (-0.38, 1.4, 1.7)), ((0.22, -0.7, 1.85), (-0.39, 1.4, 1.72)), 29, 6)
