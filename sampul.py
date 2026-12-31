@@ -1,7 +1,7 @@
 """The channel's banner (the wide picture on top of the channel page).
 
     python sampul.py            only tests: uploads the picture to YouTube's holding place, changes nothing
-    python sampul.py --pasang   puts it on the channel, once the newest Kok Gitu video is public
+    python sampul.py --pasang   puts it on the channel, once Nek Ipah's first video is public
 
 The picture is assets/brand/sampul_channel.jpg (2560x1440, the names and faces sit in the middle 1546x423).
 All other channel settings are read first and sent back as they were.
@@ -23,10 +23,10 @@ def main():
     print("channel:", ch["snippet"]["title"])
     if pasang:
         with open(os.path.join(HERE, "kokgitu_state.json"), encoding="utf-8") as f:
-            vid = json.load(f)["history"][-1]["video_id"]
+            vid = next(h["video_id"] for h in json.load(f)["history"] if h["id"] == "timbangan-kucing")
         v = yt.videos().list(part="status", id=vid).execute()["items"]
         if not v or v[0]["status"]["privacyStatus"] != "public":
-            print("(info) video terbaru belum tampil untuk umum, sampul belum diganti:", vid)
+            print("(info) video Nek Ipah belum tampil untuk umum, sampul belum diganti:", vid)
             return
     url = yt.channelBanners().insert(media_body=MediaFileUpload(GAMBAR, mimetype="image/jpeg")).execute()["url"]
     print("gambar diterima YouTube")
