@@ -1,0 +1,39 @@
+name: Pasang gambar depan
+# Puts the approved front pictures on the three Kok Gitu videos (the user's yes: 1 Jan 2027, 20.53 WIB).
+# It changes nothing else, and only tries when this file changes on kok-gitu.
+on:
+  push:
+    branches: [kok-gitu]
+    paths: [.github/workflows/pasang-gambar.yml]
+permissions:
+  contents: read
+jobs:
+  pasang:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -q google-api-python-client google-auth google-auth-oauthlib
+      - env:
+          YOUTUBE_TOKEN_JSON_SEMESTA: ${{ secrets.YOUTUBE_TOKEN_JSON_SEMESTA }}
+        run: |
+          python - <<'P'
+          import os
+          from googleapiclient.http import MediaFileUpload
+          from yt_auth import youtube_client
+          yt = youtube_client(os.environ["YOUTUBE_TOKEN_JSON_SEMESTA"].strip())
+          s = yt.channels().list(part="status", mine=True).execute()["items"][0]["status"]
+          print("STATUS", s.get("longUploadsStatus"))
+          V = {"DqjyHFW5acM": "burung-hantu", "MO7FTISgx1c": "nenek-timbangan", "XDu7w6YYQ28": "kresek-jeruk"}
+          for it in yt.videos().list(part="snippet,status,statistics", id=",".join(V)).execute()["items"]:
+              print("VIDEO", it["id"], it["snippet"]["title"], it["status"]["privacyStatus"], it["status"].get("publishAt"), it.get("statistics"))
+          for vid, nm in V.items():
+              try:
+                  r = yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(f"assets/depan/final/{nm}.jpg", mimetype="image/jpeg")).execute()
+                  print("TERPASANG", nm, list(r["items"][0].keys()))
+              except Exception as e:
+                  print("GAGAL", nm, str(e)[:400])
+          P
