@@ -300,12 +300,15 @@ def tanah(c, sawah):
     r = random.Random(21)
     B = Bahan(c, "nyata_tanah", 0.95)
     besar, sedang, halus = B.noise(0.55, 4), B.noise(3.2, 8, 0.66), B.noise(42, 4, 0.7)
-    batu, _ = B.sel(26)
-    w = B.ramp(sedang, [(0.28, (92, 62, 40)), (0.5, (148, 108, 72)), (0.74, (188, 150, 108))])
+    batu, bw = B.sel(38)
+    retak = B.noise(9, 10, 0.78)
+    w = B.ramp(sedang, [(0.3, (136, 96, 62)), (0.5, (176, 130, 88)), (0.7, (206, 164, 118))])
     w = B.campur(B.ramp(besar, [(0.4, (0, 0, 0)), (0.66, (170, 170, 170))]), w, (112, 78, 52))
     w = B.campur(B.ramp(halus, [(0.35, (90, 90, 90)), (0.6, (0, 0, 0))]), w, (78, 54, 36))
+    w = B.campur(B.ramp(retak, [(0.38, (150, 150, 150)), (0.47, (0, 0, 0))]), w, (70, 47, 32))
+    w = B.campur(B.ramp(batu, [(0.1, (120, 120, 120)), (0.2, (0, 0, 0))]), w, (206, 184, 152))
     B.warna(w)
-    B.timbul((sedang, 0.55, 0.05), (batu, 0.25, 0.012), (halus, 0.35, 0.008))
+    B.timbul((retak, 0.75, 0.035), (batu, 0.3, 0.01), (halus, 0.6, 0.01))
     tn = B.selesai()
 
     def tinggi(x, y):
@@ -325,7 +328,7 @@ def tanah(c, sawah):
     S = Bahan(c, "nyata_batu", 0.85)
     S.warna(S.campur(0.5, S.titik(), S.ramp(S.noise(30, 4), [(0.3, (90, 80, 70)), (0.7, (190, 178, 160))])))
     J = Jala()
-    for _ in range(520):
+    for _ in range(900):
         x, y = r.uniform(-1.95, 1.95), r.uniform(-4.5, 9)
         s = r.choice((0.008, 0.01, 0.013, 0.018)) * r.uniform(0.7, 1.6) * (1.5 if abs(x) > 1.5 else 1)
         col = lin(r.choice(((150, 136, 118), (122, 110, 98), (168, 146, 120))), r, 0.25) + (1,)
@@ -356,7 +359,7 @@ def rumput(c, tinggi, sawah):
             J.helai((x + r.uniform(-0.05, 0.05), y + r.uniform(-0.05, 0.05), z - 0.01), r.uniform(0, PI2), h * r.uniform(0.6, 1.25), r.uniform(0.008, 0.016),
                     h * r.uniform(0.2, 0.8), lin((40, 62, 22)), lin(g_, r, 0.2), 2)
     for s in (-1, 1):
-        for _ in range(1500):                        # thick along the edge of the yard, a few strays further in
+        for _ in range(2600):                        # thick along the edge of the yard, a few strays further in
             x = s * (1.95 - abs(r.gauss(0, 0.17)))
             y = r.uniform(-4.6, 9.5)
             rumpun(x, y, tinggi(x, y), 5, 0.11 if r.random() < 0.8 else 0.19)
@@ -387,7 +390,7 @@ def padi(c):
     for s in (-1, 1):
         a, b_ = sorted((1.72 * s, 2.3 * s))
         petak(f"nyata_galengan{s}", a, b_, -0.9, 8.1, 0.06,
-              lambda x, y, s=s: 0.12 * max(0.0, 1 - ((abs(x) - 2.0) / 0.29) ** 2) + 0.012 * noise.noise((x * 7, y * 7, 1)) - 0.01, gal)
+              lambda x, y, s=s: min(1.0, (y + 0.9) * 2.2, (8.1 - y) * 2.2) * 0.12 * max(0.0, 1 - ((abs(x) - 2.0) / 0.29) ** 2) - (0.05 if y < -0.8 or y > 8.0 else 0) + 0.012 * noise.noise((x * 7, y * 7, 1)) - 0.01, gal)
     jenis = {"padi_muda-1": ((-1,), (62, 100, 30), (132, 176, 62), (0.44, 0.68), 13, False), "padi_muda1": ((1,), (62, 100, 30), (132, 176, 62), (0.44, 0.68), 13, False),
              "padi_panen": ((-1,), (120, 112, 40), (222, 186, 82), (0.6, 0.88), 13, True), "padi_rusak": ((1,), (92, 74, 42), (172, 146, 92), (0.05, 0.2), 6, False)}
     for nm, ((s,), c0, c1, h, n, bulir) in jenis.items():
@@ -417,8 +420,8 @@ def padi(c):
 def atap_genteng(c, r):
     B = Bahan(c, "nyata_genteng", 0.82)
     lumut = B.noise(1.7, 6, 0.65)
-    w = B.campur(B.ramp(lumut, [(0.52, (0, 0, 0)), (0.72, (150, 150, 150))]), B.titik(), (66, 62, 44))
-    B.warna(B.campur(B.ramp(B.noise(24, 4), [(0.3, (100, 100, 100)), (0.55, (0, 0, 0))]), w, (70, 36, 26)))
+    w = B.campur(B.ramp(lumut, [(0.6, (0, 0, 0)), (0.8, (110, 110, 110))]), B.titik(), (92, 78, 52))
+    B.warna(B.campur(B.ramp(B.noise(24, 4), [(0.25, (90, 90, 90)), (0.42, (0, 0, 0))]), w, (110, 52, 36)))
     B.timbul((B.noise(50, 3), 0.25, 0.006))
     m = B.selesai()
     for ob in [o for o in bpy.data.objects if o.name.startswith("rumah_") and ".atap" in o.name]:
@@ -426,12 +429,12 @@ def atap_genteng(c, r):
         x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
         depan = ob.name.endswith("-1")               # the front slab climbs along +y, the back one along -y
         J = Jala()
-        lb, pj = 0.15, 0.2
+        lb, pj = 0.19, 0.25
         nx, ny = round((x1 - x0) / lb), round((y1 - y0) / pj)
         for j in range(ny + 1):
             for i in range(nx):
                 x, u = x0 + (i + 0.5) * (x1 - x0) / nx, j * pj
-                col = lin(r.choice(((186, 88, 56), (168, 76, 50), (200, 104, 66), (146, 68, 48))), r, 0.18) + (1,)
+                col = lin(r.choice(((216, 104, 62), (196, 86, 54), (228, 124, 76), (172, 78, 52))), r, 0.18) + (1,)
                 miring = r.uniform(-0.006, 0.006)
                 baris = []
                 for uu, zz in ((u - 0.03, 0.075), (u + pj, 0.052)):
@@ -642,6 +645,16 @@ def langit(c):
     c.disc.hide_render = True
 
 
+def perabot(c):
+    """Wooden things people handle keep their outline but get a grain."""
+    for ob in bpy.data.objects:
+        n = ob.name
+        if ob.type != "MESH" or not ob.data.materials:
+            continue
+        if n.startswith(("tangga.", "tiang")) or (n.startswith(("kotak.", "kos")) and not any(k in n for k in ("dalam", "papan", "tulisan", "atap", "mata"))):
+            ob.data.materials[0] = kayu(c, "nyata_" + n, warna_asal(ob), (9, 9, 1.4) if "alas" not in n and "teras" not in n else (1.4, 9, 9))
+
+
 def cahaya(c):
     """Sunlight with a direction: a warmer, harder sun and less flat light from the front."""
     def kali(data, k):
@@ -654,8 +667,9 @@ def cahaya(c):
                     kp.handle_right.y *= k
                 fc.update()
         data.energy *= k
-    kali(c.fill.data, 0.5)
-    kali(c.sun.data, 1.15)
+    kali(c.fill.data, 0.62)
+    kali(c.sun.data, 1.45)
+    c.sc.view_settings.exposure = 0.3
     c.sun.data.angle = R(1.6)
     ee = c.sc.eevee
     ee.gtao_distance, ee.gtao_factor = 0.9, 1.5
@@ -670,7 +684,7 @@ def perhalus(c):
     bpy.context.view_layer.update()
     t = tanah(c, sawah)
     rumput(c, t, sawah)
-    for bagian in ((padi,) if sawah else ()) + (rumah, pohon, pagar, gunung, langit, cahaya):
+    for bagian in ((padi,) if sawah else ()) + (rumah, pohon, pagar, gunung, langit, perabot, cahaya):
         try:
             bagian(c)
         except Exception:                            # one part failing must not cost the picture
