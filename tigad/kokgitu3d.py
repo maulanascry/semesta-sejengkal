@@ -237,6 +237,7 @@ def suasana(c, spans):
     """Day and night: spans [(name, first frame), ...] in order."""
     sky, world = pd._bsdf(c.sky), bpy.context.scene.world.node_tree.nodes["Background"]
     sun = c.sun.data
+    c.waktu_hari = list(spans)
     malam, siang = [], []
     for i, (nama, a) in enumerate(spans):
         b = spans[i + 1][1] - 1 if i + 1 < len(spans) else c.last + 2
@@ -474,8 +475,38 @@ def depan(isi, no, out, w, h):
     sc.render.image_settings.color_mode = "RGBA"
     sc.render.resolution_x, sc.render.resolution_y = w, h
     os.makedirs(out, exist_ok=True)
+    if "diafragma" in isi:                           # a blurred distance, like a real lens
+        cam.dof.use_dof, cam.dof.focus_distance, cam.dof.aperture_fstop = True, (look - at).length, isi["diafragma"]
+    if isi.get("banding"):
+        return banding(c, isi, no, out)
     sc.render.filepath = os.path.join(out, f"{9000 + no:04d}.png")
     bpy.ops.render.render(write_still=True)
+
+
+def banding(c, isi, no, out):
+    """The same picture with the plain village and with the lifelike one (nyata.py), and what each costs in time."""
+    import time
+    import nyata
+    sc = c.sc
+
+    def jepret(nm):
+        t, lama = time.time(), []
+        for i in range(3):                           # the first one also compiles; the next two show the true cost
+            sc.frame_set(isi["frame"] + (i if "geser" not in isi else 0))
+            sc.render.filepath = os.path.join(out, nm) if i == 0 else os.path.join("/tmp", f"uji{i}.png")
+            bpy.ops.render.render(write_still=True)
+            lama.append(round(time.time() - t, 1))
+            t = time.time()
+        sc.frame_set(isi["frame"])
+        return lama
+    a = jepret(f"{9000 + no:04d}.png")
+    t = time.time()
+    nyata.perhalus(c)
+    siap = round(time.time() - t, 1)
+    if "contoh" in isi:
+        sc.eevee.taa_render_samples = isi["contoh"]
+    b = jepret(f"{9100 + no:04d}.png")
+    print(f"WAKTU sudut {no}: polos {a} | nyata siap {siap} gambar {b}", flush=True)
 
 
 def main():
