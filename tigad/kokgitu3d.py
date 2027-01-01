@@ -427,6 +427,12 @@ def depan(isi, no, out, w, h):
             if ob.type == "MESH" and ob.name.startswith(nm):
                 ob.data.materials.clear()
                 ob.data.materials.append(m)
+    for (x, y, z), jarak, r_ in isi.get("mata", []):  # two cat eyes glowing in the dark
+        for s_ in (-1, 1):
+            e = d.ball(f"mata_gelap{s_}", r_, (x + jarak / 2 * s_, y, z), (0, 0, 0), (1.15, 0.4, 0.95), line=0, rot=(0, R(-14 * s_), 0))
+            e.data.materials[0] = pd._glow_mat("mata_gelap", (255, 196, 20), 2.6)
+            b_ = d.ball(f"mata_celah{s_}", r_ * 0.9, (x + jarak / 2 * s_, y - r_ * 0.3, z), (4, 4, 4), (0.24, 0.4, 0.95), line=0)
+            b_.data.materials[0] = d.mat("celah", (3, 3, 3), 1.0, spec=0.0)
     adegan = isi.get("adegan", False)                # True: the whole set stays, only "buang" goes
     hanya, buang = tuple(isi.get("hanya", [""])), tuple(isi.get("buang", ["-"]))
     for ob in list(bpy.data.objects):

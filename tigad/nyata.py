@@ -7,6 +7,7 @@ The people, animals and props keep their look.
 """
 import math
 import random
+import traceback
 
 import bpy
 from mathutils import Matrix, Vector, noise
@@ -75,9 +76,10 @@ class Bahan:
 
     def campur(self, fac, a, b, cara="MIX"):
         n = self.new("ShaderNodeMixRGB", blend_type=cara)
-        for sock, v in ((n.inputs[0], fac), (n.inputs[1], a), (n.inputs[2], b)):
+        for i, v in enumerate((fac, a, b)):
+            sock = n.inputs[i]
             if isinstance(v, (int, float)):
-                sock.default_value = v if sock is n.inputs[0] else (v, v, v, 1)
+                sock.default_value = v if i == 0 else (v, v, v, 1)
             elif isinstance(v, tuple):
                 sock.default_value = d.srgb(v)
             else:
@@ -665,16 +667,14 @@ def perhalus(c):
         return
     c.nyata = True
     sawah = "petak1" in bpy.data.objects
+    bpy.context.view_layer.update()
     t = tanah(c, sawah)
     rumput(c, t, sawah)
-    if sawah:
-        padi(c)
-    rumah(c)
-    pohon(c)
-    pagar(c)
-    gunung(c)
-    langit(c)
-    cahaya(c)
+    for bagian in ((padi,) if sawah else ()) + (rumah, pohon, pagar, gunung, langit, cahaya):
+        try:
+            bagian(c)
+        except Exception:                            # one part failing must not cost the picture
+            print("GAGAL", bagian.__name__, traceback.format_exc()[-900:], flush=True)
     for nt in [m.node_tree for m in bpy.data.materials if m.node_tree]:       # day and night switch, never fade
         if nt.animation_data and nt.animation_data.action:
             for fc in nt.animation_data.action.fcurves:
