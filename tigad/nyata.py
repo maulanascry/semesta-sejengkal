@@ -579,8 +579,16 @@ def pisang(c, r, m):
 
 
 def pagar(c):
-    """A bamboo fence behind the fields."""
+    """A bamboo fence behind the fields, or the story's own fence in real bamboo."""
     r = random.Random(3)
+    if "pagar0" in bpy.data.objects:
+        polos("pagar", "palang")
+        for ob in [o for o in bpy.data.objects if o.name.startswith(("pagar", "palang")) and o.type == "MESH"]:
+            tegak = ob.name.startswith("pagar")
+            ganti(ob, kayu(c, "nyata_" + ob.name, tuple(int(v * r.uniform(0.82, 1.02)) for v in warna_asal(ob)), (9, 9, 1.0) if tegak else (1.0, 9, 9)))
+            if tegak:
+                ob.rotation_euler = (R(r.uniform(-2, 2)), R(r.uniform(-2, 2)), 0)
+        return
     B = Bahan(c, "nyata_bambu", 0.6)
     B.warna(B.campur(B.ramp(B.noise(4, 5, 0.6, (6, 6, 0.6)), [(0.4, (0, 0, 0)), (0.7, (150, 150, 150))]), B.titik(), (112, 92, 56)))
     m, J, y = B.selesai(), Jala(), pd.HY - 2.35
@@ -595,6 +603,113 @@ def pagar(c):
         for a, b_ in ((-9, -1.2), (1.2, 9)):
             J.pipa([(a, y - 0.04, z), (b_, y - 0.04, z + 0.02)], [0.024, 0.024], lin((170, 150, 92)) + (1,), 7)
     taruh("nyata_pagar", J.jadi("nyata_pagar", m, True))
+
+
+def pohon_cerita(c):
+    """A tree the story built from balls: real bark, and a crown of leaves where the balls were."""
+    r = random.Random(17)
+    polos("pohon")
+    kulit = kayu(c, "nyata_kulit_kayu", (126, 98, 70), (7, 7, 1.6), 0.95)
+    for ob in [o for o in bpy.data.objects if o.name.startswith("pohon") and any(k in o.name for k in (".batang", ".dahan", ".akar"))]:
+        ganti(ob, kulit)
+    bola2 = [o for o in bpy.data.objects if o.name.startswith("pohon") and ".daun" in o.name]
+    if not bola2:
+        return
+    J = Jala()
+    gelap = Bahan(c, "nyata_dalam_tajuk", 1.0)
+    gelap.b.inputs["Base Color"].default_value = d.srgb((24, 38, 16))
+    gelap = gelap.selesai(kabut=None)
+    for ob in bola2:
+        p, q0 = ob.matrix_world.translation.copy(), ob.dimensions.x / 2
+        for _ in range(330):
+            n = Vector((r.gauss(0, 1), r.gauss(0, 1), r.gauss(0, 1))).normalized()
+            q = q0 * r.uniform(0.7, 1.12)
+            tl = 0.5 + 0.5 * n.z
+            col = tuple(a * (0.5 + 0.65 * tl) for a in lin(r.choice(((66, 110, 40), (88, 134, 46), (52, 92, 36), (120, 150, 60))), r, 0.22)) + (1,)
+            J.daun((p.x + n.x * q, p.y + n.y * q * 0.9, p.z + n.z * q * 0.68), r.uniform(0, PI2), r.uniform(-0.9, 0.6), r.uniform(0.15, 0.22), r.uniform(0.075, 0.11), col, 0.05)
+        ganti(ob, gelap)
+        ob.scale = tuple(v * 0.8 for v in ob.scale)
+    taruh("nyata_tajuk", J.jadi("nyata_tajuk", c.daun_mat))
+
+
+def meja_kayu(c):
+    polos("meja", "kaki_meja")
+    for ob in [o for o in bpy.data.objects if o.name == "meja" or o.name.startswith("kaki_meja")]:
+        ganti(ob, kayu(c, "nyata_" + ob.name, warna_asal(ob), (1.2, 8, 8) if ob.name == "meja" else (9, 9, 1.4)))
+
+
+def angin(c):
+    """Wind: grass, rice, palm fronds, leaves and banana leaves sway in a wave that runs across the village, clouds drift.
+    Two shape keys a quarter turn apart, blended by sin and cos, give a travelling wave for the price of two."""
+    w = PI2 / (2.7 * c.fps)
+    sudah = set()
+
+    def goyang(ob, geser, k=0.9):
+        me = ob.data
+        if me.name in sudah:
+            return
+        sudah.add(me.name)
+        n = len(me.vertices)
+        co = [0.0] * (3 * n)
+        me.vertices.foreach_get("co", co)
+        a, b = co[:], co[:]
+        for i in range(n):
+            x, y, z = co[3 * i:3 * i + 3]
+            gx, gy, gz, kecil = geser(x, y, z)
+            if not (gx or gy or gz):
+                continue
+            f = k * (x + 0.45 * y) + 1.8 * noise.noise((x * 0.5, y * 0.5, 7.0)) + kecil
+            sf, cf = math.sin(f), math.cos(f)
+            for j, g_ in enumerate((gx, gy, gz)):
+                a[3 * i + j] += g_ * cf
+                b[3 * i + j] -= g_ * sf
+        ob.shape_key_add(name="diam", from_mix=False)
+        for nm, arr, fn in (("angin_a", a, "sin"), ("angin_b", b, "cos")):
+            kb = ob.shape_key_add(name=nm, from_mix=False)
+            kb.data.foreach_set("co", arr)
+            kb.slider_min, kb.slider_max = -2.0, 2.0
+            dr = kb.driver_add("value").driver
+            dr.type = "SCRIPTED"
+            dr.expression = f"(1 + 0.35 * sin(frame * {w * 0.27:.5f})) * {fn}(frame * {w:.5f})"
+
+    def rumput_(x, y, z):
+        h = max(0.0, z - 0.03)
+        return 0.24 * h, 0.08 * h, 0.0, 0.0
+
+    def padi_(x, y, z):
+        h = max(0.0, z) ** 1.6
+        return 0.16 * h, 0.05 * h, -0.03 * h, 0.0
+
+    def daun_(x, y, z):
+        return 0.022, 0.01, 0.02, 9.0 * noise.noise((x * 2.3, y * 2.3, z * 2.3))
+
+    def pisang_(x, y, z):
+        h = max(0.0, z - 0.7)
+        return 0.05 * h, 0.02 * h, 0.035 * h, 2.0 * noise.noise((x, y, z))
+    for ob in list(bpy.data.objects):
+        n = ob.name
+        if ob.type != "MESH":
+            continue
+        if n == "nyata_rumput":
+            goyang(ob, rumput_)
+        elif ob.data.name.startswith("nyata_padi"):
+            goyang(ob, padi_)
+        elif n.startswith(("nyata_pohon_daun", "nyata_tajuk")):
+            goyang(ob, daun_)
+        elif n.startswith("nyata_pisang"):
+            goyang(ob, pisang_)
+        elif n.startswith("nyata_palem_daun"):
+            v = ob.data.vertices                     # the crown's heart: the middle of its box
+            cx, cy = ((min(q.co[j] for q in v) + max(q.co[j] for q in v)) / 2 for j in (0, 1))
+
+            def palem_(x, y, z, cx=cx, cy=cy):
+                q = min(2.0, math.hypot(x - cx, y - cy)) ** 1.5
+                return 0.03 + 0.04 * q, 0.015 * q, 0.045 * q, 1.2 * math.atan2(y - cy, x - cx)
+            goyang(ob, palem_)
+    for mp in getattr(c, "awan", []):                # the sky
+        dr = mp.inputs["Location"].driver_add("default_value", 0).driver
+        dr.type = "SCRIPTED"
+        dr.expression = f"{mp.inputs['Location'].default_value[0]:.3f} + frame * {0.014 / c.fps:.6f}"
 
 
 def gunung(c):
@@ -634,6 +749,7 @@ def langit(c):
     biru = B.ramp(z, [(0.0, (222, 236, 244)), (0.14, (160, 206, 240)), (0.5, (60, 132, 216))])
     awan = B.noise(2.6, 9, 0.6, (1, 1, 2.6), (0.3, 0, 0.2))
     tebal = B.noise(6.5, 7, 0.6, (1, 1, 2.4), (2.3, 0, 0))
+    c.awan = [n for n in nt.nodes if n.type == "MAPPING"]
     putih = B.ramp(tebal, [(0.3, (206, 216, 230)), (0.6, (255, 255, 255))])
     siang = B.campur(B.ramp(awan, [(0.5, (0, 0, 0)), (0.64, (235, 235, 235))]), biru, putih)
     malam = B.ramp(z, [(0.0, (48, 62, 128)), (0.35, (22, 30, 84))])
@@ -684,7 +800,7 @@ def perhalus(c):
     bpy.context.view_layer.update()
     t = tanah(c, sawah)
     rumput(c, t, sawah)
-    for bagian in ((padi,) if sawah else ()) + (rumah, pohon, pagar, gunung, langit, perabot, cahaya):
+    for bagian in ((padi,) if sawah else ()) + (rumah, pohon, pohon_cerita, meja_kayu, pagar, gunung, langit, perabot, cahaya, angin):
         try:
             bagian(c)
         except Exception:                            # one part failing must not cost the picture

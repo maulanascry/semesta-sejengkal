@@ -1,7 +1,7 @@
-"""Kok Gitu? #2: Bu Tumi dresses her jackfruit in a school shirt, collar and all, and the whole lane thinks she has
+"""Kok Gitu? #2: Nek Ipah dresses her jackfruit in a school shirt, collar and all, and the whole lane thinks she has
 lost it.
 
-Cast: Tumi, Rt (Pak RT), W1 caping, W2 kerudung, W3 peci, W4 sanggul (the visitor), Anak (the son), and the shirtless
+Cast: Nek (Nek Ipah), Rt (Pak RT), W1 caping, W2 kerudung, W3 peci, W4 sanggul (the visitor), Cucu (the granddaughter), Gembul the cat, and the shirtless
 men of the ending (T1, T2, T3). Stage: the jackfruit hangs from a trunk at (0, 1.62), its shirt toward the camera.
 """
 import math
@@ -13,6 +13,7 @@ from mathutils import Matrix, Vector
 
 import dunia as d
 import gerak as g
+import kg_timbangan as kt
 import kokgitu3d as kg
 import parodi3d as pd
 import pustaka as pk
@@ -223,9 +224,9 @@ def nol(P, f):
 
 
 def panggung_awal(c, f0, f1):
-    """The opening picture from f0 on (also the closing one): Bu Tumi buttons the collar, the lane stares."""
+    """The opening picture from f0 on (also the closing one): Nek Ipah buttons the collar, the lane stares."""
     O = c.orang
-    T = O["Tumi"]
+    T = O["Nek"]
     kg.taruh(c, T, f0, TUMI, 48, f1)
     f, i = f0, 0
     while f <= f1:
@@ -233,7 +234,7 @@ def panggung_awal(c, f0, f1):
         kg.lengan(T, "arm_l", [(f, (-114 + 10 * (i % 2), 0, 30))])
         f += 6
         i += 1
-    kg.senyum(c, T, "Tumi", f0, f1)
+    kt.senyum(c, T, "Nek", f0, f1)
     for nm, x, y, a in (("W2", 1.22, 3.5, -16), ("W1", 1.98, 3.6, -24), ("W3", -1.72, 3.5, 20)):
         kg.taruh(c, O[nm], f0, (x, y), a, f1)
         kg.kaget(c, O[nm], nm, f0, f1, arms=False)
@@ -241,6 +242,7 @@ def panggung_awal(c, f0, f1):
 
 
 def build(c):
+    kt.MULUT.clear()
     kg.desa(c, seed=6, sawah=False, rumah=(2.75, 7.2))
     K, A, Z = c.kata, c.awal, c.akhir
     # a bamboo fence behind, pots in front of it, a clothes line with one empty hanger's gap
@@ -256,12 +258,22 @@ def build(c):
     B1.parent, B1.location = N, (0, 0, 0)
     H = caping("topi_nangka")
     H.parent = N
-    for i, (nm, rupa) in enumerate((("Tumi", "bu_tumi"), ("Rt", "pak_rt"), ("W1", "caping"), ("W2", "kerudung"), ("W3", "peci"),
-                                    ("W4", "sanggul"), ("Anak", "anak"), ("T1", "caping_polos"), ("T2", "rt_polos"),
+    for i, (nm, rupa) in enumerate((("Nek", "nenek"), ("Rt", "pak_rt"), ("W1", "caping"), ("W2", "kerudung"), ("W3", "peci"),
+                                    ("W4", "sanggul"), ("Cucu", "cucu"), ("T1", "caping_polos"), ("T2", "rt_polos"),
                                     ("T3", "peci_polos"))):
         kg.orang(c, nm, rupa, i * 0.9)
     O = c.orang
-    T, RT = O["Tumi"], O["Rt"]
+    T, RT, S = O["Nek"], O["Rt"], O["Cucu"]
+    kt.rupa_nek(T)
+    for nm in ("Nek", "W2", "W4", "Cucu"):
+        kt.dandan(nm, O[nm], anting=nm in ("Nek", "W4"), u=1.0 if nm == "Cucu" else 1.1)
+    k = g.wpos(S["skull"])
+    for s in (-1, 1):                                # the granddaughter: pigtails with red bobbles
+        d.ball(f"Cucu.kuncir{s}", 0.13, (k.x + 0.45 * s, k.y + 0.06, k.z + 0.06), (30, 24, 22), (0.8, 0.8, 1.35), S["head"], line=0.007)
+        d.ball(f"Cucu.pita{s}", 0.055, (k.x + 0.37 * s, k.y + 0.04, k.z + 0.15), (240, 60, 80), parent=S["head"], line=0.005, seg=14)
+    tas = d.ball("tas", 0.3, tuple(g.wpos(S["chest"]) + Vector((0, 0.34, 0.34))), (220, 80, 60), (0.95, 0.6, 1.25), S["chest"], line=0.01)
+    del tas
+    S["root"].scale = (0.86, 0.86, 0.86)
     for nm in O:
         kg.taruh(c, O[nm], 1, kg.JAUH)
     loop = K(11, "Katanya")
@@ -290,7 +302,7 @@ def build(c):
     kg.taruh(c, T, f0, (-0.42, 0.72), 62, f1)
     kg.lengan(T, "arm_r", [(f0, (-92, 0, 26)), (f1, (-92, 0, 26))])
     kg.lengan(T, "arm_l", [(f0, (-92, 0, 14)), (f1, (-92, 0, 14))])
-    kg.senyum(c, T, "Tumi", f0, f1)
+    kt.senyum(c, T, "Nek", f0, f1)
     T["head"].rotation_euler = (0, 0, 0)
     goyang(N, fd, f1, 4, 9, 5)
     for i in range(3):
@@ -309,7 +321,7 @@ def build(c):
         kg.pergi(c, O[nm], f0)
         nol(O[nm], f0)
     kg.taruh(c, T, f0, TUMI, 52, f1)
-    kg.senyum(c, T, "Tumi", f0, fa - 6)
+    kt.senyum(c, T, "Nek", f0, fa - 6)
     for f in range(f0, fe, 5):
         kg.lengan(T, "arm_r", [(f, (-86 - 10 * ((f - f0) // 5 % 2), 0, -14))])
         kg.lengan(T, "arm_l", [(f, (-88 + 8 * ((f - f0) // 5 % 2), 0, 20))])
@@ -333,8 +345,8 @@ def build(c):
     c.lensa("ngobrol", fa, fn - 1, ((1.15, -1.5, 1.6), (-0.24, 1.0, 1.5)), ((1.0, -1.25, 1.6), (-0.24, 1.0, 1.52)), 30, 5.6)
     c.lensa("cuek", fn, f1, ((NX, -0.62, 1.62), (NX, 1.0, 1.58)), ((NX, -0.35, 1.62), (NX, 1.0, 1.6)), 32, 5.6)
 
-    # --- 3. Pak RT brings the warming oil; Bu Tumi adds a hat.
-    f0, f1, fb, ft = A(3), Z(3), K(3, "Bu"), K(3, "topi")
+    # --- 3. Pak RT brings the warming oil; Nek Ipah adds a hat.
+    f0, f1, fb, ft = A(3), Z(3), K(3, "Nek"), K(3, "topi")
     botol(c, "Rt", [(f0, f1)])
     kg.taruh(c, RT, f0, (1.3, 0.62), -40)
     d.key(RT["root"], f0 + 1, location=(1.3, 0.62, 0))
@@ -351,7 +363,7 @@ def build(c):
     kg.lengan(T, "arm_r", [(f0, (0, 0, 0)), (fb, (0, 0, 0)), (ft - 6, (-172, 0, -20)), (ft + 3, (-128, 0, -20)), (f1, (-128, 0, -20))])
     kg.lengan(T, "arm_l", [(f0, (0, 0, 0)), (fb, (0, 0, 0)), (ft - 6, (-166, 0, 16)), (ft + 3, (-124, 0, 16)), (f1, (-124, 0, 16)),
                            (f1 + 1, (0, 0, 0))])
-    kg.senyum(c, T, "Tumi", fb, f1)
+    kt.senyum(c, T, "Nek", fb, f1)
     d.key(H, fb, location=(-0.1, -0.1, 0.86))
     d.key(H, ft - 5, location=(-0.05, -0.05, 0.84))
     d.key(H, ft + 2, location=(0, 0.0, 0.44))
@@ -387,8 +399,12 @@ def build(c):
 
     # --- 5. Only a cat.
     f0, f1, fc = A(5), Z(5), K(5, "Cuma")
-    KU = pk.kucing("Oyen", (0, 0, 0), 0.0, 1.55)
+    KU = pk.kucing("Gembul", (0, 0, 0), 0.0, 1.55)
     pk.pose(KU, 1, "duduk")
+    bpy.context.view_layer.update()
+    lh = g.wpos(KU["head"])
+    d.torus("Gembul.kalung", 0.118, 0.022, (lh.x, 0, lh.z), (220, 50, 60), KU["head"], rot=(0, R(62), 0))
+    d.ball("Gembul.lonceng", 0.045, (lh.x + 0.125, 0, lh.z - 0.075), (250, 204, 70), parent=KU["head"], line=0.006, seg=18, rough=0.2)
     r_ = KU["root"]
     puncak = (-0.6, 0.66, 1.72)                      # the top of his bald head
     d.key(r_, f0, location=(0.12, 0.72, 1.3), rotation_euler=(0, 0, R(-120)))
@@ -498,34 +514,32 @@ def build(c):
         kg.tampil(c, b, [(f0, fa - 1)])
     kg.taruh(c, T, f0, (MX, MY + 0.85), 0, fa - 1)
     g.proud(T, f0 + 2, fa - 7)
-    c.hold.setdefault("Tumi", []).append((f0, fa))
+    kt.MULUT.setdefault("Nek", []).append(("senyum", f0, fa - 1))
+    c.hold.setdefault("Nek", []).append((f0, fa))
     for i, (nm, x, y, a) in enumerate((("W2", MX - 0.98, MY + 0.55, 38), ("W1", MX + 1.02, MY + 0.55, -38), ("W3", MX - 0.72, MY + 1.7, 12))):
         kg.taruh(c, O[nm], f0, (x, y), a, fa - 1)
         kg.senyum(c, O[nm], nm, f0, fa - 6)
         kg.lengan(O[nm], "arm_r", [(f0, (-150, 0, 0)), (f0 + 12, (-128, 0, 0)), (f0 + 24, (-152, 0, 0)), (fa - 1, (-140, 0, 0)), (fa, (0, 0, 0))])
         kg.pergi(c, O[nm], fa)
-    S = O["Anak"]
-    tas = d.ball("tas", 0.3, tuple(g.wpos(S["chest"]) + Vector((0, 0.34, 0.34))), (220, 80, 60), (0.95, 0.6, 1.25), S["chest"], line=0.01)
-    del tas
     kg.taruh(c, S, fa, (1.5, 0.5), -38)
     d.key(S["root"], fa + 1, location=(1.5, 0.5, 0))
     d.key(S["root"], fl - 3, location=(1.02, 0.66, 0), rotation_euler=(0, 0, R(-38)))
     d.key(S["root"], f1, location=(1.02, 0.66, 0), rotation_euler=(0, 0, R(-38)))
-    kg.senyum(c, S, "Anak", fa, fl - 8)
+    kt.senyum(c, S, "Cucu", fa, fl - 8)
     kg.lengan(S, "arm_r", [(fa, (0, 160, 0)), (fa + 8, (0, 130, 0)), (fa + 16, (0, 160, 0)), (fl - 3, (0, 0, 0)), (fl + 3, (-96, 0, -4)),
                            (f1, (-96, 0, -4)), (f1 + 1, (0, 0, 0))])
-    kg.kaget(c, S, "Anak", fl, f1, arms=False)
+    kg.kaget(c, S, "Cucu", fl, f1, arms=False)
     kg.taruh(c, T, fa, TUMI, 40, f1)
-    kg.senyum(c, T, "Tumi", fa + 4, f1)
+    kt.senyum(c, T, "Nek", fa + 4, f1)
     fg = K(9, "seragam")
     c.lensa("borong", f0, fa - 1, ((MX + 0.3, MY - 2.6, 1.75), (MX, MY + 0.4, 1.16)), ((MX + 0.1, MY - 2.2, 1.7), (MX, MY + 0.4, 1.2)), 28, 7)
     c.lensa("pulang", fa, fl - 1, ((0.2, -2.6, 1.6), (0.32, 0.9, 1.42)), ((0.25, -2.35, 1.6), (0.34, 0.9, 1.44)), 29, 6)
-    c.lensa("kenal", fl, fg - 1, ((0.35, -0.95, 1.62), (0.92, 0.66, 1.48)), ((0.42, -0.75, 1.62), (0.94, 0.66, 1.5)), 30, 6)
+    c.lensa("kenal", fl, fg - 1, ((0.35, -0.95, 1.42), (0.92, 0.66, 1.26)), ((0.42, -0.75, 1.42), (0.94, 0.66, 1.28)), 30, 6)
     c.lensa("lencana", fg, f1, ((NX + 0.42, -0.35, 1.68), (NX + 0.1, 1.0, 1.62)), ((NX + 0.36, -0.1, 1.68), (NX + 0.12, 1.0, 1.62)), 33, 7)
 
     # --- 10. The whole lane, bare-chested; every fruit, dressed.
     f0, f1 = A(10), Z(10)
-    for nm in ("Anak", "Tumi"):
+    for nm in ("Cucu", "Nek"):
         kg.pergi(c, O[nm], f0)
         nol(O[nm], f0)
     kebun = d.empty("kebun")
@@ -571,3 +585,4 @@ def build(c):
     c.lensa("tamu", f0, loop - 1, ((0.5, -2.3, 1.55), (-0.22, 0.9, 1.55)), ((0.3, -1.85, 1.6), (-0.24, 0.9, 1.62)), 28, 7)
     panggung_awal(c, loop, c.last)
     c.lensa("kembali", loop, c.last, ((-0.3, -2.1, 1.78), (-0.28, 1.0, 1.55)), AWAL, 30, 5.6)
+    kt.pasang_mulut(c)

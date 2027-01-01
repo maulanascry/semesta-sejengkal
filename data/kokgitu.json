@@ -316,26 +316,28 @@
  {
   "id": "nangka-baju",
   "siap": false,
-  "tempo": 1.22,
-  "judul": "Nangkanya Dipakein Baju, Satu Gang Kira Bu Tumi Stres",
+  "tempo": 1.3,
+  "judul": "Nenek Ini Makein Baju ke Nangka, Satu Gang Kira Dia Kesambet",
   "sampul": [
    "NANGKA DIBAJUIN",
-   "BU TUMI KENAPA?!"
+   "NENEK INI KENAPA?!"
   ],
   "beats": [
    {
-    "teks": "Nangkanya dipakein baju! Lengkap sama kerahnya. Satu gang yakin, Bu Tumi stres.",
+    "teks": "Nenek ini makein baju ke nangka! Lengkap sama kerahnya. Satu gang yakin, Nek Ipah kesambet.",
     "emosi": "heboh",
     "kunci": [
      "baju",
-     "stres"
+     "nangka",
+     "kesambet"
     ]
    },
    {
-    "teks": "Kata tetangga, sejak anaknya merantau, nangkanya dianggap anak sendiri.",
+    "teks": "Kata tetangga, Nek Ipah kesepian. Nangkanya sampai dianggap cucu sendiri.",
     "emosi": "nyolot",
     "kunci": [
-     "anak"
+     "kesepian",
+     "cucu"
     ]
    },
    {
@@ -347,9 +349,10 @@
     ]
    },
    {
-    "teks": "Pak RT datang bawa minyak angin. Bu Tumi malah nambahin topi.",
+    "teks": "Pak RT datang bawa minyak angin. Nek Ipah malah nambahin topi.",
     "emosi": "nyolot",
     "kunci": [
+     "minyak",
      "topi"
     ]
    },
@@ -361,10 +364,10 @@
     ]
    },
    {
-    "teks": "Meong! Cuma kucing numpang tidur.",
+    "teks": "Meong! Cuma kucingnya numpang tidur.",
     "emosi": "heboh",
     "kunci": [
-     "kucing"
+     "kucingnya"
     ]
    },
    {
@@ -390,7 +393,7 @@
     ]
    },
    {
-    "teks": "Pas panen, nangka Bu Tumi mulus, langsung diborong. Terus anaknya pulang. Loh, itu kan seragam SMA-ku!",
+    "teks": "Pas panen, nangka Nek Ipah mulus, langsung diborong. Terus cucunya dateng. Loh, itu kan seragam yang aku cari sebulan!",
     "emosi": "heboh",
     "kunci": [
      "mulus",
@@ -398,9 +401,11 @@
     ]
    },
    {
-    "teks": "Sekarang bapak-bapak satu gang telanjang dada. Bajunya habis dipakai nangka.",
+    "teks": "Pak RT langsung nyontek. Sekarang bapak-bapak satu gang telanjang dada. Bajunya habis dipakai nangka.",
     "emosi": "lucu",
     "kunci": [
+     "nyontek",
+     "telanjang",
      "nangka"
     ]
    },
@@ -489,7 +494,7 @@
    },
    {
     "seg": 0,
-    "kata": "stres",
+    "kata": "kesambet",
     "berkas": "dundun.wav",
     "vol": 0.45
    },
@@ -609,7 +614,7 @@
    ]
   ],
   "deskripsi": "Ceritanya rekaan, tapi caranya nyata. Panduan pertanian menyarankan nangka muda dibungkus, misalnya pakai kain bekas atau karung, supaya tidak diserang lalat buah.",
-  "tanya": "Baju siapa yang paling cocok buat nangka di rumahmu?"
+  "tanya": "Baju siapa di rumahmu yang paling cocok buat nangka?"
  },
  {
   "id": "timbangan-kucing",

@@ -35,6 +35,8 @@ R = math.radians
 CERITA = {"burung-hantu": "kg_burunghantu", "nangka-baju": "kg_nangka", "timbangan-kucing": "kg_timbangan",
           "kresek-jeruk": "kg_jeruk"}
 
+NYATA = {"nangka-baju"}                 # stories in the lifelike village (nyata.py)
+
 LOOK = {
     "caping": {"shirt": (240, 128, 40), "pants": (70, 80, 110), "hat": "caping", "woman": False},
     "peci": {"shirt": (70, 130, 220), "pants": (60, 60, 70), "hat": "peci", "woman": False},
@@ -392,6 +394,9 @@ def build(timing):
     c = Adegan(timing, sc)
     importlib.import_module(CERITA[timing["story"]]).build(c)
     rapikan(c)
+    if timing["story"] in NYATA:
+        import nyata
+        nyata.perhalus(c)
     sc.frame_start, sc.frame_end = 1, c.last
     return c
 
