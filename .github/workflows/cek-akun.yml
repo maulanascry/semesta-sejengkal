@@ -26,3 +26,4 @@ jobs:
           s = yt.channels().list(part="status", mine=True).execute()["items"][0]["status"]
           print("STATUS", {k: s.get(k) for k in ("privacyStatus", "isLinked", "longUploadsStatus", "madeForKids")})
           P
+# cek 2027-01-01T06:02

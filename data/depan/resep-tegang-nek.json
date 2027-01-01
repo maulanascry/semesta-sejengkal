@@ -1,0 +1,106 @@
+[
+ {
+  "nama": "nenek-gaya-1",
+  "gaya": "tegang",
+  "adegan": {
+   "file": "9000.png",
+   "terang": 1.15,
+   "zoom": 1.01,
+   "geser": [
+    0,
+    10
+   ]
+  },
+  "teks": [
+   "KUCINGNYA 3 KILO...",
+   "KOK JADI 4?!"
+  ],
+  "gelap": [
+   0.85,
+   0.3,
+   0.42
+  ],
+  "s1": 120,
+  "y1": 370,
+  "y2": 555,
+  "s2": 230
+ },
+ {
+  "nama": "nenek-b",
+  "gaya": "tegang",
+  "adegan": {
+   "file": "9001.png",
+   "terang": 1.15,
+   "zoom": 1.01,
+   "geser": [
+    0,
+    10
+   ]
+  },
+  "teks": [
+   "KUCINGNYA 3 KILO...",
+   "KOK JADI 4?!"
+  ],
+  "gelap": [
+   0.85,
+   0.3,
+   0.42
+  ],
+  "s1": 120,
+  "y1": 370,
+  "y2": 555,
+  "s2": 230
+ },
+ {
+  "nama": "kresek-gaya-1",
+  "gaya": "tegang",
+  "adegan": {
+   "file": "9002.png",
+   "terang": 1.15,
+   "zoom": 1.01,
+   "geser": [
+    0,
+    20
+   ]
+  },
+  "teks": [
+   "DARI BAWAH MEJA...",
+   "ADA SUARA!"
+  ],
+  "gelap": [
+   0.85,
+   0.3,
+   0.42
+  ],
+  "s1": 120,
+  "y1": 370,
+  "y2": 555,
+  "s2": 230
+ },
+ {
+  "nama": "kresek-b",
+  "gaya": "tegang",
+  "adegan": {
+   "file": "9003.png",
+   "terang": 1.15,
+   "zoom": 1.01,
+   "geser": [
+    0,
+    20
+   ]
+  },
+  "teks": [
+   "DARI BAWAH MEJA...",
+   "ADA SUARA!"
+  ],
+  "gelap": [
+   0.85,
+   0.3,
+   0.42
+  ],
+  "s1": 120,
+  "y1": 370,
+  "y2": 555,
+  "s2": 230
+ }
+]
