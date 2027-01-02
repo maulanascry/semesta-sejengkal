@@ -1,0 +1,54 @@
+[
+ {
+  "nama": "nangka-a",
+  "gaya": "tegang",
+  "adegan": {
+   "file": "a.png",
+   "terang": 1.3,
+   "zoom": 1.2,
+   "geser": [
+    0,
+    10
+   ]
+  },
+  "teks": [
+   "NANGKA PAKAI BAJU...",
+   "KOK GERAK?!"
+  ],
+  "gelap": [
+   0.85,
+   0.3,
+   0.42
+  ],
+  "s1": 120,
+  "y1": 370,
+  "y2": 555,
+  "s2": 230
+ },
+ {
+  "nama": "nangka-b",
+  "gaya": "tegang",
+  "adegan": {
+   "file": "b.png",
+   "terang": 1.3,
+   "zoom": 1.25,
+   "geser": [
+    0,
+    20
+   ]
+  },
+  "teks": [
+   "NANGKA PAKAI BAJU...",
+   "KOK GERAK?!"
+  ],
+  "gelap": [
+   0.85,
+   0.3,
+   0.42
+  ],
+  "s1": 120,
+  "y1": 370,
+  "y2": 555,
+  "s2": 230
+ }
+]

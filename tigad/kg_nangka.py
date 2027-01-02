@@ -147,7 +147,7 @@ def lalat(name, s=1.0):
         sy = d.ball(f"{name}.sayap{sx}", 0.13, (0.15 * sx, 0.09, 0.11), (225, 240, 255), (1.1, 0.6, 0.09), w, line=0.004, seg=18)
         d.restyle(sy, pk.clear("sayap_lalat", (225, 240, 255), 0.62))
     d.cyl(name + ".suntik", 0.03, 0.12, (0, 0.24, -0.02), (235, 245, 250), rt, rot=(R(100), 0, 0), verts=14, line=0.005)
-    d.cyl(name + ".jarum", 0.006, 0.12, (0, 0.35, -0.04), (170, 176, 190), rt, rot=(R(100), 0, 0), verts=8, line=0.002)
+    d.cyl(name + ".jarum", 0.01, 0.26, (0, 0.42, -0.052), (170, 176, 190), rt, rot=(R(100), 0, 0), verts=8, line=0.002)
     rt.scale = (s, s, s)
     return B
 
@@ -460,9 +460,9 @@ def build(c):
     kg.pergi(c, RT, f0)
     kg.tampil(c, B1, [(1, f0 - 1), (A(8), Z(9)), (A(10), c.last)])
     L1 = lalat("lalat_suntik", 1.15)
-    terbang(L1, f0, f0 + 16)
+    terbang(L1, f0, K(7, "Yang"))
     ftu = K(7, "nyuntikin")
-    X0 = (NX + 0.02, NY - 0.86, NZ + 0.1)
+    X0 = (NX + 0.02, NY - 1.0, NZ + 0.08)
     d.key(L1["root"], f0, location=(NX + 0.8, NY - 1.0, NZ + 0.55), rotation_euler=(0, 0, R(40)))
     d.key(L1["root"], ftu - 6, location=X0, rotation_euler=(R(6), 0, R(12)))
     for k in range(3):                               # tap, tap, tap
@@ -484,7 +484,7 @@ def build(c):
         kg.tampil(c, L["root"], [(fy, f1)] + ([(A(8), Z(8))] if i in (1, 3, 5, 7) else []))
     kulit = bpy.data.objects["nangka.buah"]
     c.lensa("datang", f0, ftu - 7, ((NX + 0.85, -1.05, 1.86), (NX - 0.02, 0.6, 1.62)), ((NX + 0.62, -0.95, 1.8), (NX, 0.6, 1.62)), 30, 7)
-    c.lensa("suntik", ftu - 6, fy - 1, ((NX + 1.2, -0.3, 1.76), (NX - 0.04, 0.6, 1.64)), ((NX + 1.05, -0.2, 1.74), (NX - 0.02, 0.62, 1.64)), 29, 7)
+    c.lensa("suntik", ftu - 6, fy - 1, ((NX + 1.2, -0.75, 1.5), (NX - 0.02, 0.5, 1.62)), ((NX + 1.05, -0.6, 1.5), (NX, 0.52, 1.62)), 29, 7)
     c.lensa("habis", fy, f1, ((NX - 0.15, -1.45, 1.55), (NX, 1.0, 1.56)), ((NX - 0.1, -1.15, 1.55), (NX, 1.0, 1.56)), 30, 6)
     del kulit
 
@@ -535,7 +535,7 @@ def build(c):
     fg = K(9, "seragam")
     fm, fd = K(9, "nangka"), K(9, "langsung")
     c.lensa("panen", f0, fm - 1, ((MX + 0.1, MY - 2.2, 1.7), (MX, MY + 0.4, 1.2)), ((MX + 0.05, MY - 2.0, 1.66), (MX, MY + 0.4, 1.2)), 28, 7)
-    c.lensa("mulus", fm, fd - 1, ((MX - 0.1, MY - 1.15, 1.34), (MX - 0.36, MY, 0.9)), ((MX - 0.18, MY - 0.95, 1.28), (MX - 0.38, MY, 0.9)), 30, 7)
+    c.lensa("mulus", fm, fd - 1, ((MX - 0.2, MY - 1.1, 1.78), (MX - 0.36, MY, 0.8)), ((MX - 0.26, MY - 0.92, 1.7), (MX - 0.38, MY, 0.82)), 30, 7)
     c.lensa("borong", fd, fa - 1, ((MX + 1.5, MY - 1.9, 1.5), (MX - 0.06, MY + 0.5, 1.22)), ((MX + 1.2, MY - 1.9, 1.5), (MX - 0.04, MY + 0.5, 1.24)), 28, 7)
     c.lensa("pulang", fa, fl - 1, ((0.2, -2.6, 1.6), (0.32, 0.9, 1.42)), ((0.25, -2.35, 1.6), (0.34, 0.9, 1.44)), 29, 6)
     c.lensa("kenal", fl, fg - 1, ((0.35, -0.95, 1.42), (0.92, 0.66, 1.26)), ((0.42, -0.75, 1.42), (0.94, 0.66, 1.28)), 30, 6)
@@ -574,7 +574,7 @@ def build(c):
             d.key(bw, f1, rotation_euler=(0, R(18 * s), 0))
         kg.pergi(c, O[nm], fb)
     fs = K(10, "Sekarang")                          # first only his face, then why he looks like that
-    c.lensa("nyontek", f0, fs - 1, ((0.06, -1.0, 1.84), (0, 0.4, 1.76)), ((0.05, -0.85, 1.84), (0, 0.4, 1.77)), 31, 7)
+    c.lensa("nyontek", f0, fs - 1, ((0.08, -1.35, 1.62), (0, 0.4, 1.42)), ((0.06, -1.15, 1.62), (0, 0.4, 1.44)), 31, 7)
     c.lensa("telanjang_dada", fs, fb - 1, ((0.25, -2.75, 1.45), (0, 0.6, 1.35)), ((0.15, -2.45, 1.45), (0, 0.6, 1.38)), 28, 7)
     c.lensa("kebun_baju", fb, f1, ((-0.7, -2.0, 1.2), (0.0, 1.9, 1.8)), ((0.5, -1.8, 1.3), (0.1, 1.9, 1.85)), 26, 9)
 
