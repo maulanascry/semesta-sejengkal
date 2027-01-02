@@ -330,7 +330,7 @@ def gambar_tempel(img, cues, t):
         k = pop(lt + 0.04)
         if c["jenis"] == "teriak":
             jx, jy = 9 * math.sin(lt * 71), 7 * math.cos(lt * 57)
-            _tempel_teks(img, (tempel.W / 2 + jx, 420 + jy), c["teks"], _muat(d, c["teks"], 190, 940), (255, 84, 60), 18,
+            _tempel_teks(img, (tempel.W / 2 + jx, c.get("y", 420) + jy), c["teks"], _muat(d, c["teks"], 190, 940), (255, 84, 60), 18,
                          rot=-7, skala=k)
         elif c["jenis"] == "pil":
             f = tempel.font(int(66 * k))

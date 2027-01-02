@@ -420,7 +420,7 @@ def build(c):
     kg.tampil(c, r_, [(f0, f1)])
     kg.taruh(c, RT, f0, (-0.6, 0.72), 20, f1)
     kg.kaget(c, RT, "Rt", f0, f1)
-    c.lensa("meong", f0, fc - 1, ((-0.1, -1.7, 1.85), (-0.3, 0.8, 1.78)), ((-0.15, -1.35, 1.9), (-0.36, 0.8, 1.82)), 29, 5.6)
+    c.lensa("meong", f0, fc - 1, ((-0.1, -1.95, 1.9), (-0.3, 0.8, 2.02)), ((-0.15, -1.65, 1.95), (-0.36, 0.8, 2.06)), 29, 5.6)
     c.lensa("tidur", fc, f1, ((-0.45, -1.05, 2.0), (-0.58, 0.7, 1.86)), ((-0.5, -0.85, 2.02), (-0.6, 0.7, 1.9)), 30, 5.6)
 
     # --- 6. His own jackfruit, the next day.
@@ -483,7 +483,8 @@ def build(c):
                                           NZ + 0.42 * math.cos(a * 1.7 + 0.3 * k)), rotation_euler=(0, 0, R(180 - 50 * math.sin(a))))
         kg.tampil(c, L["root"], [(fy, f1)] + ([(A(8), Z(8))] if i in (1, 3, 5, 7) else []))
     kulit = bpy.data.objects["nangka.buah"]
-    c.lensa("suntik", f0, fy - 1, ((NX + 0.85, -1.05, 1.86), (NX - 0.02, 0.6, 1.62)), ((NX + 0.62, -0.95, 1.8), (NX, 0.6, 1.62)), 30, 7)
+    c.lensa("datang", f0, ftu - 7, ((NX + 0.85, -1.05, 1.86), (NX - 0.02, 0.6, 1.62)), ((NX + 0.62, -0.95, 1.8), (NX, 0.6, 1.62)), 30, 7)
+    c.lensa("suntik", ftu - 6, fy - 1, ((NX + 1.2, -0.3, 1.76), (NX - 0.04, 0.6, 1.64)), ((NX + 1.05, -0.2, 1.74), (NX - 0.02, 0.62, 1.64)), 29, 7)
     c.lensa("habis", fy, f1, ((NX - 0.15, -1.45, 1.55), (NX, 1.0, 1.56)), ((NX - 0.1, -1.15, 1.55), (NX, 1.0, 1.56)), 30, 6)
     del kulit
 
@@ -532,7 +533,10 @@ def build(c):
     kg.taruh(c, T, fa, TUMI, 40, f1)
     kt.senyum(c, T, "Nek", fa + 4, f1)
     fg = K(9, "seragam")
-    c.lensa("borong", f0, fa - 1, ((MX + 0.3, MY - 2.6, 1.75), (MX, MY + 0.4, 1.16)), ((MX + 0.1, MY - 2.2, 1.7), (MX, MY + 0.4, 1.2)), 28, 7)
+    fm, fd = K(9, "nangka"), K(9, "langsung")
+    c.lensa("panen", f0, fm - 1, ((MX + 0.1, MY - 2.2, 1.7), (MX, MY + 0.4, 1.2)), ((MX + 0.05, MY - 2.0, 1.66), (MX, MY + 0.4, 1.2)), 28, 7)
+    c.lensa("mulus", fm, fd - 1, ((MX - 0.1, MY - 1.15, 1.34), (MX - 0.36, MY, 0.9)), ((MX - 0.18, MY - 0.95, 1.28), (MX - 0.38, MY, 0.9)), 30, 7)
+    c.lensa("borong", fd, fa - 1, ((MX + 1.5, MY - 1.9, 1.5), (MX - 0.06, MY + 0.5, 1.22)), ((MX + 1.2, MY - 1.9, 1.5), (MX - 0.04, MY + 0.5, 1.24)), 28, 7)
     c.lensa("pulang", fa, fl - 1, ((0.2, -2.6, 1.6), (0.32, 0.9, 1.42)), ((0.25, -2.35, 1.6), (0.34, 0.9, 1.44)), 29, 6)
     c.lensa("kenal", fl, fg - 1, ((0.35, -0.95, 1.42), (0.92, 0.66, 1.26)), ((0.42, -0.75, 1.42), (0.94, 0.66, 1.28)), 30, 6)
     c.lensa("lencana", fg, f1, ((NX + 0.42, -0.35, 1.68), (NX + 0.1, 1.0, 1.62)), ((NX + 0.36, -0.1, 1.68), (NX + 0.12, 1.0, 1.62)), 33, 7)
@@ -569,7 +573,9 @@ def build(c):
             d.key(bw, f0, rotation_euler=(0, R(18 * s), 0))
             d.key(bw, f1, rotation_euler=(0, R(18 * s), 0))
         kg.pergi(c, O[nm], fb)
-    c.lensa("telanjang_dada", f0, fb - 1, ((0.25, -2.75, 1.45), (0, 0.6, 1.35)), ((0.15, -2.45, 1.45), (0, 0.6, 1.38)), 28, 7)
+    fs = K(10, "Sekarang")                          # first only his face, then why he looks like that
+    c.lensa("nyontek", f0, fs - 1, ((0.06, -1.0, 1.84), (0, 0.4, 1.76)), ((0.05, -0.85, 1.84), (0, 0.4, 1.77)), 31, 7)
+    c.lensa("telanjang_dada", fs, fb - 1, ((0.25, -2.75, 1.45), (0, 0.6, 1.35)), ((0.15, -2.45, 1.45), (0, 0.6, 1.38)), 28, 7)
     c.lensa("kebun_baju", fb, f1, ((-0.7, -2.0, 1.2), (0.0, 1.9, 1.8)), ((0.5, -1.8, 1.3), (0.1, 1.9, 1.85)), 26, 9)
 
     # --- 11. A stranger walks by, and it starts all over.
