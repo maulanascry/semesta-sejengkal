@@ -50,10 +50,10 @@ def _duri(name, a, h, col, parent, n=230, bagian=(-1.0, 1.0)):
 
 
 def nangka(name, s=1.0):
-    """A jackfruit around its own origin, about 0.92 tall, with its stalk. Returns the root."""
+    """A jackfruit around its own origin, about 1.15 tall, with its stalk. Returns the root."""
     rt = d.empty(name)
-    d.ball(name + ".buah", 0.32, (0, 0, 0), HIJAU, (1, 1, 1.42), rt, rough=0.8, line=0.012)
-    _duri(name + ".duri", 0.32, 0.455, (112, 132, 48), rt)
+    d.ball(name + ".buah", 0.32, (0, 0, -0.12), HIJAU, (1, 1, 1.8), rt, rough=0.8, line=0.012)     # long: its spiky end hangs out of the shirt
+    _duri(name + ".duri", 0.32, 0.576, (112, 132, 48), rt, 290).location = (0, 0, -0.12)
     d.cyl(name + ".tangkai", 0.035, 0.3, (0, 0.03, 0.56), (110, 84, 48), rt, rot=(R(-12), 0, 0), verts=12, line=0.006)
     rt.scale = (s, s, s)
     return rt
@@ -450,7 +450,7 @@ def build(c):
     golok.rotation_euler = (0, R(90), R(20))
     kg.lengan(RT, "arm_r", [(f0, (-60, 0, 0)), (fi - 6, (-60, 0, 0))])
     kg.lengan(RT, "arm_l", [(f0, (-60, 0, 0)), (fi - 6, (-60, 0, 0))])
-    kg.senyum(c, RT, "Rt", f0, fi - 10)
+    kt.senyum(c, RT, "Rt", f0, fi - 10)
     kg.kaget(c, RT, "Rt", fi, f1)
     c.lensa("belah", f0, fi - 1, ((MX + 0.35, MY - 2.3, 1.7), (MX, MY + 0.3, 1.16)), ((MX + 0.2, MY - 1.9, 1.65), (MX, MY + 0.3, 1.18)), 29, 6)
     c.lensa("joget", fi, f1, ((MX + 0.1, MY - 1.45, 1.4), (MX, MY + 0.2, 1.1)), ((MX + 0.05, MY - 1.15, 1.36), (MX, MY + 0.2, 1.08)), 28, 7)
@@ -518,7 +518,7 @@ def build(c):
     c.hold.setdefault("Nek", []).append((f0, fa))
     for i, (nm, x, y, a) in enumerate((("W2", MX - 0.98, MY + 0.55, 38), ("W1", MX + 1.02, MY + 0.55, -38), ("W3", MX - 0.72, MY + 1.7, 12))):
         kg.taruh(c, O[nm], f0, (x, y), a, fa - 1)
-        kg.senyum(c, O[nm], nm, f0, fa - 6)
+        kt.senyum(c, O[nm], nm, f0, fa - 6)
         kg.lengan(O[nm], "arm_r", [(f0, (-150, 0, 0)), (f0 + 12, (-128, 0, 0)), (f0 + 24, (-152, 0, 0)), (fa - 1, (-140, 0, 0)), (fa, (0, 0, 0))])
         kg.pergi(c, O[nm], fa)
     kg.taruh(c, S, fa, (1.5, 0.5), -38)

@@ -783,7 +783,7 @@ def cahaya(c):
                     kp.handle_right.y *= k
                 fc.update()
         data.energy *= k
-    kali(c.fill.data, 0.62)
+    kali(c.fill.data, 0.8)
     kali(c.sun.data, 1.45)
     c.sc.view_settings.exposure = 0.3
     c.sun.data.angle = R(1.6)
