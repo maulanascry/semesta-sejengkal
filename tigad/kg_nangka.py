@@ -147,7 +147,7 @@ def lalat(name, s=1.0):
         sy = d.ball(f"{name}.sayap{sx}", 0.13, (0.15 * sx, 0.09, 0.11), (225, 240, 255), (1.1, 0.6, 0.09), w, line=0.004, seg=18)
         d.restyle(sy, pk.clear("sayap_lalat", (225, 240, 255), 0.62))
     d.cyl(name + ".suntik", 0.03, 0.12, (0, 0.24, -0.02), (235, 245, 250), rt, rot=(R(100), 0, 0), verts=14, line=0.005)
-    d.cyl(name + ".jarum", 0.01, 0.26, (0, 0.42, -0.052), (170, 176, 190), rt, rot=(R(100), 0, 0), verts=8, line=0.002)
+    d.cyl(name + ".jarum", 0.011, 0.26, (0, 0.41, 0.01), (120, 128, 146), rt, rot=(R(100), 0, 0), verts=8, line=0.002)
     rt.scale = (s, s, s)
     return B
 
